@@ -49,18 +49,6 @@ f-17: Mostrar balance actual, es decir mostrar el dinero positivo actual.
 
 f-18: validación de importes, el valor, el nombre y demás.
 
-Modulo gestionador de gráficos:
-
-F-10: Creación de gráfico, con fecha de creación actual y nombre.
-
-F-11: Borrar gráfico.
-
-F-12: Duplicar gráfico es decir hacer copia manteniendo sus importes.
-
-F-13:  Seleccionar gráfico (cargar gráfico).
-
-f-19: validación de nombre del gráfico.
-
 
 ## 4. Diagrama de Flujo de Navegación
 
@@ -114,13 +102,26 @@ Enlace al diagrama mermaid. [Enlace](https://mermaid.live/edit#pako:eNp9ks1uEzEQ
 ## 6. Arquitectura Técnica
 [Describe brevemente cómo has implementado las capas solicitadas en el enunciado]
 
-*   **Capa de Presentación (UI)**: [Jetpack Compose, ViewModels, etc.]
-*   **Capa de Negocio**: [Uso de UseCases, Repositorios]
-*   **Capa de Datos**: [Room, Retrofit, DataSources]
+   **Capa de Presentación (UI)**: Implementada con Jetpack Compose para 
+    la interfaz declarativa. Utiliza ViewModels que gestionan el estado de la
+    UI (como el balance de ingresos/gastos) y reaccionan a los eventos del usuario de 
+    forma reactiva.
+ 
+   **Capa de Negocio**:Se utilizan UseCases (Casos de Uso) para centralizar la lógica, como el cálculo del ahorro total (Ingresos - Gastos). 
+    Los Repositorios actúan como mediadores entre las fuentes de datos y la lógica de negocio.
+  
+**Capa de Datos**: Gestiona la información mediante un LocalDataSource (Room) para el almacenamiento persistente y un RemoteDataSource (Retrofit) en caso de sincronización con la nube.
 
 ## 7. Persistencia y Red
-*   **Persistencia Local**: [Indica qué datos guardas en Room y qué en SharedPreferences/DataStore]
-*   **API REST**: [Indica la URL de la API que consumes y qué datos obtienes]
+*   **Persistencia Local**:
+* 
+* Room Database: Se utilizará para almacenar las tablas de Movimientos (ingresos y gastos),
+* guardando campos como concepto, importe, fecha y categoría.
+* 
+DataStore / SharedPreferences: Se empleará para guardar preferencias simples, como el estado de la sesión del usuario 
+* (si está logueado o es "Guest") y ajustes de personalización de la interfaz.
+* 
+* **API REST**: [Indica la URL de la API que consumes y qué datos obtienes]
 
 ## 8. Planificación de Entregas
 [Indica qué funcionalidades o tareas te comprometes a entregar en cada fase]
