@@ -16,33 +16,100 @@ Es intiutivo y amigable para los usuarios sin perder profesionalidad.
 
 ## 3. Características Principales (Features)
 [Enumera las funcionalidades clave de tu aplicación]
-- **Feature 1**: [Descripción]
-- **Feature 2**: [Descripción]
-- ...
+Funcionalidades definidas en módulos:
 
-- 
+Módulo de usuario:
+
+F-01:Inicio de sesión usuario: Que el usuario se vincule a su cuenta y a sus datos.
+
+F-02:Pantalla de registro de usuario: Que el usuario cree la instancia de la cuenta con sus parámetros correspondientes, nombre de usuario y contraseña.
+
+F-03: Validaciónes usuaurio: Que el usuario al registrarse se le validen los datos, si son válidos se registra con éxito si no se registra.
+
+
+Modulo gestionador de importes:
+
+F-14:Agregar importe:El usuario puede insertar gastos e ingresos en la lista o cursor de importes.
+
+F-15:Agregar ingreso:El usuario solo puede insertar ingresos en la lista o cursor de ingresos.
+
+F-16:Agregar Gasto:El usuario solo puede insertar gastos en la lista o cursor de gastos.
+
+F-05:Filtro de gastos reales: El usuario podrá aplicar un filtro para ver sólo sus gastos o ingresos reales.
+
+F-06: Búsqueda por concepto: El usuario podrá buscar por concepto.
+
+F-07: Búsqueda entre rango de fecha: El usuario podrá buscar entre 2 fechas.
+
+f-08: Actualizar objeto importe
+
+f-09: Borrar importe del cursor o bd.
+
+f-17: Mostrar balance actual, es decir mostrar el dinero positivo actual.
+
+f-18: validación de importes, el valor, el nombre y demás.
+
+Modulo gestionador de gráficos:
+
+F-10: Creación de gráfico, con fecha de creación actual y nombre.
+
+F-11: Borrar gráfico.
+
+F-12: Duplicar gráfico es decir hacer copia manteniendo sus importes.
+
+F-13:  Seleccionar gráfico (cargar gráfico).
+
+f-19: validación de nombre del gráfico.
+
 
 ## 4. Diagrama de Flujo de Navegación
-[Utiliza un diagrama de Mermaid para representar cómo el usuario navega por las al menos 6 pantallas de tu aplicación]
 
-```mermaid
+mermaid
 graph TD
-    Start((Inicio)) --> Login[Login]
-```
+    %% Definición de Pantallas
+    A((Bienvenida)) --> B{¿Sesión Activa?}
+    
+    %% Flujo de Autenticación
+    B -- No --> C[Inicio de Sesión]
+    C --> D[Registro]
+    D -- Volver --> C
+    C -- OK --> E
+    
+    %% Flujo Principal
+    B -- Sí / Guest --> E[Dashboard Principal]
+    
+    %% Navegación desde Dashboard
+    E --> F[Menú Desplegable]
+    F --> G[Gráfico de Ingresos y Gastos]
+    
+    %% Navegación a Listados
+    G --> H[Lista de Importes]
+    E --> H
+    
+    %% Detalles de la Lista
+    H -- Modificar --> I[Edición de Registro]
+    I -- Volver --> H
 
-> **Nota**<br>
-> Utiliza [Mermaid](https://mermaid.live/edit) para generar el diagrama.
+  
+
+Enlace al diagrama mermaid. [Enlace](https://mermaid.live/edit#pako:eNp9ks1uEzEQx1_FslSpldKQUCX7cQAl2XwJWiqKOLDpYbqeJEZee2V7I0qUh-EBOPXWCxJ5MbzeTYMihE_rmf__N7Mz3tJMMaQxXWko1uRTspDEnbMzkuCSS57x_ZMkDMktSAtCgKkFg_PzIUe5QckZXFyQy8s3ZLj9_esOjXcMMss38HZXq1-gE1F-VRVuUFqUlmfgC9T5oaOQG-VZo3ReFffahnlfq0Y-n6QfccWN1aoJJ5X5sxIb1DXgqCYf3vnQ-J_N3GouM16A-KuJu_1P8opMSzS2dqYJmPWDAs2O-vsT3A1scAWHgRnX-Iup1ow9a5Jeo9w_u_maQjjDg8CGNPH5aTrV-x9Lnvl_n8uVRqMMeSRTMFaZ_1UF8t6NBJhqljT1wFnqo56WF0pbPEDqhmYnxASrRaOpDKJB1slZNZtrxbjrDuoxz9MxOz6Sk53MT3Yyoy33zjijsdUltmiOOofqSreVYUHtGnNc0Nh9MlxCKeyCLuTO2QqQX5TKD06tytWaxksQxt3KgoHFhIN7xEcJSoZ6pEppaXwVeQSNt_Sbu4X9dtSLgjAMgqDX6fZb9JHGr4N2dOWunW7Y7Xd63WjXot99zU47rOLu9PphEPaC_u4Ptj78EQ)
 
 ## 5. Casos de Uso
 
 [Debes definir al menos 10 casos de uso. Completa la siguiente tabla:]
 
-| ID | Caso de Uso | Descripción | Prioridad |
-| :--- | :--- | :--- | :--- |
-| UC-01 | Login de usuario | El usuario accede con sus credenciales... | Alta |
-| UC-02 | Registro de usuario | El usuario crea una nueva cuenta... | Alta |
-| UC-03 | ... | ... | ... |
-| ... | ... | ... | ... |
+| id    | caso de uso               | descripción                                                                 | prioridad |
+| :---  | :---                      | :---                                                                        | :---      |
+| uc-01 | login de usuario          | el usuario accede a su cuenta mediante nombre de usuario y contraseña o vía google. | alta      |
+| uc-02 | registro de usuario       | el nuevo usuario crea una cuenta proporcionando correo, nombre y contraseña. | alta      |
+| uc-03 | consulta de dashboard     | visualización del resumen general de ingresos, gastos y el balance de ahorros total. | alta      |
+| uc-04 | registro de importes      | el usuario añade un nuevo registro (ingreso o gasto) indicando concepto e importe. | alta      |
+| uc-05 | visualización de gráficos | el sistema genera una representación visual temporal de la relación entre ingresos y gastos. | media     |
+| uc-06 | gestión de listados       | el usuario consulta la tabla detallada de movimientos financieros realizados. | alta      |
+| uc-07 | modificación de registros | edición de conceptos o importes de movimientos ya existentes en la lista.    | media     |
+| uc-08 | navegación por menú       | acceso rápido a las diferentes secciones de la app mediante el menú desplegable. | media     |
+| uc-09 | modo invitado (guest)     | acceso limitado a las funcionalidades de la aplicación sin necesidad de login previo. | baja      |
+| uc-10 | eliminación de datos      | el usuario borra registros específicos de la lista de gastos/ingresos para corregir errores. | media     |
 
 ## 6. Arquitectura Técnica
 [Describe brevemente cómo has implementado las capas solicitadas en el enunciado]
