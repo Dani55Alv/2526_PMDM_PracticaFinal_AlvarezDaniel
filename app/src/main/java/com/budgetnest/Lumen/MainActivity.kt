@@ -11,7 +11,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.budgetnest.Lumen.ui.theme.My_app_LumenTheme
+import com.budgetnest.Lumen.presentation.ui.navigation.AppNavigation
+import com.budgetnest.Lumen.presentation.ui.navigation.BasicNavigationWrapper
+import com.budgetnest.Lumen.presentation.ui.theme.My_app_LumenTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -19,29 +21,11 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             My_app_LumenTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+               //BasicNavigationWrapper()
+                AppNavigation()
+
             }
         }
     }
 }
 
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    My_app_LumenTheme {
-        Greeting("Android")
-    }
-}

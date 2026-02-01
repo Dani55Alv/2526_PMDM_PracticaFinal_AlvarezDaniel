@@ -1,4 +1,4 @@
-package com.budgetnest.Lumen.ui.theme
+package com.budgetnest.Lumen.presentation.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

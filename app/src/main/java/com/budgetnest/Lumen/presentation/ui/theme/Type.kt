@@ -1,4 +1,4 @@
-package com.budgetnest.Lumen.ui.theme
+package com.budgetnest.Lumen.presentation.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle

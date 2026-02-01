@@ -123,6 +123,10 @@ DataStore / SharedPreferences: Se empleará para guardar preferencias simples, c
 * 
 * **API REST**: [Indica la URL de la API que consumes y qué datos obtienes]
 
+http://10.0.2.2:8080/api/v1 (Dirección del servidor local desde el emulador de Android).
+
+ Spring Boot y obtenemos Token JWT: Una cadena de texto segura para que el móvil demuestre que el usuario ya se ha logueado.
+    Objetos de Importe: Datos en formato JSON que contienen los registros de ingresos y gastos (ID, concepto, cantidad, fecha y tipo)-
 ## 8. Planificación de Entregas
 [Indica qué funcionalidades o tareas te comprometes a entregar en cada fase]
 
