@@ -8,7 +8,7 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
-import com.budgetnest.Lumen.presentation.ui.navigation.AppRoutes.kt.AppRoutes
+import com.budgetnest.Lumen.presentation.ui.navigation.AppRoutes
 import com.budgetnest.Lumen.presentation.ui.screens.DetailScreen
 import com.budgetnest.Lumen.presentation.ui.screens.GraficosScreen
 // Importamos tus pantallas reales de Lumen

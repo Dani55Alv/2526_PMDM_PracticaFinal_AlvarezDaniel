@@ -46,7 +46,9 @@ val ExpandedDimens = Dimens(
 /**
  * Creamos el CompositionLocal para almacenar las dimensiones actuales.
  */
-val LocalAppDimens = staticCompositionLocalOf { Dimens() }
+
+ val LocalAppDimens = staticCompositionLocalOf { Dimens() }
+
 
 /**
  * Extensión para MaterialTheme que permite acceder a Dimens desde cualquier Composable.
@@ -55,3 +57,4 @@ val MaterialTheme.Dimens: Dimens
     @Composable
     @ReadOnlyComposable
     get() = LocalAppDimens.current
+

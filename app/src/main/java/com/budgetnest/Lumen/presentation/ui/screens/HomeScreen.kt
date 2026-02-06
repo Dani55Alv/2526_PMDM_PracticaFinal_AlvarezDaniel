@@ -21,7 +21,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.NavBackStack
-import com.budgetnest.Lumen.presentation.ui.navigation.AppRoutes.kt.AppRoutes
+import com.budgetnest.Lumen.presentation.ui.navigation.AppRoutes
 import com.budgetnest.Lumen.presentation.ui.navigation.LocalNavStack
 import com.budgetnest.Lumen.presentation.ui.theme.Dimens
 

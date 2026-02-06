@@ -7,7 +7,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.material3.Text
 import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.ui.NavDisplay
-import com.budgetnest.Lumen.presentation.ui.navigation.AppRoutes.kt.AppRoutes
+import com.budgetnest.Lumen.presentation.ui.navigation.AppRoutes
 
 //Navegacion basica home clave e id. Pero ya estan integrados en appRoutes.kt
 //data object Home : AppRoutes

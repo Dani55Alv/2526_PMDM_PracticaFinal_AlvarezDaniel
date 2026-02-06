@@ -13,7 +13,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.NavBackStack
 import com.budgetnest.Lumen.R
-import com.budgetnest.Lumen.presentation.ui.navigation.AppRoutes.kt.AppRoutes
+import com.budgetnest.Lumen.presentation.ui.navigation.AppRoutes
 import com.budgetnest.Lumen.presentation.ui.navigation.LocalNavStack
 import kotlinx.coroutines.delay
 
@@ -26,7 +26,9 @@ fun SplashScreen() {
     // Efecto para navegar automáticamente después de un delay
     LaunchedEffect(Unit) {
         delay(2000) // Espera 2 segundos
-        navStack.add(AppRoutes.Home)  // Navega a Home
+        // navStack.add(AppRoutes.Home)  // Navega a Home
+          navStack.add(AppRoutes.Login)  // Navega a login
+
     }
 
     // UI del Splash Screen
