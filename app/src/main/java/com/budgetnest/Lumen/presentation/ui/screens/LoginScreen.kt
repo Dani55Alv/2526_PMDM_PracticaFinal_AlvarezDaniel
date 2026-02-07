@@ -18,7 +18,10 @@ import com.budgetnest.Lumen.R
 import com.budgetnest.Lumen.presentation.ui.theme.Dimens // Importa tu extensión
 
 @Composable
-fun LoginScreen() {
+fun LoginScreen(
+    onNavigateToRegister: () -> Unit = {},
+    onLoginSuccess: () -> Unit = {}
+) {
     var username by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
 
@@ -34,6 +37,7 @@ fun LoginScreen() {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
+                    .padding(top = 50.dp)
                     .navigationBarsPadding(),
                 verticalArrangement = Arrangement.Top,
                 horizontalAlignment = Alignment.CenterHorizontally
@@ -52,9 +56,13 @@ fun LoginScreen() {
                 OutlinedTextField(
                     value = username,
                     onValueChange = { username = it },
-                    label = { Text("Username") },
-                    placeholder = { Text("Enter your username") },
-                    modifier = Modifier.fillMaxWidth(),
+                    label = { Text("Nombre de usuario") },
+                    placeholder = { Text("Introduce tu nombre de usuario") },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 50.dp)
+                        .padding(bottom = 35.dp),
+
                     singleLine = true
                 )
 
@@ -64,9 +72,12 @@ fun LoginScreen() {
                 OutlinedTextField(
                     value = password,
                     onValueChange = { password = it },
-                    label = { Text("Password") },
-                    placeholder = { Text("Enter your password") },
-                    modifier = Modifier.fillMaxWidth(),
+                    label = { Text("Contraseña") },
+                    placeholder = { Text("Introduce tu contraseña") },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 50.dp)
+                    ,
                     visualTransformation = PasswordVisualTransformation(),
                     singleLine = true
                 )
@@ -74,7 +85,7 @@ fun LoginScreen() {
                 Spacer(modifier = Modifier.height(MaterialTheme.Dimens.large))
 
                 Button(
-                    onClick = { /* Lógica de login */ },
+                    onClick= onLoginSuccess,
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(56.dp), // Altura estándar de botón
@@ -82,21 +93,26 @@ fun LoginScreen() {
                         containerColor = MaterialTheme.colorScheme.primary
                     )
                 ) {
-                    Text("Login")
+
+                    Text("Iniciar Sesión")
                 }
 
-                Spacer(modifier = Modifier.height(MaterialTheme.Dimens.large))
+                Spacer(modifier = Modifier
+                    .height(MaterialTheme.Dimens.large)
+                    .padding(top = 35.dp))
+                TextButton(onClick = onNavigateToRegister) {
+                    Text(
+                        text = "Registrarse",
+                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+                        color = MaterialTheme.colorScheme.secondary
+                    )
+                }
 
-                Text(
-                    text = "Register",
-                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
-                    color = MaterialTheme.colorScheme.secondary
-                )
 
                 Spacer(modifier = Modifier.weight(1f))
 
                 Text(
-                    text = "Lumen Finance",
+                    text = "Lumen Corp",
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.secondary,
                     modifier = Modifier.padding(bottom = MaterialTheme.Dimens.paddingMedium)
