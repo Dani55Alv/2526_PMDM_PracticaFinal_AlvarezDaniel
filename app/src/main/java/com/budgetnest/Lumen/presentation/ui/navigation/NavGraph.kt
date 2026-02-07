@@ -46,7 +46,18 @@ fun AppNavigation() {
 
                 // 2. Pantalla de Inicio de Sesión
                 entry(AppRoutes.Login) {
-                    LoginScreen()
+                    LoginScreen(
+
+                        onNavigateToRegister = {
+                            //Aqui se implementa la "ida" del login al registro, añadiendo la ruta a la pagina de registro
+                            backStack.add(AppRoutes.Register)
+                        },
+                        onLoginSuccess = {
+                            backStack.clear()
+                            backStack.add(AppRoutes.Home)
+                        }
+
+                    )
                 }
 
                 // 3. Pantalla de Registro

@@ -16,7 +16,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.budgetnest.Lumen.presentation.ui.navigation.AppNavigation
-import com.budgetnest.Lumen.presentation.ui.navigation.BasicNavigationWrapper
 import com.budgetnest.Lumen.presentation.ui.theme.LumenTheme
 import com.budgetnest.Lumen.presentation.ui.theme.LumenTheme
 
