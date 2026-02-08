@@ -27,6 +27,8 @@ fun SplashScreen() {
     LaunchedEffect(Unit) {
         delay(2000) // Espera 2 segundos
         // navStack.add(AppRoutes.Home)  // Navega a Home
+
+          navStack.clear()
           navStack.add(AppRoutes.Login)  // Navega a login
 
     }

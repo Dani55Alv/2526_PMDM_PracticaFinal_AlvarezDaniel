@@ -46,12 +46,16 @@ fun AppNavigation() {
 
                 // 2. Pantalla de Inicio de Sesión
                 entry(AppRoutes.Login) {
+                   // val navStack = LocalNavStack.current
+
                     LoginScreen(
 
                         onNavigateToRegister = {
                             //Aqui se implementa la "ida" del login al registro, añadiendo la ruta a la pagina de registro
-                            backStack.add(AppRoutes.Register)
+
+                            backStack.add(AppRoutes.Register) //NO se limpia por si el usuario quiere ir el registro en el inicio.
                         },
+
                         onLoginSuccess = {
                             backStack.clear()
                             backStack.add(AppRoutes.Home)
