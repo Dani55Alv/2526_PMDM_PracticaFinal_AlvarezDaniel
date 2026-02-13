@@ -2,6 +2,7 @@ package com.budgetnest.Lumen.data.repository
 
 import com.budgetnest.Lumen.domain.repository.AuthRepository
 import com.budgetnest.Lumen.domain.repository.LoginResult
+import com.budgetnest.Lumen.domain.repository.RegisterResult
 import kotlinx.coroutines.delay
 
 /**
@@ -16,10 +17,18 @@ class AuthRepositoryImpl : AuthRepository {
      * Usuarios válidos para login (simulación local)
      * En un escenario real, esto vendría de una API o base de datos
      */
-    private val validUsers = mapOf(
-        "admin" to "1234",
-        "user" to "password"
-    )
+
+    //Companion object permite que el registro persista
+    companion object {
+        private val validUsers = mutableMapOf(
+            "admin" to "1234",
+            "user" to "password"
+        )
+        private val registeredUsers = mutableMapOf<String, UserData>(
+            "admin" to UserData("admin", "admin@example.com", "1234"),
+            "user" to UserData("user", "user@example.com", "password")
+        )
+    }
 
     /**
      * Valida las credenciales del usuario
@@ -27,7 +36,7 @@ class AuthRepositoryImpl : AuthRepository {
      * @param username Nombre de usuario
      * @param password Contraseña
      * @return LoginResult.Success si las credenciales son correctas,
-     *         LoginResult.Error en caso contrario
+     * LoginResult.Error en caso contrario
      */
     override suspend fun login(username: String, password: String): LoginResult {
         // Simula el tiempo que tomaría una operación real
@@ -41,4 +50,38 @@ class AuthRepositoryImpl : AuthRepository {
             LoginResult.Error(message = "Invalid username or password")
         }
     }
+
+    //Registrarse
+    override suspend fun register(
+        username: String,
+        email: String,
+        password: String
+    ): RegisterResult {
+        delay(1500)
+
+        // Verificar si el usuario ya existe
+        if (registeredUsers.containsKey(username)) {
+            return RegisterResult.Error("Username already exists")
+        }
+
+        // Verificar si el email ya está registrado
+        if (registeredUsers.values.any { it.email == email }) {
+            return RegisterResult.Error("Email already registered")
+        }
+
+        // Registrar nuevo usuario
+        registeredUsers[username] = UserData(username, email, password)
+        validUsers[username] = password
+
+        return RegisterResult.Success(username = username)
+    }
 }
+
+/**
+ * Clase de datos para almacenar información del usuario
+ */
+data class UserData(
+    val username: String,
+    val email: String,
+    val password: String
+)

@@ -1,39 +1,46 @@
 package com.budgetnest.Lumen.presentation.ui.screens
 
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Person
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.navigation3.runtime.NavBackStack
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import com.budgetnest.Lumen.presentation.ui.navigation.AppRoutes
 import com.budgetnest.Lumen.presentation.ui.navigation.LocalNavStack
 import com.budgetnest.Lumen.presentation.ui.theme.Dimens
+import com.budgetnest.Lumen.data.local.SessionManager
+import com.budgetnest.Lumen.data.local.SessionManagerImpl
+
+// 1. IMPORTANTE: Importar el SessionManager y Coroutines
+import kotlinx.coroutines.launch
+
+// Clase de datos para los items del BottomBar
+data class BottomNavItem(
+    val label: String,
+    val icon: androidx.compose.ui.graphics.vector.ImageVector,
+    val route: AppRoutes
+)
 
 @Composable
 fun HomeScreen() {
-
-    // Obtenemos el acceso a la navegación
+    // Para logout
+    val context = LocalContext.current
     val navStack = LocalNavStack.current
+    val scope = rememberCoroutineScope() // Necesario para llamar a funciones suspend
+
+    // 2. Instanciamos el SessionManager para poder borrar la sesión
+    val sessionManager = remember { SessionManagerImpl(context) }
 
     var selectedItem by remember { mutableIntStateOf(0) }
 
-    //Imagenes logos de botones.
     val items = listOf(
         BottomNavItem("Home", Icons.Filled.Home, AppRoutes.Home),
         BottomNavItem("Library", Icons.Filled.Favorite, AppRoutes.Graficos),
@@ -45,18 +52,12 @@ fun HomeScreen() {
             NavigationBar {
                 items.forEachIndexed { index, item ->
                     NavigationBarItem(
-                        icon = {
-                            Icon(
-                                imageVector = item.icon,
-                                contentDescription = item.label
-                            )
-                        },
+                        icon = { Icon(item.icon, contentDescription = item.label) },
                         label = { Text(item.label) },
                         selected = selectedItem == index,
                         onClick = {
                             selectedItem = index
                             when (item.route) {
-                                AppRoutes.Home -> { /* Ya estamos en Home */ }
                                 AppRoutes.Graficos -> navStack.add(AppRoutes.Graficos)
                                 AppRoutes.Profile -> navStack.add(AppRoutes.Profile)
                                 else -> {}
@@ -71,20 +72,44 @@ fun HomeScreen() {
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .padding(MaterialTheme.Dimens.paddingMedium),
-            contentAlignment = Alignment.Center
+                .padding(MaterialTheme.Dimens.paddingMedium)
         ) {
+            // Contenido central
             Text(
+                modifier = Modifier.align(Alignment.Center),
                 text = "Home Screen - Bienvenidos a Lumen",
                 style = MaterialTheme.typography.headlineMedium
             )
+
+            // 3. BOTÓN DE LOGOUT (Se integra al fondo del contenido)
+            Button(
+                onClick = {
+                    scope.launch {
+                        // 1. Limpiar sesión en DataStore
+                        sessionManager.clearSession()
+
+                        // 2. Limpiar historial de navegación
+                        navStack.clear()
+
+                        // 3. Navegar a Login
+                        navStack.add(AppRoutes.Login)
+                    }
+                },
+                modifier = Modifier
+                    .align(Alignment.BottomCenter) // Lo pegamos abajo
+                    .fillMaxWidth()
+                    .padding(bottom = 16.dp)
+                    .height(56.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color.Red.copy(alpha = 0.8f),
+                    contentColor = Color.White
+                )
+            ) {
+                Text(
+                    text = "🚪 Cerrar Sesión (DEBUG)",
+                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
+                )
+            }
         }
     }
 }
-
-// Clase de datos para los items del BottomBar
-data class BottomNavItem(
-    val label: String,
-    val icon: androidx.compose.ui.graphics.vector.ImageVector,
-    val route: AppRoutes
-)

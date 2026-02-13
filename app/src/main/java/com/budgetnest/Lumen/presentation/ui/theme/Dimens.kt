@@ -19,7 +19,8 @@ data class Dimens(
     val paddingSmall: Dp = 8.dp,
     val paddingMedium: Dp = 16.dp,
     val paddingLarge: Dp = 24.dp,
-    val cardElevation: Dp = 4.dp
+    val cardElevation: Dp = 4.dp,
+    val buttonHeightMedium : Dp = 56.dp
 )
 
 // Configuraciones según tamaño de pantalla

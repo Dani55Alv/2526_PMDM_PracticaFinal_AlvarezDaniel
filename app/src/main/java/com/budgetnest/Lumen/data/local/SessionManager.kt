@@ -21,11 +21,6 @@ import androidx.datastore.preferences.preferencesDataStore
 // El _pb viene de Protocol Buffers, que es un formato de Google
 // para guardar datos de forma binaria,
 // mucho más rápido y ligero que el antiguo XML de las SharedPreferences.
-
-val Context.dataStorePreferences: DataStore<Preferences> by preferencesDataStore(
-//tu código dice user_session pero el archivo real en el disco se llama user_session.preferences_pb.
-    name = "user_session"
-)
 interface SessionManager {
 
     /**

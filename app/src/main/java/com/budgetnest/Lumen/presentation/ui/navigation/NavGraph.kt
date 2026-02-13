@@ -75,7 +75,17 @@ fun AppNavigation() {
 
                 // 3. Pantalla de Registro
                 entry(AppRoutes.Register) {
-                    RegisterScreen()
+                    val navStack = LocalNavStack.current
+                    RegisterScreen(
+                        onRegisterSuccess = {
+                            navStack.clear()
+                            navStack.add(AppRoutes.Home)  // 👈 Ir a Home tras registro
+                        },
+                        onNavigateToLogin = {
+                            navStack.removeLastOrNull()
+                            navStack.add(AppRoutes.Login) // 👈 Volver a Login
+                        }
+                    )
                 }
 
                 // 4. Dashboard Principal (Gastos/Ingresos)
