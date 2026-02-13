@@ -4,18 +4,25 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.budgetnest.Lumen.data.repository.AuthRepositoryImpl
 import com.budgetnest.Lumen.domain.repository.AuthRepository
-import com.budgetnest.Lumen.domain.repository.LoginResult // 👈 IMPORTANTE: Asegúrate de que esta ruta sea correcta
+import com.budgetnest.Lumen.domain.repository.LoginResult
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import android.content.Context
+import com.budgetnest.Lumen.data.local.SessionManagerImpl
+import com.budgetnest.Lumen.data.local.dataStorePreferences
+import com.budgetnest.Lumen.data.local.SessionManager
 
-// El UiState se mantiene igual
+
+// El UiState esta abajo de este fichero, se llama "LoginUiState"
 
 
 class LoginViewModel(
-    private val authRepository: AuthRepository = AuthRepositoryImpl()
+    context: Context,
+    private val authRepository: AuthRepository = AuthRepositoryImpl(),
+            private val sessionManager: SessionManager = SessionManagerImpl(context)
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(LoginUiState())
@@ -53,9 +60,13 @@ class LoginViewModel(
             // Llamamos al repositorio (que ya tiene el delay de 1.5s configurado)
             val result = authRepository.login(currentUsername, currentPassword)
 
-            // 3. Manejamos el resultado usando el 'when' de tus apuntes
+            // 3. Manejamos el resultado usando con when
             when (result) {
                 is LoginResult.Success -> {
+
+                    // 💾 Guardar sesión en DataStore
+                    sessionManager.saveSession(result.username)
+
                     _uiState.update {
                         it.copy(
                             isLoading = false,

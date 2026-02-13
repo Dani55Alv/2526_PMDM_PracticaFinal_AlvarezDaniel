@@ -8,6 +8,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -18,10 +19,14 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.budgetnest.Lumen.R
 import com.budgetnest.Lumen.presentation.ui.theme.Dimens
 import com.budgetnest.Lumen.presentation.viewmodel.LoginViewModel
+import com.budgetnest.Lumen.presentation.viewmodel.LoginViewModelFactory
 
 @Composable
 fun LoginScreen(
-    viewModel: LoginViewModel = viewModel(), // 🎯 Conexión con el ViewModel
+    viewModel: LoginViewModel = viewModel(
+        factory = LoginViewModelFactory(LocalContext.current)  // 👈 Pasar Context
+
+    ), // 🎯 Conexión con el ViewModel
     onNavigateToRegister: () -> Unit = {},
     onLoginSuccess: () -> Unit = {} // 🚀 Callback para cambiar de pantalla
 ) {

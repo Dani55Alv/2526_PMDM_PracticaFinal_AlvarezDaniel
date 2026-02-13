@@ -39,9 +39,18 @@ fun AppNavigation() {
             onBack = { backStack.removeLastOrNull() },
             entryProvider = entryProvider {
 
-                // 1. Pantalla de Bienvenida
+                // 1. Pantalla de Bienvenida (splash)
                 entry(AppRoutes.Splash) {
-                    SplashScreen()
+                    val navStack = LocalNavStack.current
+
+                    SplashScreen(onNavigateToLogin = {
+                        navStack.clear()
+                        navStack.add(AppRoutes.Login)  },
+                        onNavigateToHome = {
+                            navStack.clear()
+                            navStack.add(AppRoutes.Home)
+                        }
+                    )
                 }
 
                 // 2. Pantalla de Inicio de Sesión
