@@ -86,7 +86,7 @@ fun RegisterScreen(
                 Spacer(modifier = Modifier.height(MaterialTheme.Dimens.large))
 
                 Text(
-                    text = "Create Account",
+                    text = stringResource(R.string.crea_cuenta_titulo),
                     style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.SemiBold),
                     color = MaterialTheme.colorScheme.onBackground
                 )
@@ -95,10 +95,10 @@ fun RegisterScreen(
 
                 // Username
                 LabeledTextFieldGS(
-                    label = "Username",
+                    label = stringResource(R.string.label_usuario),
                     value = uiState.username,
                     onValueChange = viewModel::onUsernameChange,
-                    placeholder = "Enter your username",
+                    placeholder = stringResource(R.string.placeHolder_usuario),
                     modifier = Modifier.fillMaxWidth(),
                     enabled = !uiState.isLoading
                 )
@@ -107,10 +107,10 @@ fun RegisterScreen(
 
                 // Email
                 LabeledTextFieldGS(
-                    label = "Email",
+                    label = stringResource(R.string.label_email),
                     value = uiState.email,
                     onValueChange = viewModel::onEmailChange,
-                    placeholder = "Enter your email",
+                    placeholder =  stringResource(R.string.placeHolder_email),
                     modifier = Modifier.fillMaxWidth(),
                     enabled = !uiState.isLoading
                 )
@@ -119,10 +119,10 @@ fun RegisterScreen(
 
                 // Password
                 LabeledTextFieldGS(
-                    label = "Password",
+                    label = stringResource(R.string.password),
                     value = uiState.password,
                     onValueChange = viewModel::onPasswordChange,
-                    placeholder = "Enter your password",
+                    placeholder = stringResource(R.string.introduce_password),
                     modifier = Modifier.fillMaxWidth(),
                     visualTransformation = PasswordVisualTransformation(),
                     enabled = !uiState.isLoading
@@ -132,10 +132,10 @@ fun RegisterScreen(
 
                 // Confirm Password
                 LabeledTextFieldGS(
-                    label = "Confirm Password",
+                    label = stringResource(R.string.confirmar_password_label),
                     value = uiState.confirmPassword,
                     onValueChange = viewModel::onConfirmPasswordChange,
-                    placeholder = "Confirm your password",
+                    placeholder = stringResource(R.string.confirmar_password_placeHolder),
                     modifier = Modifier.fillMaxWidth(),
                     visualTransformation = PasswordVisualTransformation(),
                     enabled = !uiState.isLoading
@@ -145,7 +145,7 @@ fun RegisterScreen(
 
                 // Botón Register
                 RoundedButton(
-                    texto = if (uiState.isLoading) "Creating Account..." else "Register",
+                    texto = if (uiState.isLoading) stringResource(R.string.creando_cuenta) else stringResource(R.string.registrarse),
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(MaterialTheme.Dimens.buttonHeightMedium),
@@ -158,7 +158,7 @@ fun RegisterScreen(
                 // Link a Login
                 TextButton(onClick = onNavigateToLogin) {
                     Text(
-                        text = "Already have an account? Login",
+                        text = stringResource(R.string.ya_tienes_cuenta_login_Pregunta),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.primary
                     )

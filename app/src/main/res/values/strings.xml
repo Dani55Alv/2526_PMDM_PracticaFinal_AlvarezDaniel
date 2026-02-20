@@ -1,4 +1,37 @@
 <resources>
+
+    <!-- Recursos para la pantalla de inicio de sesion -->
+
     <string name="app_name">My_app_Lumen</string>
     <string name="inicia_sesion_lumen">Inicia sesión en lumen</string>
+    <string name="ya_tienes_cuenta_login_Pregunta">Already have an account? Login</string>
+    <string name="registrarse">Register</string>
+    <string name="creando_cuenta">Creating Account…</string>
+    <string name="confirmar_password_label">Confirm Password</string>
+    <string name="confirmar_password_placeHolder">Confirm your password</string>
+    <string name="password">Password</string>
+    <string name="introduce_password">Enter your password</string>
+    <string name="crea_cuenta_titulo">Create Account</string>
+    <string name="placeHolder_usuario">Enter your username</string>
+    <string name="label_usuario">Username</string>
+    <string name="label_email">Email</string>
+    <string name="placeHolder_email">Enter your email</string>
+
+    <!-- Recursos para la pantalla home -->
+
+    <string name="home_welcome_title">Home Screen - Bienvenidos a Lumen</string>
+    <string name="home_nav_home">Home</string>
+    <string name="home_nav_library">Library</string>
+    <string name="home_nav_profile">Profile</string>
+    <string name="home_logout_button">🚪 Cerrar Sesión (DEBUG)</string>
+
+    <!-- Recursos para el registro -->
+
+    <string name="login_label_usuario">Nombre de usuario</string>
+    <string name="login_placeholder_usuario">Introduce tu nombre de usuario</string>
+    <string name="login_label_password">Contraseña</string>
+    <string name="login_placeholder_password">Introduce tu contraseña</string>
+    <string name="login_button_entrar">Iniciar Sesión</string>
+    <string name="login_button_cargando">Cargando…</string>
+    <string name="login_footer_corp">Lumen Corp</string>
 </resources>

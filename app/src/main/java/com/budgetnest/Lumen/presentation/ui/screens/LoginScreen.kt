@@ -76,10 +76,10 @@ fun LoginScreen(
 
             // Campo Username conectado al ViewModel
             LabeledTextFieldGS(
-                label = "Nombre de usuario",
+                label = stringResource(R.string.login_label_usuario),
                 value = uiState.username,
                 onValueChange = { viewModel.onUsernameChange(it) },
-                placeholder = "Introduce tu nombre de usuario",
+                placeholder = stringResource(R.string.login_placeholder_usuario),
                 modifier = Modifier.fillMaxWidth(),
                 enabled = !uiState.isLoading // Se bloquea mientras carga
             )
@@ -88,10 +88,10 @@ fun LoginScreen(
 
             // Campo Password conectado al ViewModel
             LabeledTextFieldGS(
-                label = "Contraseña",
+                label = stringResource(R.string.login_label_password),
                 value = uiState.password,
                 onValueChange = { viewModel.onPasswordChange(it) },
-                placeholder = "Introduce tu contraseña",
+                placeholder = stringResource(R.string.login_placeholder_password),
                 modifier = Modifier.fillMaxWidth(),
                 visualTransformation = PasswordVisualTransformation(),
                 enabled = !uiState.isLoading
@@ -101,7 +101,7 @@ fun LoginScreen(
 
             // Botón de Login que activa la lógica del ViewModel
             RoundedButton(
-                texto = if (uiState.isLoading) "Cargando..." else "Iniciar Sesión",
+                texto = if (uiState.isLoading) stringResource(R.string.login_button_cargando) else stringResource(R.string.login_button_entrar),
                 onClick = { viewModel.onLoginClick() },
                 enabled = !uiState.isLoading,
                 modifier = Modifier
@@ -119,7 +119,7 @@ fun LoginScreen(
                 modifier = Modifier.padding(top = MaterialTheme.Dimens.large)
             ) {
                 Text(
-                    text = "Registrarse",
+                    text = stringResource(R.string.registrarse),
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
                     color = MaterialTheme.colorScheme.secondary
                 )
@@ -128,7 +128,7 @@ fun LoginScreen(
             Spacer(modifier = Modifier.weight(1f))
 
             Text(
-                text = "Lumen Corp",
+                text =stringResource(R.string.login_footer_corp),
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.secondary,
                 modifier = Modifier.padding(bottom = MaterialTheme.Dimens.paddingMedium)

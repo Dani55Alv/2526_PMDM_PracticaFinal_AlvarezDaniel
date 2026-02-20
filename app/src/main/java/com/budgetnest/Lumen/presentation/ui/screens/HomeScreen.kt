@@ -11,6 +11,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.budgetnest.Lumen.presentation.ui.navigation.AppRoutes
@@ -18,6 +19,7 @@ import com.budgetnest.Lumen.presentation.ui.navigation.LocalNavStack
 import com.budgetnest.Lumen.presentation.ui.theme.Dimens
 import com.budgetnest.Lumen.data.local.SessionManager
 import com.budgetnest.Lumen.data.local.SessionManagerImpl
+import com.budgetnest.Lumen.R
 
 // 1. IMPORTANTE: Importar el SessionManager y Coroutines
 import kotlinx.coroutines.launch
@@ -42,10 +44,11 @@ fun HomeScreen() {
     var selectedItem by remember { mutableIntStateOf(0) }
 
     val items = listOf(
-        BottomNavItem("Home", Icons.Filled.Home, AppRoutes.Home),
-        BottomNavItem("Library", Icons.Filled.Favorite, AppRoutes.Graficos),
-        BottomNavItem("Profile", Icons.Filled.Person, AppRoutes.Profile)
+        BottomNavItem(stringResource(R.string.home_nav_home), Icons.Filled.Home, AppRoutes.Home),
+        BottomNavItem(stringResource(R.string.home_nav_library), Icons.Filled.Favorite, AppRoutes.Graficos),
+        BottomNavItem(stringResource(R.string.home_nav_profile), Icons.Filled.Person, AppRoutes.Profile)
     )
+
 
     Scaffold(
         bottomBar = {
@@ -77,7 +80,7 @@ fun HomeScreen() {
             // Contenido central
             Text(
                 modifier = Modifier.align(Alignment.Center),
-                text = "Home Screen - Bienvenidos a Lumen",
+                text = stringResource(R.string.home_welcome_title),
                 style = MaterialTheme.typography.headlineMedium
             )
 
@@ -106,7 +109,7 @@ fun HomeScreen() {
                 )
             ) {
                 Text(
-                    text = "🚪 Cerrar Sesión (DEBUG)",
+                    text = stringResource(R.string.home_logout_button),
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
                 )
             }
