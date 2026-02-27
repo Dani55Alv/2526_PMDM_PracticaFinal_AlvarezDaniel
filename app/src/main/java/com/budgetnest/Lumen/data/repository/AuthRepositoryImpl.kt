@@ -20,6 +20,8 @@ class AuthRepositoryImpl : AuthRepository {
 
     //Companion object permite que el registro persista
     companion object {
+
+        // TODO   validar gmail
         private val validUsers = mutableMapOf(
             "admin" to "1234",
             "user" to "password"
