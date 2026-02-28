@@ -3,6 +3,11 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
+
+            //Room persistencia datos
+
+    alias(libs.plugins.ksp)
+    alias(libs.plugins.room)
 }
 
 android {
@@ -38,6 +43,13 @@ android {
     buildFeatures {
         compose = true
     }
+    sourceSets {
+        getByName("main") {
+            assets {
+                srcDirs("src\\main\\assets", "src\\main\\assets")
+            }
+        }
+    }
 }
 
 dependencies {
@@ -68,4 +80,14 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     // DataStore Preferences
     implementation(libs.androidx.datastore.preferences)
+
+    //Room persistence
+    implementation(libs.androidx.room.runtime)
+    implementation(libs.androidx.room.ktx)
+    ksp(libs.androidx.room.compiler) // Compilador de Room mediante KSP
+}
+
+        //Room persistenca
+room {
+    schemaDirectory("$projectDir/schemas") // Directorio para exportar el esquema (opcional)
 }

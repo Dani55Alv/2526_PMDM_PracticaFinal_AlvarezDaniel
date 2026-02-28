@@ -15,17 +15,18 @@ object MockDataSource {
     val importes = listOf(
         Importe(
             id = 1,
-            description = "Créditos",
-            amount = 980.0,
-            date = "2026-02-25",
-            category = TransactionCategory.HOUSING
+            concepto = "Créditos",
+            valorImporte = 980.0,
+            fechaCreacion = "2026-02-25",
+            categoria = TransactionCategory.HOUSING
+
         ),
         Importe(
             id = 2,
-            description = "Alimentación",
-            amount = 32.0,
-            date = "2026-02-25",
-            category = TransactionCategory.FOOD
+            concepto = "Alimentación",
+            valorImporte = 32.0,
+            fechaCreacion = "2026-02-25",
+            categoria = TransactionCategory.FOOD
         )
 
     )
@@ -33,4 +34,4 @@ object MockDataSource {
     /**
      * Simulación del balance total (Suma de los importes anteriores)
      */
-    val balanceSimulado: Double = importes.sumOf { it.amount }}
+    val balanceSimulado: Double = importes.sumOf { it.valorImporte }}

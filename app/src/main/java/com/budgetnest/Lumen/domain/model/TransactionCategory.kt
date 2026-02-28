@@ -9,5 +9,5 @@ enum class TransactionCategory {
     TRANSPORT,  // Transporte
     ENTERTAINMENT, // Ocio
     INCOME,     // Ingresos
-    OTHERS      // Otros
+    OTROS      // Otros
 }

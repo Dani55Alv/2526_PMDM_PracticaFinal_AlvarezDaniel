@@ -23,8 +23,7 @@ interface ImporteRepository {
     /**
      * Guarda un nuevo importe o actualiza uno existente (UPSERT).
      */
-    suspend fun guardarImporte(importe: Importe): Resource<Unit>
-
+    suspend fun guardarImporte(importe: Importe, idGrafico: Int): Resource<Unit>
     /**
      * Elimina un registro de importe de la base de datos.
      */
