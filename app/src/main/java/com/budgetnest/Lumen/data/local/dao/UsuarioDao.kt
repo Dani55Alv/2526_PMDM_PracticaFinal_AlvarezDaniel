@@ -12,13 +12,13 @@ import kotlinx.coroutines.flow.Flow
 interface UsuarioDao {
 
     // Busca un usuario por nombre e ID (ideal para sesiones)
-    @Query("SELECT * FROM usuarios WHERE nombreUsuario = :nombreUsuario AND idUsuario = :idUsuario")
+    @Query("SELECT * FROM usuario WHERE Nombre_usuario = :nombreUsuario AND ID_usuario = :idUsuario")
     fun getUsuariosById(nombreUsuario: String, idUsuario: Int): Flow<List<UsuarioEntity>>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertarUsuario(entry: UsuarioEntity)
 
     // Borrado usando el nuevo nombre idUsuario
-    @Query("DELETE FROM usuarios WHERE nombreUsuario = :nombreUsuario AND idUsuario = :id")
+    @Query("DELETE FROM usuario WHERE Nombre_usuario = :nombreUsuario AND ID_usuario = :id")
     suspend fun deleteUsuario(nombreUsuario: String, id: Int)
 }

@@ -15,24 +15,18 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.budgetnest.Lumen.presentation.ui.navigation.AppRoutes
-import com.budgetnest.Lumen.presentation.ui.navigation.LocalNavStack
-import com.budgetnest.Lumen.presentation.ui.theme.Dimens
-import com.budgetnest.Lumen.data.local.SessionManager
-import com.budgetnest.Lumen.data.local.SessionManagerImpl
-import com.budgetnest.Lumen.R
-import com.budgetnest.Lumen.presentation.ui.theme.Black
-import com.budgetnest.Lumen.presentation.ui.theme.BlueDarkPrimary
-import com.budgetnest.Lumen.presentation.ui.theme.BlueDarkSecondary
-import com.budgetnest.Lumen.presentation.ui.theme.BlueLightPrimary
-import com.budgetnest.Lumen.presentation.viewmodel.HomeViewModel
-import com.budgetnest.Lumen.presentation.viewmodel.HomeViewModelFactory
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.budgetnest.Lumen.R
+import com.budgetnest.Lumen.data.local.SessionManagerImpl
 import com.budgetnest.Lumen.data.repository.MockImporteRepositoryImpl
 import com.budgetnest.Lumen.domain.model.Resource
-import com.budgetnest.Lumen.domain.repository.ImporteRepository
-
-// 1. IMPORTANTE: Importar el SessionManager y Coroutines
+import com.budgetnest.Lumen.presentation.ui.navigation.AppRoutes
+import com.budgetnest.Lumen.presentation.ui.navigation.LocalNavStack
+import com.budgetnest.Lumen.presentation.ui.theme.Black
+import com.budgetnest.Lumen.presentation.ui.theme.BlueLightPrimary
+import com.budgetnest.Lumen.presentation.ui.theme.Dimens
+import com.budgetnest.Lumen.presentation.viewmodel.HomeViewModel
+import com.budgetnest.Lumen.presentation.viewmodel.HomeViewModelFactory
 import kotlinx.coroutines.launch
 
 // Clase de datos para los items del BottomBar
@@ -43,20 +37,28 @@ data class BottomNavItem(
 )
 
 @Composable
-fun HomeScreen(
-    // 1. Definimos los parámetros con valores por defecto para que no den error
-    repository: ImporteRepository = MockImporteRepositoryImpl(),
-    viewModel: HomeViewModel = viewModel(
-        factory = HomeViewModelFactory(repository)
-    )
-) {
-    // 2. Observamos el estado del balance (esto reacciona solo)
-    val balanceResource by viewModel.balanceState.collectAsState()
+fun HomeScreen() { // 👈 CORREGIDO: Parámetros limpios.
 
     val context = LocalContext.current
     val navStack = LocalNavStack.current
     val scope = rememberCoroutineScope()
     val sessionManager = remember { SessionManagerImpl(context) }
+
+    // 1. Creamos el repositorio aquí dentro pasándole tu base de datos Room real
+    val repository = remember {
+        MockImporteRepositoryImpl(
+            importeDao = com.budgetnest.Lumen.LumenApp.database.importeDao()
+        )
+    }
+
+    // 2. Inicializamos el ViewModel con tu Factory y el repo
+    val viewModel: HomeViewModel = viewModel(
+        factory = HomeViewModelFactory(repository)
+    )
+
+    // 3. Observamos los estados
+    val balanceResource by viewModel.balanceState.collectAsState()
+
     var selectedItem by remember { mutableIntStateOf(0) }
 
     val items = listOf(
@@ -116,17 +118,15 @@ fun HomeScreen(
                         color = BlueLightPrimary
                     )
 
-                    // 3. Lógica para reflejar el estado real
+                    // Lógica para reflejar el estado real de Room
                     when (val resource = balanceResource) {
                         is Resource.Loading -> {
-                            // Muestra un indicador mientras pasan los 800ms del Mock
                             CircularProgressIndicator(
                                 modifier = Modifier.size(24.dp).padding(top = 8.dp),
                                 color = BlueLightPrimary
                             )
                         }
                         is Resource.Success -> {
-                            // Refleja el balance real calculado en MockDataSource
                             Text(
                                 text = "${resource.data} €",
                                 style = MaterialTheme.typography.displaySmall.copy(fontWeight = FontWeight.ExtraBold),
@@ -134,7 +134,6 @@ fun HomeScreen(
                             )
                         }
                         is Resource.Error -> {
-                            // En caso de que el repositorio devuelva un error
                             Text(
                                 text = "Error de conexión",
                                 color = Color.Red,

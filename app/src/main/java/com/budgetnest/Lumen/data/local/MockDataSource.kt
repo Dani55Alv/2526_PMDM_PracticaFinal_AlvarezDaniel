@@ -18,7 +18,8 @@ object MockDataSource {
             concepto = "Créditos",
             valorImporte = 980.0,
             fechaCreacion = "2026-02-25",
-            categoria = TransactionCategory.HOUSING
+            categoria = TransactionCategory.HOUSING,
+            graficoId = 1
 
         ),
         Importe(
@@ -26,7 +27,8 @@ object MockDataSource {
             concepto = "Alimentación",
             valorImporte = 32.0,
             fechaCreacion = "2026-02-25",
-            categoria = TransactionCategory.FOOD
+            categoria = TransactionCategory.FOOD,
+            graficoId = 1
         )
 
     )

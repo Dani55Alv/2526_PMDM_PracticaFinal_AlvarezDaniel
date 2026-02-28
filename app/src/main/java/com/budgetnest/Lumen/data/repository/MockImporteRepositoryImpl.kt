@@ -12,6 +12,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
 import java.text.SimpleDateFormat
 import java.util.Locale
+
 class MockImporteRepositoryImpl(
     private val importeDao: ImporteDao
 ) : ImporteRepository {
@@ -40,21 +41,25 @@ class MockImporteRepositoryImpl(
             .catch { e ->
                 emit(Resource.Error(AppError.Unknown(e.message ?: "Error al buscar")))
             }
-
-    override suspend fun guardarImporte(importe: Importe, idGrafico: Int): Resource<Unit> {
+    override suspend fun guardarImporte(importe: Importe): Resource<Unit> {
         return try {
-            // Usamos el mapper que creamos antes pasando el idGrafico
-            val entity = importe.toEntity(idGrafico)
+            // 1. Usamos tu función mapper toEntity() para traducir el dato
+            val entity = importe.toEntity()
+
+            // 2. Le decimos al DAO de Room que lo guarde en la base de datos
             importeDao.insertarImporte(entity)
+
+            // 3. Devolvemos un éxito si todo ha ido bien
             Resource.Success(Unit)
         } catch (e: Exception) {
-            Resource.Error(AppError.Unknown(e.message ?: "Error"))
+            // 4. Si algo falla, devolvemos el error atrapado
+            Resource.Error(AppError.Unknown(e.message ?: "Error al guardar el importe"))
         }
     }
+
     override suspend fun eliminarImporte(importe: Importe): Resource<Unit> {
         return try {
-
-            importeDao.eliminarImporte(importe.toEntity(importe.graficoId))
+            importeDao.eliminarImporte(importe.toEntity())
             Resource.Success(Unit)
         } catch (e: Exception) {
             Resource.Error(AppError.Unknown(e.message ?: "Error al eliminar"))
@@ -73,28 +78,24 @@ class MockImporteRepositoryImpl(
 }
 
 /**
- * MAPPERS: Si 'cantidad' o 'concepto' salen en rojo,
- * cámbialos por el nombre exacto que pusiste en tus clases Importe e ImporteEntity.
+ * MAPPERS: Transforman entre Entity de Room y Modelo de la UI
  */
 fun ImporteEntity.toDomain(): Importe {
-    // Creamos un formateador para convertir Date a String
     val formatter = SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault())
 
     return Importe(
-        id = this.idImporte,              // Mapea idImporte -> id
+        id = this.idImporte,
         valorImporte = this.valorImporte,
         concepto = this.concepto,
-        // Convertimos el Date de la Entity al String que espera el modelo
         fechaCreacion = formatter.format(this.fechaCreacion),
         categoria = this.categoria,
         graficoId = this.graficoId
     )
 }
-fun Importe.toEntity(idDelGrafico: Int): ImporteEntity {
-    // 1. Necesitamos convertir el String de la fecha de vuelta a un objeto Date
+
+fun Importe.toEntity(): ImporteEntity {
     val formatter = SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault())
 
-    // Intentamos convertir la fecha, si falla usamos la fecha actual por defecto
     val fechaComoDate = try {
         formatter.parse(this.fechaCreacion) ?: java.util.Date()
     } catch (e: Exception) {
@@ -105,8 +106,8 @@ fun Importe.toEntity(idDelGrafico: Int): ImporteEntity {
         idImporte = this.id,
         valorImporte = this.valorImporte,
         concepto = this.concepto,
-        fechaCreacion = fechaComoDate,      // <--- Ahora pasamos un Date, no un String
+        fechaCreacion = fechaComoDate,
         categoria = this.categoria,
-        graficoId = idDelGrafico
+        graficoId = this.graficoId // Lo sacamos directo de tu modelo
     )
 }

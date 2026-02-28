@@ -12,11 +12,11 @@ import kotlinx.coroutines.flow.Flow
 interface ImporteDao {
 
     // Obtiene los importes de un gráfico (útil para ver el detalle de una tarjeta)
-    @Query("SELECT * FROM importes WHERE graficoId = :graficoId ORDER BY fechaCreacion DESC")
+    @Query("SELECT * FROM importe WHERE ID_GRAFICO_FK = :graficoId ORDER BY Fecha DESC")
     fun getImportesByGrafico(graficoId: Int): Flow<List<ImporteEntity>>
 
     // Busca un importe concreto por su ID
-    @Query("SELECT * FROM importes WHERE idImporte = :id")
+    @Query("SELECT * FROM importe WHERE ID_importe = :id")
     fun getImporteById(id: Int): Flow<ImporteEntity?>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
@@ -30,15 +30,15 @@ interface ImporteDao {
      * Usamos el JOIN porque el Importe no conoce al Usuario directamente.
      */
     @Query("""
-        SELECT SUM(i.valorImporte) FROM importes i
-        INNER JOIN graficos g ON i.graficoId = g.idGrafico
+        SELECT SUM(i.Importe) FROM importe i
+        INNER JOIN grafico g ON i.ID_GRAFICO_FK = g.ID_grafico
         WHERE g.ID_usuario_FK = :idUsuario
     """)
     fun getBalanceTotalUsuario(idUsuario: Int): Flow<Double?>
 
 
     // --- NUEVA FUNCIÓN AÑADIDA ---
-    @Query("SELECT * FROM importes ORDER BY fechaCreacion DESC")
+    @Query("SELECT * FROM importe ORDER BY Fecha DESC")
     fun getAllImportes(): Flow<List<ImporteEntity>>
 
 
@@ -48,7 +48,7 @@ interface ImporteDao {
     suspend fun deleteImporte(importe: ImporteEntity)
 
 
-    @Query("SELECT SUM(valorImporte) FROM importes")
+    @Query("SELECT SUM(Importe) FROM importe")
     fun getSumOfImportes(): Flow<Double?>
 
 

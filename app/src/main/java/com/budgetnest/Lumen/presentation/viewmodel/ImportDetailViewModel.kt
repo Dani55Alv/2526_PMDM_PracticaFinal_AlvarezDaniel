@@ -37,7 +37,7 @@ class ImporteDetailViewModel(
         importeActual?.let {
             viewModelScope.launch {
                 // Actualizamos en Room y la UI se refrescará sola por el Flow
-                repository.guardarImporte(it.copy(concepto = nuevoConcepto), it.graficoId)
+                repository.guardarImporte(it.copy(concepto = nuevoConcepto))
             }
         }
     }
