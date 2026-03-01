@@ -77,6 +77,19 @@ class AuthRepositoryImpl : AuthRepository {
 
         return RegisterResult.Success(username = username)
     }
+
+    override suspend fun loginWithGoogle(email: String, name: String): LoginResult {
+        delay(1000) // Simulamos conexión
+
+        // Si el usuario de Google no existe en nuestra "base de datos", lo registramos automáticamente
+        if (!registeredUsers.containsKey(email)) {
+            registeredUsers[email] = UserData(email, email, "google_oauth_token")
+        }
+
+        // Devolvemos éxito usando su email como identificador de sesión
+        return LoginResult.Success(username = email)
+    }
+
 }
 
 /**
