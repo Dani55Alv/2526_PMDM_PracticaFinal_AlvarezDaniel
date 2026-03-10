@@ -16,9 +16,18 @@ interface UsuarioDao {
     fun getUsuariosById(nombreUsuario: String, idUsuario: Int): Flow<List<UsuarioEntity>>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertarUsuario(entry: UsuarioEntity)
+    suspend fun insertarUsuario(usuario: UsuarioEntity)
+
+
+
 
     // Borrado usando el nuevo nombre idUsuario
     @Query("DELETE FROM usuario WHERE Nombre_usuario = :nombreUsuario AND ID_usuario = :id")
     suspend fun deleteUsuario(nombreUsuario: String, id: Int)
+
+
+    // En UsuarioDao.kt
+    @Query("SELECT * FROM usuario WHERE Nombre_usuario = :username COLLATE NOCASE AND Password = :password LIMIT 1")
+    suspend fun login(username: String, password: String): UsuarioEntity?
+
 }

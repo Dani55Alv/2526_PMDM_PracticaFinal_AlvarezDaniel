@@ -3,6 +3,7 @@ package com.budgetnest.Lumen.presentation.ui.screens
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Person
@@ -18,7 +19,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.budgetnest.Lumen.R
 import com.budgetnest.Lumen.data.local.SessionManagerImpl
-import com.budgetnest.Lumen.data.repository.MockImporteRepositoryImpl
 import com.budgetnest.Lumen.domain.model.Resource
 import com.budgetnest.Lumen.presentation.ui.navigation.AppRoutes
 import com.budgetnest.Lumen.presentation.ui.navigation.LocalNavStack
@@ -26,8 +26,8 @@ import com.budgetnest.Lumen.presentation.ui.theme.Black
 import com.budgetnest.Lumen.presentation.ui.theme.BlueLightPrimary
 import com.budgetnest.Lumen.presentation.ui.theme.Dimens
 import com.budgetnest.Lumen.presentation.viewmodel.HomeViewModel
-import com.budgetnest.Lumen.presentation.viewmodel.HomeViewModelFactory
 import kotlinx.coroutines.launch
+import org.koin.androidx.compose.koinViewModel
 
 // Clase de datos para los items del BottomBar
 data class BottomNavItem(
@@ -37,33 +37,27 @@ data class BottomNavItem(
 )
 
 @Composable
-fun HomeScreen() { // 👈 CORREGIDO: Parámetros limpios.
+fun HomeScreen(
+    viewModel: HomeViewModel = koinViewModel()
 
-    val context = LocalContext.current
+) {
+
     val navStack = LocalNavStack.current
-    val scope = rememberCoroutineScope()
-    val sessionManager = remember { SessionManagerImpl(context) }
-
-    // 1. Creamos el repositorio aquí dentro pasándole tu base de datos Room real
-    val repository = remember {
-        MockImporteRepositoryImpl(
-            importeDao = com.budgetnest.Lumen.LumenApp.database.importeDao()
-        )
-    }
-
-    // 2. Inicializamos el ViewModel con tu Factory y el repo
-    val viewModel: HomeViewModel = viewModel(
-        factory = HomeViewModelFactory(repository)
-    )
 
     // 3. Observamos los estados
+
+    val nombre by viewModel.userName.collectAsState()
+
     val balanceResource by viewModel.balanceState.collectAsState()
+
+
+
 
     var selectedItem by remember { mutableIntStateOf(0) }
 
     val items = listOf(
         BottomNavItem(stringResource(R.string.home_nav_home), Icons.Filled.Home, AppRoutes.Home),
-        BottomNavItem(stringResource(R.string.home_nav_library), Icons.Filled.Favorite, AppRoutes.Graficos),
+        BottomNavItem(stringResource(R.string.home_nav_library), Icons.Filled.BarChart, AppRoutes.Graficos),
         BottomNavItem(stringResource(R.string.home_nav_profile), Icons.Filled.Person, AppRoutes.Profile)
     )
 
@@ -96,7 +90,7 @@ fun HomeScreen() { // 👈 CORREGIDO: Parámetros limpios.
             horizontalAlignment = Alignment.Start
         ) {
             Text(
-                text = "Hola, Usuario 👋",
+                text = "Hola, $nombre 👋",
                 style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
                 color = MaterialTheme.colorScheme.primary
             )
@@ -148,8 +142,7 @@ fun HomeScreen() { // 👈 CORREGIDO: Parámetros limpios.
 
             Button(
                 onClick = {
-                    scope.launch {
-                        sessionManager.clearSession()
+                    viewModel.logout {
                         navStack.clear()
                         navStack.add(AppRoutes.Login)
                     }

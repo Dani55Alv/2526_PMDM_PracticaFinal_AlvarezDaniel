@@ -2,7 +2,9 @@ package com.budgetnest.Lumen.presentation.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.budgetnest.Lumen.data.repository.AuthRepositoryImpl
+import com.budgetnest.Lumen.domain.model.Resource
+import com.budgetnest.Lumen.domain.repository.UsuarioRepository
+import com.budgetnest.Lumen.data.local.SessionManager
 import com.budgetnest.Lumen.domain.repository.AuthRepository
 import com.budgetnest.Lumen.domain.repository.LoginResult
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -10,18 +12,10 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import android.content.Context
-import com.budgetnest.Lumen.data.local.SessionManagerImpl
-import com.budgetnest.Lumen.data.local.SessionManager
-
-
-// El UiState esta abajo de este fichero, se llama "LoginUiState"
-
 
 class LoginViewModel(
-    context: Context,
-    private val authRepository: AuthRepository = AuthRepositoryImpl(),
-            private val sessionManager: SessionManager = SessionManagerImpl(context)
+    private val authRepository: AuthRepository,
+    private val sessionManager: SessionManager
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(LoginUiState())
@@ -35,58 +29,38 @@ class LoginViewModel(
         _uiState.update { it.copy(password = newPassword, errorMessage = null) }
     }
 
-    /**
-     * Lógica de login integrada con el Repositorio real
-     */
     fun onLoginClick() {
         val currentUsername = _uiState.value.username
         val currentPassword = _uiState.value.password
 
-        // 1. Validaciones básicas de UI
-        if (currentUsername.isBlank()) {
-            _uiState.update { it.copy(errorMessage = "Username cannot be empty") }
-            return
-        }
-        if (currentPassword.isBlank()) {
-            _uiState.update { it.copy(errorMessage = "Password cannot be empty") }
+        if (currentUsername.isBlank() || currentPassword.isBlank()) {
+            _uiState.update { it.copy(errorMessage = "Campos obligatorios") }
             return
         }
 
-        // 2. Proceso asíncrono con el Repositorio
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, errorMessage = null) }
 
-            // Llamamos al repositorio (que ya tiene el delay de 1.5s configurado)
             val result = authRepository.login(currentUsername, currentPassword)
 
-            // 3. Manejamos el resultado usando con when
             when (result) {
                 is LoginResult.Success -> {
-
-                    // 💾 Guardar sesión en DataStore
+                    val usuario = result
                     sessionManager.saveSession(result.username)
-
                     _uiState.update {
-                        it.copy(
-                            isLoading = false,
-                            isLoginSuccessful = true,
-                            errorMessage = null
-                        )
+                        it.copy(isLoading = false, isLoginSuccessful = true)
                     }
                 }
                 is LoginResult.Error -> {
                     _uiState.update {
-                        it.copy(
-                            isLoading = false,
-                            isLoginSuccessful = false,
-                            errorMessage = result.message
-                        )
+                        it.copy(isLoading = false, errorMessage = "Usuario o contraseña incorrectos")
                     }
                 }
             }
         }
-    }
+    } // 👈 Aquí termina onLoginClick
 
+    // Estas funciones deben estar fuera de onLoginClick, pero dentro de la clase
     fun clearError() {
         _uiState.update { it.copy(errorMessage = null) }
     }
@@ -94,4 +68,4 @@ class LoginViewModel(
     fun resetLoginSuccess() {
         _uiState.update { it.copy(isLoginSuccessful = false) }
     }
-}
+} // 👈 Aquí termina la clase LoginViewModel

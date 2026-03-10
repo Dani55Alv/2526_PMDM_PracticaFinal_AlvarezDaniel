@@ -1,12 +1,9 @@
 package com.budgetnest.Lumen.presentation.viewmodel
 
-import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.budgetnest.Lumen.data.local.SessionManager
-import com.budgetnest.Lumen.data.local.SessionManagerImpl
 import com.budgetnest.Lumen.domain.repository.AuthRepository
-import com.budgetnest.Lumen.data.repository.AuthRepositoryImpl
 import com.budgetnest.Lumen.domain.repository.RegisterResult
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -18,9 +15,8 @@ import kotlinx.coroutines.launch
  * ViewModel para gestionar el estado y la lógica de la pantalla de Registro
  */
 class RegisterViewModel(
-    context: Context,
-    private val authRepository: AuthRepository = AuthRepositoryImpl(),
-    private val sessionManager: SessionManager = SessionManagerImpl(context)
+    private val authRepository: AuthRepository,
+    private val sessionManager: SessionManager
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(RegisterUiState())
@@ -126,4 +122,20 @@ class RegisterViewModel(
     fun resetRegisterSuccess() {
         _uiState.update { it.copy(isRegisterSuccessful = false) }
     }
-}
+
+    fun registrarNuevoUsuario(nombre: String, correo: String, pass: String) {
+        viewModelScope.launch {
+            // 1. Llamamos a la función correcta: .register(...)
+            val resultado = authRepository.register(nombre, correo, pass)
+
+            if (resultado is RegisterResult.Success) {
+                // 2. 🚀 Guardamos la sesión para que Daniel no tenga que loguearse luego
+                sessionManager.saveSession(nombre)
+
+
+            } else if (resultado is RegisterResult.Error) {
+                // Manejar el error si hace falta
+            }
+        }
+    }
+    }

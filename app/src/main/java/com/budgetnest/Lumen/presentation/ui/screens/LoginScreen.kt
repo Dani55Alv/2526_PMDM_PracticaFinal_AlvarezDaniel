@@ -23,12 +23,9 @@ import com.budgetnest.Lumen.presentation.viewmodel.LoginViewModelFactory
 
 @Composable
 fun LoginScreen(
-    viewModel: LoginViewModel = viewModel(
-        factory = LoginViewModelFactory(LocalContext.current)  // 👈 Pasar Context
-
-    ), // 🎯 Conexión con el ViewModel
+    viewModel: LoginViewModel, // 👈 Quita la inicialización por defecto (el "= viewModel(...)")
     onNavigateToRegister: () -> Unit = {},
-    onLoginSuccess: () -> Unit = {} // 🚀 Callback para cambiar de pantalla
+    onLoginSuccess: () -> Unit = {}
 ) {
     // 👀 Observamos el estado del ViewModel
     val uiState by viewModel.uiState.collectAsState()

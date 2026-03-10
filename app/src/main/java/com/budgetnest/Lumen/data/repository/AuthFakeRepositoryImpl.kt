@@ -11,7 +11,7 @@ import kotlinx.coroutines.delay
  * Esta implementación valida credenciales contra una lista local.
  * Simula el comportamiento de una fuente de datos real con delay.
  */
-class AuthRepositoryImpl : AuthRepository {
+class AuthFakeRepositoryImpl : AuthRepository {
 
     /**
      * Usuarios válidos para login (simulación local)

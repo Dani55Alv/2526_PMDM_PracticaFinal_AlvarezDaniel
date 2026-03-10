@@ -34,4 +34,5 @@ interface AuthRepository {
         password: String
     ): RegisterResult
 
+
 }

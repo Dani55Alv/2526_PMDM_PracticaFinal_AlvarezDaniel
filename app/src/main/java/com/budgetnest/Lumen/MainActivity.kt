@@ -12,6 +12,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
 import com.budgetnest.Lumen.presentation.ui.navigation.AppNavigation
 import com.budgetnest.Lumen.presentation.ui.theme.LumenTheme
+import org.koin.compose.KoinContext
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -19,13 +20,10 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             LumenTheme {
-                Surface(
-                    modifier = Modifier.fillMaxSize(),
-                    color = MaterialTheme.colorScheme.background // Esto forzará tu azul EBF0F2
-                ) {
+                KoinContext {
                     AppNavigation()
                 }
             }
+            }
         }
     }
-}

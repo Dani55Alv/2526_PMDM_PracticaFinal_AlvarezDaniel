@@ -1,10 +1,7 @@
 package com.budgetnest.Lumen.data.local
 
 import kotlinx.coroutines.flow.Flow
-import android.content.Context
-import androidx.datastore.core.DataStore
-import androidx.datastore.preferences.core.Preferences
-import androidx.datastore.preferences.preferencesDataStore
+
 /**
  * 📋 Interfaz que define las operaciones de gestión de sesión
  *
@@ -42,7 +39,7 @@ interface SessionManager {
      *
      * @return Flow que emite el username o null si no hay sesión
      */
-    fun getUsername(): Flow<String?>
+    fun getUserName(): Flow<String?>
 
     /**
      * Limpia la sesión del usuario (logout)

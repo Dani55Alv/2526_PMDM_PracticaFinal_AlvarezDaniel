@@ -1,3 +1,4 @@
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -8,6 +9,8 @@ plugins {
 
     alias(libs.plugins.ksp)
     alias(libs.plugins.room)
+
+
 }
 
 android {
@@ -34,11 +37,11 @@ android {
         }
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions {
-        jvmTarget = "11"
+        jvmTarget = "17"
     }
     buildFeatures {
         compose = true
@@ -52,6 +55,12 @@ android {
     }
 }
 
+//Para que no de error
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
+    arg("room.incremental", "true")
+    arg("room.expandProjection", "true")
+}
 dependencies {
 
     implementation(libs.androidx.core.ktx)
@@ -85,6 +94,13 @@ dependencies {
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)
     ksp(libs.androidx.room.compiler) // Compilador de Room mediante KSP
+
+    implementation("androidx.sqlite:sqlite-ktx:2.4.0")
+
+
+    // KOIN para Inyección de Dependencias
+    implementation(libs.koin.android)
+    implementation(libs.koin.compose)
 }
 
         //Room persistenca

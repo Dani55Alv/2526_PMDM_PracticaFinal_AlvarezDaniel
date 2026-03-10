@@ -36,17 +36,19 @@ import com.budgetnest.Lumen.R
 
 import com.budgetnest.Lumen.presentation.ui.theme.Dimens
 import com.budgetnest.Lumen.presentation.viewmodel.RegisterViewModel
-import com.budgetnest.Lumen.presentation.viewmodel.RegisterViewModelFactory
+
+// 1. Asegúrate de tener este import arriba
+import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun RegisterScreen(
-    viewModel: RegisterViewModel = viewModel(
-        factory = RegisterViewModelFactory(LocalContext.current)
-    ),
+    // Koin se encarga de todo, ya no necesitas LocalContext ni Factory
+    viewModel: RegisterViewModel = koinViewModel(),
     onRegisterSuccess: () -> Unit = {},
     onNavigateToLogin: () -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsState()
+    // ... resto del código igual
     val snackbarHostState = remember { SnackbarHostState() }
 
     // Mostrar errores

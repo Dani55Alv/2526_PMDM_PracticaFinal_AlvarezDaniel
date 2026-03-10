@@ -13,7 +13,7 @@ import kotlinx.coroutines.flow.onStart
 import java.text.SimpleDateFormat
 import java.util.Locale
 
-class MockImporteRepositoryImpl(
+class ImporteRepositoryImpl(
     private val importeDao: ImporteDao
 ) : ImporteRepository {
 

@@ -7,7 +7,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import kotlinx.coroutines.flow.map
 import kotlin.collections.get
-
+import kotlinx.coroutines.flow.firstOrNull
 /**
  * 🔧 Implementación de SessionManager usando DataStore
  *
@@ -55,7 +55,7 @@ class SessionManagerImpl(
      *
      * @return Flow que emite el username o null si no hay sesión
      */
-    override fun getUsername(): Flow<String?> {
+    override fun getUserName(): Flow<String?> {
         return dataStore.data.map { preferences ->
             preferences[USERNAME]
         }
