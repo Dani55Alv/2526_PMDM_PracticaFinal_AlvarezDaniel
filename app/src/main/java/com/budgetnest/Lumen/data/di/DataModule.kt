@@ -15,21 +15,16 @@ import org.koin.dsl.module
 
 val dataModule = module {
 
-    // Proveer la base de datos (Singleton)
+    // 1. Base de Datos y DAOs (Deben ser Single)
     single { LumenApp.database }
-
-    // Proveer el DAO sacándolo de la base de datos
     single { get<AppDatabase>().usuarioDao() }
+    single { get<AppDatabase>().importeDao() }
 
-    // Proveer SessionManager (Usa androidContext() para las SharedPreferences)
+    // 2. Gestión de Sesión (Debe ser Single para que todos lean lo mismo)
     single<SessionManager> { SessionManagerImpl(androidContext()) }
 
-    // Proveer el Repositorio (Koin le pasa el DAO automáticamente con get())
-    single<AuthRepository> { AuthTrueRepositoryImpl(get()) }
-
-
-    single { LumenApp.database.importeDao() }
-
-    single<ImporteRepository> { ImporteRepositoryImpl(get()) }
+    // 3. Repositorios (Cambiamos a factory para que no guarden basura de sesiones anteriores)
+    factory<AuthRepository> { AuthTrueRepositoryImpl(get()) }
+    factory<ImporteRepository> { ImporteRepositoryImpl(get()) }
 
     }

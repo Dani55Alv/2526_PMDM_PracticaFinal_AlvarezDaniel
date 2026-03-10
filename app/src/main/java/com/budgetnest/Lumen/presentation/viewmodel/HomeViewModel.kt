@@ -13,36 +13,28 @@ class HomeViewModel(
     private val sessionManager: SessionManager
 ) : ViewModel() {
 
-    // 1. Estado para el nombre del usuario
-    private val _userName = MutableStateFlow("Usuario")
-    val userName: StateFlow<String> = _userName.asStateFlow()
-
-    init {
-        // 2. Cargamos el nombre al iniciar
-        cargarNombreUsuario()
-    }
-
-    private fun cargarNombreUsuario() {
-        viewModelScope.launch {
-            // .firstOrNull() obtiene el valor actual del Flow de DataStore
-            val nombre = sessionManager.getUserName().firstOrNull()
-
-            if (!nombre.isNullOrBlank()) {
-                _userName.value = nombre
-            }
+    // ✅ REACTIVO: Ya no usamos init ni variables privadas.
+    // Este Flow "escucha" al SessionManager constantemente.
+    // Si haces login con otro usuario, el nombre cambia AQUÍ al instante.
+    val userName: StateFlow<String> = sessionManager.getUserName()
+        .map { nombre ->
+            if (nombre.isNullOrBlank()) "Usuario" else nombre
         }
-    }
-
-    // HomeViewModel.kt
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = "Cargando..."
+        )
 
     fun logout(onSuccess: () -> Unit) {
         viewModelScope.launch {
-            sessionManager.clearSession() // Borra a Daniel de la memoria
-            onSuccess() // Avisa a la pantalla para que navegue
+            sessionManager.clearSession()
+            // Al limpiar la sesión, el Flow de arriba emitirá "Usuario" solo
+            onSuccess()
         }
     }
 
-    // 3. Estado del Balance
+    // Tu balance ya era reactivo (stateIn), así que está perfecto
     val balanceState: StateFlow<Resource<Double>> = useCases.obtenerBalanceTotal()
         .stateIn(
             scope = viewModelScope,
@@ -50,4 +42,3 @@ class HomeViewModel(
             initialValue = Resource.Loading
         )
 }
-

@@ -101,6 +101,12 @@ dependencies {
     // KOIN para Inyección de Dependencias
     implementation(libs.koin.android)
     implementation(libs.koin.compose)
+
+    //Google Athenticator
+    implementation(libs.androidx.credentials)
+    implementation(libs.androidx.credentials.play.auth)
+    implementation(libs.googleid)
+
 }
 
         //Room persistenca

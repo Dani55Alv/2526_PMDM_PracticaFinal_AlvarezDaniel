@@ -21,7 +21,7 @@
 
     <string name="home_welcome_title">Home Screen - Bienvenidos a Lumen</string>
     <string name="home_nav_home">Home</string>
-    <string name="home_nav_library">Library</string>
+    <string name="home_nav_library">Gráficos</string>
     <string name="home_nav_profile">Perfil</string>
     <string name="home_logout_button">Cerrar Sesión</string>
 

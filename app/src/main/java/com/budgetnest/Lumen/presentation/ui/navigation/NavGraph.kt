@@ -53,15 +53,15 @@ fun AppNavigation() {
 
                 // Pantalla Login
                 entry(AppRoutes.Login) {
-                    // Obtenemos el ViewModel aquí dentro usando la factory
-                    val loginViewModel: LoginViewModel = koinViewModel()
+                    // 1. Borramos la línea de val loginViewModel = koinViewModel() de aquí
+                    // 2. Borramos el parámetro viewModel = loginViewModel de la llamada
+
                     LoginScreen(
-                        // Pásale el viewModel si tu LoginScreen lo requiere
-                        viewModel = loginViewModel,
                         onNavigateToRegister = {
                             backStack.add(AppRoutes.Register)
                         },
                         onLoginSuccess = {
+                            // Esto limpia el historial y nos manda a la Home
                             backStack.clear()
                             backStack.add(AppRoutes.Home)
                         }

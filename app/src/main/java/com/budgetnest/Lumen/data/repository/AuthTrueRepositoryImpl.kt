@@ -7,6 +7,7 @@ import com.budgetnest.Lumen.domain.repository.LoginResult
 import com.budgetnest.Lumen.domain.repository.RegisterResult
 import com.budgetnest.Lumen.data.local.entities.UsuarioEntity
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
 /**
@@ -40,8 +41,6 @@ class AuthTrueRepositoryImpl(
     }
 
 
-
-
     override suspend fun register(username: String, email: String, password: String): RegisterResult = withContext(Dispatchers.IO) {
         try {
             // Creamos la entidad mapeando los nombres de columna correctos
@@ -57,4 +56,30 @@ class AuthTrueRepositoryImpl(
         }
 
     }
+
+
+    override suspend fun loginWithGoogle(email: String, name: String): LoginResult = withContext(Dispatchers.IO) {
+        try {
+            // 1. Buscamos si el usuario ya existe en la tabla de Room por su correo
+            val usuarioExistente = usuarioDao.obtenerUsuarioPorEmail(email)
+
+            return@withContext if (usuarioExistente != null) {
+                // ✅ Ya existe: Login directo
+                LoginResult.Success(username = usuarioExistente.nombreUsuario)
+            } else {
+                // 🆕 No existe: Lo registramos automáticamente en Room
+                val nuevoUsuario = UsuarioEntity(
+                    nombreUsuario = name, // El nombre que viene de Google
+                    password = "OAUTH_USER", // Password ficticio porque usa Google
+                    email = email
+                )
+                usuarioDao.insertarUsuario(nuevoUsuario)
+                println("DEBUG_LUMEN: ¡Inserción en Room completada!") // 👈 Mira si sale esto en Logcat
+                LoginResult.Success(username = name)
+            }
+        } catch (e: Exception) {
+            LoginResult.Error("Error en el registro con Google: ${e.message}")
+        }
+    }
+
 }
