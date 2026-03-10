@@ -35,7 +35,7 @@ fun ProfileScreen() {
     val items = listOf(
         BottomNavItem("Home", Icons.Filled.Home, AppRoutes.Home),
         BottomNavItem("Library", Icons.Filled.Favorite, AppRoutes.Graficos),
-        BottomNavItem("Profile", Icons.Filled.Person, AppRoutes.Profile)
+        BottomNavItem("Perfil", Icons.Filled.Person, AppRoutes.Profile)
     )
 
     Scaffold(

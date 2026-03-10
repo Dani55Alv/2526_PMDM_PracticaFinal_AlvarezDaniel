@@ -15,8 +15,16 @@ interface AuthRepository {
      * @param password Contraseña
      * @return LoginResult indicando éxito o error
      */
-    suspend fun login(username: String, password: String): LoginResult
+    suspend fun login(
+        username: String,
+        password: String)
+    : LoginResult
 
+
+    //Google Authenticator
+    suspend fun loginWithGoogle(email: String,
+                                name: String
+    ): LoginResult
 
     //Registro
 
