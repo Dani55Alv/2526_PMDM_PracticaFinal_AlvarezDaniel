@@ -1,0 +1,39 @@
+<resources>
+
+    <string name="app_name">Lumen Corp</string>
+    <string name="inicia_sesion_lumen">Log in to Lumen</string>
+    <string name="ya_tienes_cuenta_login_Pregunta">Already have an account? Log in</string>
+    <string name="registrarse">Sign Up</string>
+    <string name="creando_cuenta">Creating Account…</string>
+    <string name="confirmar_password_label">Confirm Password</string>
+    <string name="confirmar_password_placeHolder">Re-enter your password</string>
+    <string name="password">Password</string>
+    <string name="introduce_password">Enter your password</string>
+    <string name="crea_cuenta_titulo">Create Account</string>
+    <string name="placeHolder_usuario">Enter your username</string>
+    <string name="label_usuario">Username</string>
+    <string name="label_email">Email</string>
+    <string name="placeHolder_email">Enter your email</string>
+
+    <string name="home_welcome_title">Home Screen - Welcome to Lumen</string>
+    <string name="home_nav_home">Home</string>
+    <string name="home_nav_library">Library</string>
+    <string name="home_nav_profile">Profile</string>
+    <string name="home_logout_button">Log Out</string>
+
+    <string name="login_label_usuario">Username</string>
+    <string name="login_placeholder_usuario">Enter your username</string>
+    <string name="login_label_password">Password</string>
+    <string name="login_placeholder_password">Enter your password</string>
+    <string name="login_button_entrar">Log In</string>
+    <string name="login_button_cargando">Loading…</string>
+    <string name="login_footer_corp">Lumen Corp</string>
+
+    <!--Perfil -->
+    <string name="perfil_titulo">My Profile</string>
+    <string name="perfil_nombre">Username</string>
+    <string name="perfil_correo">Email Address</string>
+    <string name="perfil_ajustes">Account Settings</string>
+    <string name="perfil_cargando">Loading profile…</string>
+
+</resources>

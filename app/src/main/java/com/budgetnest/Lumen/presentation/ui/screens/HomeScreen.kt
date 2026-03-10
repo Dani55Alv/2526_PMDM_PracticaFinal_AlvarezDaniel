@@ -1,24 +1,27 @@
 package com.budgetnest.Lumen.presentation.ui.screens
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BarChart
-import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.TrendingDown
+import androidx.compose.material.icons.filled.TrendingUp
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.budgetnest.Lumen.R
-import com.budgetnest.Lumen.data.local.SessionManagerImpl
 import com.budgetnest.Lumen.domain.model.Resource
 import com.budgetnest.Lumen.presentation.ui.navigation.AppRoutes
 import com.budgetnest.Lumen.presentation.ui.navigation.LocalNavStack
@@ -26,7 +29,6 @@ import com.budgetnest.Lumen.presentation.ui.theme.Black
 import com.budgetnest.Lumen.presentation.ui.theme.BlueLightPrimary
 import com.budgetnest.Lumen.presentation.ui.theme.Dimens
 import com.budgetnest.Lumen.presentation.viewmodel.HomeViewModel
-import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
 
 // Clase de datos para los items del BottomBar
@@ -39,19 +41,12 @@ data class BottomNavItem(
 @Composable
 fun HomeScreen(
     viewModel: HomeViewModel = koinViewModel()
-
 ) {
-
     val navStack = LocalNavStack.current
 
     // 3. Observamos los estados
-
     val nombre by viewModel.userName.collectAsState()
-
     val balanceResource by viewModel.balanceState.collectAsState()
-
-
-
 
     var selectedItem by remember { mutableIntStateOf(0) }
 
@@ -138,8 +133,52 @@ fun HomeScreen(
                 }
             }
 
+            Spacer(modifier = Modifier.height(32.dp))
+
+            // --- NUEVA SECCIÓN: MERCADO CRYPTO ---
+            Text(
+                text = "Mercado en vivo",
+                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                color = MaterialTheme.colorScheme.secondary
+            )
+            Spacer(modifier = Modifier.height(16.dp))
+
+            // Fila con scroll horizontal para las tarjetas
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
+                CryptoCard(
+                    name = "Bitcoin",
+                    symbol = "BTC",
+                    price = "$ 64,230.50",
+                    change = "+2.4%",
+                    isPositive = true,
+                    iconColor = Color(0xFFF7931A) // Naranja
+                )
+                CryptoCard(
+                    name = "Ethereum",
+                    symbol = "ETH",
+                    price = "$ 3,450.00",
+                    change = "+1.2%",
+                    isPositive = true,
+                    iconColor = Color(0xFF627EEA) // Azul
+                )
+                CryptoCard(
+                    name = "Solana",
+                    symbol = "SOL",
+                    price = "$ 145.20",
+                    change = "-0.5%",
+                    isPositive = false,
+                    iconColor = Color(0xFF14F195) // Verde
+                )
+            }
+
             Spacer(modifier = Modifier.weight(1f))
 
+            // --- BOTÓN CERRAR SESIÓN ---
             Button(
                 onClick = {
                     viewModel.logout {
@@ -155,11 +194,88 @@ fun HomeScreen(
                 colors = ButtonDefaults.buttonColors(
                     containerColor = Color.Blue.copy(alpha = 0.8f),
                     contentColor = Color.White
-                )
+                ),
+                shape = RoundedCornerShape(MaterialTheme.Dimens.small)
             ) {
                 Text(
                     text = stringResource(R.string.home_logout_button),
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
+                )
+            }
+        }
+    }
+}
+
+// --- COMPONENTE VISUAL PARA LAS TARJETAS CRYPTO ---
+@Composable
+fun CryptoCard(
+    name: String,
+    symbol: String,
+    price: String,
+    change: String,
+    isPositive: Boolean,
+    iconColor: Color
+) {
+    Card(
+        modifier = Modifier.width(160.dp),
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp)
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    modifier = Modifier
+                        .size(32.dp)
+                        .clip(CircleShape)
+                        .background(iconColor.copy(alpha = 0.2f)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = symbol.take(1),
+                        color = iconColor,
+                        fontWeight = FontWeight.ExtraBold
+                    )
+                }
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(
+                    text = symbol,
+                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
+                )
+            }
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            Text(
+                text = name,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.secondary
+            )
+
+            Spacer(modifier = Modifier.height(4.dp))
+
+            Text(
+                text = price,
+                style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.ExtraBold),
+                color = MaterialTheme.colorScheme.onSurface
+            )
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(
+                    imageVector = if (isPositive) Icons.Filled.TrendingUp else Icons.Filled.TrendingDown,
+                    contentDescription = null,
+                    tint = if (isPositive) Color(0xFF4CAF50) else Color(0xFFF44336),
+                    modifier = Modifier.size(16.dp)
+                )
+                Spacer(modifier = Modifier.width(4.dp))
+                Text(
+                    text = change,
+                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                    color = if (isPositive) Color(0xFF4CAF50) else Color(0xFFF44336)
                 )
             }
         }

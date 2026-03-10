@@ -34,4 +34,11 @@
     <string name="login_button_entrar">Iniciar Sesión</string>
     <string name="login_button_cargando">Cargando…</string>
     <string name="login_footer_corp">Lumen Corp</string>
+
+    <!-- Pegina de perfil -->
+    <string name="perfil_titulo">Mi Perfil</string>
+    <string name="perfil_nombre">Nombre de usuario</string>
+    <string name="perfil_correo">Correo electrónico</string>
+    <string name="perfil_ajustes">Ajustes de la cuenta</string>
+    <string name="perfil_cargando">Cargando perfil…</string>
 </resources>

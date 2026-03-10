@@ -107,6 +107,9 @@ dependencies {
     implementation(libs.androidx.credentials.play.auth)
     implementation(libs.googleid)
 
+    //Cambio de foto de perfil
+    implementation(libs.coil.compose)
+
 }
 
         //Room persistenca

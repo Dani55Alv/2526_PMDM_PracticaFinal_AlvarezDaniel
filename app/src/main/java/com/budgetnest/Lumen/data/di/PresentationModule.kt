@@ -2,6 +2,7 @@ package com.budgetnest.Lumen.data.di
 
 import com.budgetnest.Lumen.presentation.viewmodel.HomeViewModel
 import com.budgetnest.Lumen.presentation.viewmodel.LoginViewModel
+import com.budgetnest.Lumen.presentation.viewmodel.ProfileViewModel
 import com.budgetnest.Lumen.presentation.viewmodel.RegisterViewModel
 import com.budgetnest.Lumen.presentation.viewmodel.SplashViewModel
 
@@ -37,6 +38,9 @@ val presentationModule = module {
 
     // HomeViewModel
     viewModelOf(::HomeViewModel)
+
+    // ProfileViewModel
+    viewModelOf(::ProfileViewModel)
 
 
     // DetailViewModel (con parámetro gameId que se pasa desde la Screen)

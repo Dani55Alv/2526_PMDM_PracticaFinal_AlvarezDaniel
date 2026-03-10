@@ -38,4 +38,8 @@ interface UsuarioDao {
     // 2. Opcional: Una forma de obtener todos los usuarios (útil para debug)
     @Query("SELECT * FROM usuario")
     fun getAllUsuarios(): Flow<List<UsuarioEntity>>
+
+    // Busca un usuario por su nombre (para leer los datos completos en el Perfil)
+    @Query("SELECT * FROM usuario WHERE Nombre_usuario = :nombreUsuario LIMIT 1")
+    fun getUsuarioByNombre(nombreUsuario: String): Flow<UsuarioEntity?>
 }
