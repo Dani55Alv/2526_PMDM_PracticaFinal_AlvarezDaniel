@@ -35,10 +35,58 @@
     <string name="login_button_cargando">Cargando…</string>
     <string name="login_footer_corp">Lumen Corp</string>
 
-    <!-- Pegina de perfil -->
-    <string name="perfil_titulo">Mi Perfil</string>
-    <string name="perfil_nombre">Nombre de usuario</string>
-    <string name="perfil_correo">Correo electrónico</string>
+    <!-- Pagina de perfil -->
+    <string name="perfil_titulo">Perfil</string>
+    <string name="perfil_cargando">Cargando perfil...</string>
+    <string name="perfil_nombre">Nombre</string>
+    <string name="perfil_correo">Correo Electrónico</string>
     <string name="perfil_ajustes">Ajustes de la cuenta</string>
-    <string name="perfil_cargando">Cargando perfil…</string>
+    <string name="perfil_cd_foto">Foto de perfil</string>
+    <string name="perfil_cd_avatar">Avatar</string>
+    <string name="perfil_cd_cambiar_foto">Cambiar foto</string>
+
+    <string name="perfil_tema_titulo">Tema de la aplicación</string>
+    <string name="perfil_tema_sistema">Sistema</string>
+    <string name="perfil_tema_claro">Claro</string>
+    <string name="perfil_tema_oscuro">Oscuro</string>
+
+    <string name="perfil_btn_borrar_datos">Borrar todos mis datos</string>
+    <string name="perfil_dialogo_borrar_titulo">⚠️ ¿Estás completamente seguro?</string>
+    <string name="perfil_dialogo_borrar_texto">Esta acción eliminará tu cuenta, tu saldo y todo tu historial de movimientos para siempre. No se puede deshacer.</string>
+    <string name="perfil_dialogo_borrar_confirmar">Sí, borrar todo</string>
+    <string name="perfil_dialogo_borrar_cancelar">Cancelar</string>
+
+    <!-- Pagina home -->
+    <string name="home_saludo">Hola, %1$s 👋</string>
+    <string name="home_balance_titulo">Balance Actual</string>
+    <string name="home_balance_format">%1$s €</string>
+    <string name="home_balance_error">Error de conexión</string>
+    <string name="home_seccion_categorias">Creación de importes por categoría</string>
+
+    <string name="home_categoria_gimnasio">Gimnasio</string>
+    <string name="home_categoria_restaurante">Restaurante</string>
+    <string name="home_categoria_mercado">Mercado</string>
+    <string name="home_categoria_ocio">Ocio</string>
+
+    <string name="home_dialogo_placeholder_monto">0.00 €</string>
+    <string name="home_dialogo_btn_guardar">Guardar</string>
+    <string name="home_dialogo_btn_cancelar">Cancelar</string>
+
+    <string name="home_dialogo_gasto_titulo">Nuevo gasto: %1$s</string>
+    <string name="home_dialogo_gasto_instruccion">Introduce el importe:</string>
+
+    <string name="home_dialogo_ingreso_titulo">Añadir nuevo ingreso</string>
+    <string name="home_dialogo_ingreso_instruccion">Detalles del ingreso:</string>
+    <string name="home_dialogo_ingreso_placeholder_concepto">Concepto (ej. Nómina)</string>
+    <string name="home_dialogo_ingreso_btn_guardar">Guardar Ingreso</string>
+    <string name="home_fab_add_ingreso_desc">Añadir Ingreso</string>
+
+    <!-- Pagina graficos -->
+    <string name="graficos_titulo">Mi Biblioteca</string>
+    <string name="graficos_estado_vacio">No hay datos disponibles para mostrar.</string>
+    <string name="graficos_evolucion_saldo">Evolución del Saldo</string>
+    <string name="graficos_historial_movimientos">Historial de Movimientos</string>
+    <string name="graficos_error">Error: %1$s</string>
+    <string name="graficos_prefijo_gasto">Gasto en </string>
+
 </resources>

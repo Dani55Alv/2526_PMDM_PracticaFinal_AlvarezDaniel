@@ -6,7 +6,9 @@ import kotlinx.serialization.Serializable;
 enum class TransactionCategory {
     SUPERMARKET, // Supermercado
     GYM,       // Comida
-    IEISURE,    // OCIO,
+    LEISURE,    // OCIO,
     RESTAURANT,     // Ingresos
     OTROS      // Otros
+    ,
+
 }

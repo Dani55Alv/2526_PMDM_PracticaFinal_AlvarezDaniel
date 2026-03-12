@@ -69,6 +69,14 @@ class ProfileViewModel(
             sessionManager.saveThemeMode(modo)
         }
     }
+    // Función para cerrar sesión (solo limpia el DataStore)
+    fun logout(onSuccess: () -> Unit) {
+        viewModelScope.launch {
+            sessionManager.clearSession()
+            onSuccess()
+        }
+    }
+
     //funcion para borrar usuario de la BBDD
     fun borrarCuenta(onSuccess: () -> Unit) {
         viewModelScope.launch {

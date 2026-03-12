@@ -1,60 +1,58 @@
 package com.budgetnest.Lumen.presentation.ui.screens
 
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Person
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.budgetnest.Lumen.R
+import com.budgetnest.Lumen.domain.model.Importe
 import com.budgetnest.Lumen.domain.model.Resource
 import com.budgetnest.Lumen.presentation.ui.navigation.AppRoutes
 import com.budgetnest.Lumen.presentation.ui.navigation.LocalNavStack
 import com.budgetnest.Lumen.presentation.ui.theme.Dimens
+import com.budgetnest.Lumen.presentation.viewmodel.GraficosViewModel
+
+// IMPORTS DE VICO
 import com.patrykandpatrick.vico.compose.cartesian.CartesianChartHost
 import com.patrykandpatrick.vico.compose.cartesian.axis.rememberBottomAxis
 import com.patrykandpatrick.vico.compose.cartesian.axis.rememberStartAxis
 import com.patrykandpatrick.vico.compose.cartesian.layer.rememberLineCartesianLayer
 import com.patrykandpatrick.vico.compose.cartesian.rememberCartesianChart
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import org.koin.androidx.compose.koinViewModel // Si usas Koin
-import com.budgetnest.Lumen.presentation.viewmodel.GraficosViewModel
-import androidx.compose.foundation.layout.*
-import androidx.compose.material3.*
-
 import com.patrykandpatrick.vico.core.cartesian.data.CartesianChartModelProducer
 import com.patrykandpatrick.vico.core.cartesian.data.lineSeries
+
+import org.koin.androidx.compose.koinViewModel
+import java.text.SimpleDateFormat
+import java.util.Locale
+
 @Composable
 fun GraficosScreen(
     viewModel: GraficosViewModel = koinViewModel()
 ) {
     val navStack = LocalNavStack.current
     var selectedItem by remember { mutableIntStateOf(1) }
+
     val state by viewModel.importesState.collectAsStateWithLifecycle()
 
     val items = listOf(
-        BottomNavItem("Home", Icons.Filled.Home, AppRoutes.Home),
-        BottomNavItem("Library", Icons.Filled.BarChart, AppRoutes.Graficos),
-        BottomNavItem("Profile", Icons.Filled.Person, AppRoutes.Profile)
+        BottomNavItem(stringResource(R.string.home_nav_home), Icons.Filled.Home, AppRoutes.Home),
+        BottomNavItem(stringResource(R.string.home_nav_library), Icons.Filled.BarChart, AppRoutes.Graficos),
+        BottomNavItem(stringResource(R.string.home_nav_profile), Icons.Filled.Person, AppRoutes.Profile)
     )
 
     Scaffold(
@@ -80,14 +78,17 @@ fun GraficosScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .padding(MaterialTheme.Dimens.paddingMedium),
-            horizontalAlignment = Alignment.CenterHorizontally
+                .padding(horizontal = MaterialTheme.Dimens.paddingMedium)
         ) {
+            Spacer(modifier = Modifier.height(16.dp))
+
             Text(
-                text = "Mi Biblioteca de Gastos",
-                style = MaterialTheme.typography.headlineMedium,
-                modifier = Modifier.padding(bottom = MaterialTheme.Dimens.paddingLarge)
+                text = stringResource(R.string.graficos_titulo),
+                style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
+                color = MaterialTheme.colorScheme.primary
             )
+
+            Spacer(modifier = Modifier.height(16.dp))
 
             when (val resource = state) {
                 is Resource.Loading -> {
@@ -96,61 +97,155 @@ fun GraficosScreen(
                     }
                 }
                 is Resource.Error -> {
-                    Text("Error: ${resource.error}", color = MaterialTheme.colorScheme.error)
+                    Text(
+                        text = stringResource(R.string.graficos_error, resource.error.toString()),
+                        color = MaterialTheme.colorScheme.error
+                    )
                 }
                 is Resource.Success -> {
-                    val datos = resource.data as List<Any>
+                    val datos = resource.data
 
                     if (datos.isEmpty()) {
-                        Text("No hay datos disponibles para mostrar el gráfico.")
+                        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                            Text(
+                                text = stringResource(R.string.graficos_estado_vacio),
+                                color = MaterialTheme.colorScheme.secondary
+                            )
+                        }
                     } else {
-                        // 1. Extraemos las fechas (textos) de la lista de pares
-                        // Si usaste el índice temporal, sacará "0", "1", etc. Si usaste la fecha real, sacará "12/03", etc.
-                        val textosEjeX = datos.map { (it as Pair<String, Double>).first }
-
+                        val textosEjeX = datos.map { formatearFechaCorta(it.fechaCreacion) }
                         val modelProducer = remember { CartesianChartModelProducer() }
 
                         LaunchedEffect(datos) {
                             modelProducer.runTransaction {
-                                lineSeries {
-                                    series(
-                                        datos.map { item ->
-                                            val pair = item as Pair<String, Double>
-                                            pair.second // Solo pasamos el importe (Y)
-                                        }
-                                    )
-                                }
+                                lineSeries { series(datos.map { it.valorImporte }) }
                             }
                         }
 
-                        CartesianChartHost(
-                            chart = rememberCartesianChart(
-                                rememberLineCartesianLayer(),
+                        LazyColumn(
+                            modifier = Modifier.fillMaxSize(),
+                            verticalArrangement = Arrangement.spacedBy(12.dp),
+                            contentPadding = PaddingValues(bottom = 80.dp)
+                        ) {
 
-                                // 2. FORMATEADOR EJE Y: Le añadimos el símbolo € y 2 decimales
-                                startAxis = rememberStartAxis(
-                                    valueFormatter = { value, _, _ ->
-                                        "%.2f €".format(value)
-                                    }
-                                ),
+                            // --- TARJETA DEL GRÁFICO (SIEMPRE EN MODO CLARO) ---
+                            item {
+                                // 🚀 MAGIA AQUÍ: Forzamos que todo lo de dentro use la paleta de colores clara
+                                MaterialTheme(colorScheme = lightColorScheme()) {
+                                    Card(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+                                        shape = RoundedCornerShape(16.dp),
+                                        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+                                    ) {
+                                        Column(modifier = Modifier.padding(16.dp)) {
+                                            Text(
+                                                text = stringResource(R.string.graficos_evolucion_saldo),
+                                                style = MaterialTheme.typography.titleSmall,
+                                                color = MaterialTheme.colorScheme.secondary
+                                            )
+                                            Spacer(modifier = Modifier.height(16.dp))
 
-                                // 3. FORMATEADOR EJE X: Leemos el texto correspondiente a cada punto
-                                bottomAxis = rememberBottomAxis(
-                                    valueFormatter = { value, _, _ ->
-                                        val index = value.toInt()
-                                        // Buscamos el texto. Si por algún motivo el índice no existe, lo dejamos en blanco
-                                        textosEjeX.getOrElse(index) { "" }
+                                            CartesianChartHost(
+                                                chart = rememberCartesianChart(
+                                                    rememberLineCartesianLayer(),
+                                                    startAxis = rememberStartAxis(
+                                                        valueFormatter = { value, _, _ -> "%.0f €".format(value) }
+                                                    ),
+                                                    bottomAxis = rememberBottomAxis(
+                                                        valueFormatter = { value, _, _ ->
+                                                            val index = value.toInt()
+                                                            textosEjeX.getOrElse(index) { "" }
+                                                        }
+                                                    ),
+                                                ),
+                                                modelProducer = modelProducer,
+                                                modifier = Modifier
+                                                    .fillMaxWidth()
+                                                    .height(220.dp)
+                                            )
+                                        }
                                     }
-                                ),
-                            ),
-                            modelProducer = modelProducer,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(300.dp)
-                        )
+                                }
+
+                                Spacer(modifier = Modifier.height(24.dp))
+
+                                Text(
+                                    text = stringResource(R.string.graficos_historial_movimientos),
+                                    style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
+                                    color = MaterialTheme.colorScheme.onBackground
+                                )
+                                Spacer(modifier = Modifier.height(8.dp))
+                            }
+
+                            // --- LA LISTA DE MOVIMIENTOS ---
+                            items(datos.reversed()) { importe ->
+                                ResumenMovimientoItem(importe = importe)
+                            }
+                        }
                     }
                 }
             }
         }
+    }
+}
+
+// --- COMPONENTE DE LA LISTA ---
+// --- COMPONENTE DE LA LISTA ---
+@Composable
+fun ResumenMovimientoItem(importe: Importe) {
+    val esIngreso = importe.valorImporte > 0
+
+    val colorFondo = if (esIngreso) {
+        Color(0xFF4CAF50).copy(alpha = 0.5f)
+    } else {
+        Color(0xFFF44336).copy(alpha = 0.5f)
+    }
+
+    val prefijoGasto = stringResource(R.string.graficos_prefijo_gasto)
+    val conceptoMostrado = importe.concepto.replace("Gasto en", prefijoGasto, ignoreCase = true)
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .background(colorFondo)
+            .padding(horizontal = 16.dp, vertical = 14.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            text = formatearFechaCorta(importe.fechaCreacion),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.8f),
+            modifier = Modifier.width(60.dp)
+        )
+
+        Text(
+            text = conceptoMostrado, // 👈 Ponemos nuestra variable traducida
+            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+            color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier
+                .weight(1f)
+                .padding(horizontal = 12.dp),
+            maxLines = 1
+        )
+
+        Text(
+            text = "${if(esIngreso) "+" else ""}${importe.valorImporte} €",
+            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.ExtraBold),
+            color = MaterialTheme.colorScheme.onSurface
+        )
+    }
+}
+
+fun formatearFechaCorta(fechaIso: String): String {
+    return try {
+        val formatoOriginal = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
+        val fechaDate = formatoOriginal.parse(fechaIso) ?: return fechaIso
+
+        val formatoNuevo = SimpleDateFormat("dd MMM", Locale.getDefault())
+        formatoNuevo.format(fechaDate).lowercase()
+    } catch (e: Exception) {
+        fechaIso
     }
 }

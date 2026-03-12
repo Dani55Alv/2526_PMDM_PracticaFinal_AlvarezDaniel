@@ -1,5 +1,6 @@
 package com.budgetnest.Lumen.data.di
 
+import com.budgetnest.Lumen.presentation.viewmodel.GraficosViewModel
 import com.budgetnest.Lumen.presentation.viewmodel.HomeViewModel
 import com.budgetnest.Lumen.presentation.viewmodel.LoginViewModel
 import com.budgetnest.Lumen.presentation.viewmodel.ProfileViewModel
@@ -41,6 +42,9 @@ val presentationModule = module {
 
     // ProfileViewModel
     viewModelOf(::ProfileViewModel)
+
+    //GraficosViewModel
+    viewModelOf(::GraficosViewModel)
 
 
     // DetailViewModel (con parámetro gameId que se pasa desde la Screen)

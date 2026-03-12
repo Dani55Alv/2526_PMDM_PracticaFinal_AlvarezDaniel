@@ -30,10 +30,56 @@
     <string name="login_footer_corp">Lumen Corp</string>
 
     <!--Perfil -->
-    <string name="perfil_titulo">My Profile</string>
-    <string name="perfil_nombre">Username</string>
-    <string name="perfil_correo">Email Address</string>
+    <string name="perfil_titulo">Profile</string>
+    <string name="perfil_cargando">Loading profile...</string>
+    <string name="perfil_nombre">Name</string>
+    <string name="perfil_correo">Email</string>
     <string name="perfil_ajustes">Account Settings</string>
-    <string name="perfil_cargando">Loading profile…</string>
+    <string name="perfil_cd_foto">Profile photo</string>
+    <string name="perfil_cd_avatar">Avatar</string>
+    <string name="perfil_cd_cambiar_foto">Change photo</string>
 
+    <string name="perfil_tema_titulo">App Theme</string>
+    <string name="perfil_tema_sistema">System</string>
+    <string name="perfil_tema_claro">Light</string>
+    <string name="perfil_tema_oscuro">Dark</string>
+
+    <string name="perfil_btn_borrar_datos">Delete all my data</string>
+    <string name="perfil_dialogo_borrar_titulo">⚠️ Are you absolutely sure?</string>
+    <string name="perfil_dialogo_borrar_texto">This action will permanently delete your account, your balance, and your entire transaction history. This cannot be undone.</string>
+    <string name="perfil_dialogo_borrar_confirmar">Yes, delete everything</string>
+    <string name="perfil_dialogo_borrar_cancelar">Cancel</string>
+
+    <!--Home -->
+    <string name="home_saludo">Hello, %1$s 👋</string>
+    <string name="home_balance_titulo">Current Balance</string>
+    <string name="home_balance_format">€%1$s</string>
+    <string name="home_balance_error">Connection Error</string>
+    <string name="home_seccion_categorias">Select an expense category</string>
+
+    <string name="home_categoria_gimnasio">Gym</string>
+    <string name="home_categoria_restaurante">Restaurant</string>
+    <string name="home_categoria_mercado">Groceries</string>
+    <string name="home_categoria_ocio">Leisure</string>
+
+    <string name="home_dialogo_placeholder_monto">€0.00</string>
+    <string name="home_dialogo_btn_guardar">Save</string>
+    <string name="home_dialogo_btn_cancelar">Cancel</string>
+
+    <string name="home_dialogo_gasto_titulo">New expense: %1$s</string>
+    <string name="home_dialogo_gasto_instruccion">Enter the amount:</string>
+
+    <string name="home_dialogo_ingreso_titulo">Add new income</string>
+    <string name="home_dialogo_ingreso_instruccion">Income details:</string>
+    <string name="home_dialogo_ingreso_placeholder_concepto">Concept (e.g. Salary)</string>
+    <string name="home_dialogo_ingreso_btn_guardar">Save Income</string>
+    <string name="home_fab_add_ingreso_desc">Add Income</string>
+
+    <!--graficos -->
+    <string name="graficos_titulo">My Library</string>
+    <string name="graficos_estado_vacio">No data available to display.</string>
+    <string name="graficos_evolucion_saldo">Balance Evolution</string>
+    <string name="graficos_historial_movimientos">Transaction History</string>
+    <string name="graficos_error">Error: %1$s</string>
+    <string name="graficos_prefijo_gasto">Expense in  </string>
 </resources>

@@ -104,6 +104,56 @@ class HomeViewModel(
             _dialogState.value = _dialogState.value.copy(monto = "")
         }
     }
+    // --- LÓGICA PARA INGRESOS ---
+    data class IngresoDialogState(
+        val isShowing: Boolean = false,
+        val monto: String = "",
+        val concepto: String = ""
+    )
+
+    private val _ingresoDialogState = MutableStateFlow(IngresoDialogState())
+    val ingresoDialogState: StateFlow<IngresoDialogState> = _ingresoDialogState.asStateFlow()
+
+    fun abrirDialogoIngreso() {
+        _ingresoDialogState.value = IngresoDialogState(isShowing = true)
+    }
+
+    fun cerrarDialogoIngreso() {
+        _ingresoDialogState.value = IngresoDialogState(isShowing = false)
+    }
+
+    fun onMontoIngresoChanged(nuevoMonto: String) {
+        _ingresoDialogState.value = _ingresoDialogState.value.copy(monto = nuevoMonto)
+    }
+
+    fun onConceptoIngresoChanged(nuevoConcepto: String) {
+        _ingresoDialogState.value = _ingresoDialogState.value.copy(concepto = nuevoConcepto)
+    }
+
+    fun confirmarIngreso() {
+        val estadoActual = _ingresoDialogState.value
+        val valor = estadoActual.monto.toDoubleOrNull() ?: 0.0
+        val concepto = if (estadoActual.concepto.isNotBlank()) estadoActual.concepto else "Ingreso extra"
+
+        if (valor > 0) {
+            viewModelScope.launch {
+                val hoy = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date())
+
+                val nuevoIngreso = Importe(
+                    valorImporte = valor, // 👈 POSITIVO
+                    concepto = concepto,
+                    fechaCreacion = hoy,
+                    categoria = TransactionCategory.OTROS, // Le asignamos la categoría OTROS
+                    graficoId = 0
+                )
+
+                useCases.guardarImporte(nuevoIngreso)
+                cerrarDialogoIngreso()
+                // Limpiamos los campos
+                _ingresoDialogState.value = IngresoDialogState()
+            }
+        }
+    }
 }
 
 

@@ -1,28 +1,24 @@
 package com.budgetnest.Lumen.presentation.ui.screens
 
-import android.R.attr.onClick
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.TrendingUp
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.TrendingDown
 import androidx.compose.material.icons.filled.TrendingUp
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -50,30 +46,31 @@ fun HomeScreen(
 ) {
     val navStack = LocalNavStack.current
 
-    // 3. Observamos los estados
+    // Observamos los estados
     val nombre by viewModel.userName.collectAsState()
     val balanceResource by viewModel.balanceState.collectAsState()
-
     val dialogState by viewModel.dialogState.collectAsState()
+    val ingresoDialogState by viewModel.ingresoDialogState.collectAsState()
 
-// 2. Si el estado dice que hay que mostrarlo...
+    // --- DIÁLOGO PARA AÑADIR GASTO ---
     if (dialogState.isShowing) {
+        val nombreCategoria = dialogState.categoria?.name?.lowercase()?.replaceFirstChar { it.uppercase() } ?: ""
         AlertDialog(
             onDismissRequest = { viewModel.cerrarDialogo() },
             title = {
                 Text(
-                    text = "Nuevo gasto: ${dialogState.categoria?.name?.lowercase()?.replaceFirstChar { it.uppercase() }}",
+                    text = stringResource(R.string.home_dialogo_gasto_titulo, nombreCategoria),
                     style = MaterialTheme.typography.titleMedium
                 )
             },
             text = {
                 Column {
-                    Text("Introduce el importe:")
+                    Text(stringResource(R.string.home_dialogo_gasto_instruccion))
                     Spacer(modifier = Modifier.height(8.dp))
                     TextField(
                         value = dialogState.monto,
                         onValueChange = { viewModel.onMontoChanged(it) },
-                        placeholder = { Text("0.00 €") },
+                        placeholder = { Text(stringResource(R.string.home_dialogo_placeholder_monto)) },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth()
@@ -83,18 +80,64 @@ fun HomeScreen(
             confirmButton = {
                 Button(
                     onClick = { viewModel.confirmarGasto() },
-                    enabled = dialogState.monto.isNotEmpty() // Solo se activa si hay texto
+                    enabled = dialogState.monto.isNotEmpty()
                 ) {
-                    Text("Guardar")
+                    Text(stringResource(R.string.home_dialogo_btn_guardar))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { viewModel.cerrarDialogo() }) {
-                    Text("Cancelar")
+                    Text(stringResource(R.string.home_dialogo_btn_cancelar))
                 }
             }
         )
     }
+
+    // --- DIÁLOGO PARA AÑADIR INGRESO ---
+    if (ingresoDialogState.isShowing) {
+        AlertDialog(
+            onDismissRequest = { viewModel.cerrarDialogoIngreso() },
+            title = {
+                Text(stringResource(R.string.home_dialogo_ingreso_titulo), style = MaterialTheme.typography.titleMedium)
+            },
+            text = {
+                Column {
+                    Text(stringResource(R.string.home_dialogo_ingreso_instruccion))
+                    Spacer(modifier = Modifier.height(8.dp))
+                    TextField(
+                        value = ingresoDialogState.concepto,
+                        onValueChange = { viewModel.onConceptoIngresoChanged(it) },
+                        placeholder = { Text(stringResource(R.string.home_dialogo_ingreso_placeholder_concepto)) },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                    TextField(
+                        value = ingresoDialogState.monto,
+                        onValueChange = { viewModel.onMontoIngresoChanged(it) },
+                        placeholder = { Text(stringResource(R.string.home_dialogo_placeholder_monto)) },
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+            },
+            confirmButton = {
+                Button(
+                    onClick = { viewModel.confirmarIngreso() },
+                    enabled = ingresoDialogState.monto.isNotEmpty()
+                ) {
+                    Text(stringResource(R.string.home_dialogo_ingreso_btn_guardar))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { viewModel.cerrarDialogoIngreso() }) {
+                    Text(stringResource(R.string.home_dialogo_btn_cancelar))
+                }
+            }
+        )
+    }
+
     var selectedItem by remember { mutableIntStateOf(0) }
 
     val items = listOf(
@@ -122,6 +165,26 @@ fun HomeScreen(
                     )
                 }
             }
+        },
+        floatingActionButton = {
+            ExtendedFloatingActionButton(
+                onClick = { viewModel.abrirDialogoIngreso() },
+                containerColor = MaterialTheme.colorScheme.secondary,
+                contentColor = MaterialTheme.colorScheme.onSecondary,
+                elevation = FloatingActionButtonDefaults.elevation(defaultElevation = 4.dp),
+                icon = {
+                    Icon(
+                        imageVector = Icons.Filled.TrendingUp,
+                        contentDescription = stringResource(R.string.home_fab_add_ingreso_desc)
+                    )
+                },
+                text = {
+                    Text(
+                        text = stringResource(R.string.home_fab_add_ingreso_desc),
+                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.ExtraBold)
+                    )
+                }
+            )
         }
     ) { innerPadding ->
         Column(
@@ -132,7 +195,7 @@ fun HomeScreen(
             horizontalAlignment = Alignment.Start
         ) {
             Text(
-                text = "Hola, $nombre 👋",
+                text = stringResource(R.string.home_saludo, nombre),
                 style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
                 color = MaterialTheme.colorScheme.primary
             )
@@ -141,8 +204,7 @@ fun HomeScreen(
 
             // --- TARJETA DE BALANCE DINÁMICA ---
             Card(
-                modifier = Modifier.fillMaxWidth()
-               ,
+                modifier = Modifier.fillMaxWidth(),
                 colors = CardDefaults.cardColors(
                     containerColor = MaterialTheme.colorScheme.primaryContainer
                 ),
@@ -150,29 +212,28 @@ fun HomeScreen(
             ) {
                 Column(modifier = Modifier.padding(MaterialTheme.Dimens.paddingMedium)) {
                     Text(
-                        text = "Balance Actual",
+                        text = stringResource(R.string.home_balance_titulo),
                         style = MaterialTheme.typography.titleSmall,
-                        color = MaterialTheme.colorScheme.primary // 👈 Arreglado
+                        color = MaterialTheme.colorScheme.primary
                     )
 
-                    // Lógica para reflejar el estado real de Room
                     when (val resource = balanceResource) {
                         is Resource.Loading -> {
                             CircularProgressIndicator(
                                 modifier = Modifier.size(24.dp).padding(top = 8.dp),
-                                color = MaterialTheme.colorScheme.primary // 👈 Arreglado
+                                color = MaterialTheme.colorScheme.primary
                             )
                         }
                         is Resource.Success -> {
                             Text(
-                                text = "${resource.data} €",
+                                text = stringResource(R.string.home_balance_format, resource.data.toString()),
                                 style = MaterialTheme.typography.displaySmall.copy(fontWeight = FontWeight.ExtraBold),
-                                color = MaterialTheme.colorScheme.onPrimaryContainer // 👈 Arreglado y adaptativo
+                                color = MaterialTheme.colorScheme.onPrimaryContainer
                             )
                         }
                         is Resource.Error -> {
                             Text(
-                                text = "Error de conexión",
+                                text = stringResource(R.string.home_balance_error),
                                 color = MaterialTheme.colorScheme.error,
                                 style = MaterialTheme.typography.bodyMedium
                             )
@@ -183,15 +244,14 @@ fun HomeScreen(
 
             Spacer(modifier = Modifier.height(32.dp))
 
-            // --- NUEVA SECCIÓN: CATEGOORIA IMPORTES---
+            // --- SECCIÓN CATEGORÍAS IMPORTES ---
             Text(
-                text = "Creacion de importes por categoria",
+                text = stringResource(R.string.home_seccion_categorias),
                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                 color = MaterialTheme.colorScheme.secondary
             )
             Spacer(modifier = Modifier.height(16.dp))
 
-            // Fila con scroll horizontal para las tarjetas
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -199,65 +259,39 @@ fun HomeScreen(
                 horizontalArrangement = Arrangement.spacedBy(16.dp)
             ) {
                 CategoriaImporte(
-                    symbol = "Gimnasio",
+                    symbol = stringResource(R.string.home_categoria_gimnasio),
                     iconRes = R.drawable.gym,
                     onClick = { viewModel.abrirDialogo(TransactionCategory.GYM) }
                 )
                 CategoriaImporte(
-                    symbol = "Restaurante",
+                    symbol = stringResource(R.string.home_categoria_restaurante),
                     iconRes = R.drawable.restaurante,
                     onClick = { viewModel.abrirDialogo(TransactionCategory.RESTAURANT) }
                 )
                 CategoriaImporte(
-                    symbol = "Mercado",
+                    symbol = stringResource(R.string.home_categoria_mercado),
                     iconRes = R.drawable.supermercado,
                     onClick = { viewModel.abrirDialogo(TransactionCategory.SUPERMARKET) }
                 )
                 CategoriaImporte(
-                    symbol = "Ocio",
+                    symbol = stringResource(R.string.home_categoria_ocio),
                     iconRes = R.drawable.ocio,
-                    onClick = { viewModel.abrirDialogo(TransactionCategory.IEISURE) } // O LEISURE según tu Enum
+                    onClick = { viewModel.abrirDialogo(TransactionCategory.LEISURE) }
                 )
             }
             Spacer(modifier = Modifier.weight(1f))
-
-            // --- BOTÓN CERRAR SESIÓN ---
-            Button(
-                onClick = {
-                    viewModel.logout {
-                        navStack.clear()
-                        navStack.add(AppRoutes.Login)
-                    }
-                },
-                modifier = Modifier
-                    .align(Alignment.CenterHorizontally)
-                    .fillMaxWidth()
-                    .padding(bottom = 16.dp)
-                    .height(56.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = Color.Blue.copy(alpha = 0.8f),
-                    contentColor = Color.White
-                ),
-                shape = RoundedCornerShape(MaterialTheme.Dimens.small)
-            ) {
-                Text(
-                    text = stringResource(R.string.home_logout_button),
-                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
-                )
-            }
         }
     }
 }
 
-// --- COMPONENTE VISUAL PARA LAS TARJETAS CRYPTO ---
 @Composable
 fun CategoriaImporte(
     symbol: String,
-    iconRes: Int, // ID de la imagen (ej: R.drawable.gym)
-    onClick: () -> Unit // 1. Agregamos el parámetro de acción
+    iconRes: Int,
+    onClick: () -> Unit
 ) {
     Card(
-        modifier = Modifier.width(160.dp) .clickable { onClick() }, // Mantenemos el ancho para el scroll horizontal
+        modifier = Modifier.width(160.dp).clickable { onClick() },
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
@@ -266,33 +300,26 @@ fun CategoriaImporte(
             modifier = Modifier
                 .padding(16.dp)
                 .fillMaxWidth(),
-            // ✅ Centramos todo el contenido horizontalmente
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // 1. EL TEXTO DEL SÍMBOLO (Arriba)
             Text(
                 text = symbol,
                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
-            Spacer(modifier = Modifier.height(16.dp)) // Espacio entre texto e imagen
+            Spacer(modifier = Modifier.height(16.dp))
 
-            // 2. LA IMAGEN (Grande y Debajo)
             Box(
-                modifier = Modifier
-                    .size(100.dp),
+                modifier = Modifier.size(100.dp),
                 contentAlignment = Alignment.Center
             ) {
                 Image(
                     painter = painterResource(id = iconRes),
                     contentDescription = symbol,
-                    modifier = Modifier.size(100.dp).clip(RoundedCornerShape(16.dp)),
-                    // ✅ Asegura que la imagen se ajuste bien sin deformarse
+                    modifier = Modifier.size(100.dp).clip(RoundedCornerShape(16.dp))
                 )
             }
-
-            // ... resto de tu código (puedes borrar los Spacers y Rows vacíos que tenías abajo)
         }
     }
 }
