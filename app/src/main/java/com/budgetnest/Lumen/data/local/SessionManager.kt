@@ -46,4 +46,16 @@ interface SessionManager {
     suspend fun clearSession()
 
     fun getUserId(): Flow<Int?> // 👈 Añade esto
+
+    // --- Gestión del Tema ---
+
+    /**
+     * Obtiene el modo de tema guardado (0=Sistema, 1=Claro, 2=Oscuro)
+     */
+    fun getThemeMode(): Flow<Int>
+
+    /**
+     * Guarda la preferencia del modo de tema
+     */
+    suspend fun saveThemeMode(mode: Int)
 }
