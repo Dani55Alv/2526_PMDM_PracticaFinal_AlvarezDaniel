@@ -121,6 +121,9 @@ dependencies {
     implementation("com.patrykandpatrick.vico:compose:$vicoVersion")
     implementation("com.patrykandpatrick.vico:compose-m3:$vicoVersion")
 
+    //splash
+    implementation("androidx.core:core-splashscreen:1.0.1")
+
 }
 
         //Room persistenca
