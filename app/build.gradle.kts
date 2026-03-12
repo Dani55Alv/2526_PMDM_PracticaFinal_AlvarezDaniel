@@ -80,6 +80,7 @@ dependencies {
     implementation(libs.androidx.compose.ui.unit)
     implementation(libs.androidx.material3)
     implementation(libs.androidx.compose.foundation)
+    implementation(libs.androidx.runtime)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
@@ -109,6 +110,16 @@ dependencies {
 
     //Cambio de foto de perfil
     implementation(libs.coil.compose)
+
+    // --- LIBRERÍAS DE VICO ---
+    val vicoVersion = "2.0.0-alpha.28"
+
+    // El núcleo de la lógica de gráficos
+    implementation("com.patrykandpatrick.vico:core:$vicoVersion")
+
+    // La integración con Jetpack Compose y Material 3
+    implementation("com.patrykandpatrick.vico:compose:$vicoVersion")
+    implementation("com.patrykandpatrick.vico:compose-m3:$vicoVersion")
 
 }
 
