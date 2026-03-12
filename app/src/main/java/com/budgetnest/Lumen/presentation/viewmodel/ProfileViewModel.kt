@@ -8,6 +8,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 // El estado visual de la pantalla
@@ -24,7 +25,9 @@ class ProfileViewModel(
 
     private val _uiState = MutableStateFlow(ProfileUiState())
     val uiState: StateFlow<ProfileUiState> = _uiState.asStateFlow()
-
+    // Leemos el tema directamente del SessionManager
+    val themeMode: StateFlow<Int> = sessionManager.getThemeMode()
+        .stateIn(viewModelScope, kotlinx.coroutines.flow.SharingStarted.WhileSubscribed(5000), 0)
     init {
         cargarDatosDeUsuario()
     }
@@ -58,6 +61,25 @@ class ProfileViewModel(
                 } else {
                     _uiState.value = ProfileUiState(isLoading = false)
                 }
+            }
+        }
+    }
+    fun cambiarTema(modo: Int) {
+        viewModelScope.launch {
+            sessionManager.saveThemeMode(modo)
+        }
+    }
+    //funcion para borrar usuario de la BBDD
+    fun borrarCuenta(onSuccess: () -> Unit) {
+        viewModelScope.launch {
+            val username = _uiState.value.nombre
+            if (username.isNotBlank()) {
+                // 1. Destruimos sus datos en SQLite
+                usuarioDao.eliminarUsuarioPorNombre(username)
+                // 2. Cerramos su sesión en DataStore
+                sessionManager.clearSession()
+                // 3. Avisamos a la UI para que lo mande a la pantalla de Login
+                onSuccess()
             }
         }
     }

@@ -28,18 +28,16 @@ class SessionManagerImpl(
          */
         private val IS_LOGGED_IN = booleanPreferencesKey("is_logged_in")
         private val USERNAME = stringPreferencesKey("username")
-
-        private val USER_ID = intPreferencesKey("user_id")
+        private val THEME_MODE = intPreferencesKey("theme_mode")
     }
 
     /**
      * Guarda la sesión del usuario en DataStore
      */
-    override suspend fun saveSession(username: String, userId: Int) { // 👈 Añadimos userId
+    override suspend fun saveSession(username: String) {
         dataStore.edit { preferences ->
             preferences[IS_LOGGED_IN] = true
             preferences[USERNAME] = username
-            preferences[USER_ID] = userId // 👈 Guardamos el ID
         }
     }
 
@@ -73,16 +71,15 @@ class SessionManagerImpl(
             preferences.clear()
         }
     }
-
-    override fun getUserId(): Flow<Int?> {
+    override fun getThemeMode(): Flow<Int> {
         return dataStore.data.map { preferences ->
-            // Si no existe la llave USER_ID, devolvemos NULL explícitamente
-            if (preferences.contains(USER_ID)) {
-                preferences[USER_ID]
-            } else {
-                println("DEBUG_LUMEN: ⚠️ DataStore NO contiene la llave USER_ID aún.")
-                null
-            }
+            preferences[THEME_MODE] ?: 0 // 0 por defecto (Sistema)
+        }
+    }
+
+    override suspend fun saveThemeMode(mode: Int) {
+        dataStore.edit { preferences ->
+            preferences[THEME_MODE] = mode
         }
     }
 }

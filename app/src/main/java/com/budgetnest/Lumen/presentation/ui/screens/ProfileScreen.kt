@@ -2,20 +2,19 @@ package com.budgetnest.Lumen.presentation.ui.screens
 
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Settings
 import org.koin.androidx.compose.koinViewModel
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -28,7 +27,6 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
 import com.budgetnest.Lumen.R
 import com.budgetnest.Lumen.presentation.ui.navigation.AppRoutes
@@ -43,6 +41,10 @@ fun ProfileScreen(
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val navStack = LocalNavStack.current
+    val currentTheme by viewModel.themeMode.collectAsState()
+
+    // Estado para mostrar el diálogo de confirmación de borrado
+    var mostrarDialogoBorrar by remember { mutableStateOf(false) }
 
     var selectedItem by remember { mutableIntStateOf(2) }
 
@@ -61,14 +63,27 @@ fun ProfileScreen(
 
     val items = listOf(
         BottomNavItem(stringResource(R.string.home_nav_home), Icons.Filled.Home, AppRoutes.Home),
-        BottomNavItem(stringResource(R.string.home_nav_library), Icons.Filled.BarChart, AppRoutes.Graficos),
-        BottomNavItem(stringResource(R.string.home_nav_profile), Icons.Filled.Person, AppRoutes.Profile)
+        BottomNavItem(
+            stringResource(R.string.home_nav_library),
+            Icons.Filled.Favorite,
+            AppRoutes.Graficos
+        ),
+        BottomNavItem(
+            stringResource(R.string.home_nav_profile),
+            Icons.Filled.Person,
+            AppRoutes.Profile
+        )
     )
 
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(text = stringResource(R.string.perfil_titulo), fontWeight = FontWeight.Bold) },
+                title = {
+                    Text(
+                        text = stringResource(R.string.perfil_titulo),
+                        fontWeight = FontWeight.Bold
+                    )
+                },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.background,
                     titleContentColor = MaterialTheme.colorScheme.primary
@@ -108,28 +123,24 @@ fun ProfileScreen(
 
             // --- AVATAR CIRCULAR CON FOTO Y BOTÓN DE EDITAR ---
             Box(contentAlignment = Alignment.BottomEnd) {
-                // El círculo principal (Foto o Icono)
                 Box(
                     modifier = Modifier
                         .size(120.dp)
                         .clip(CircleShape)
                         .background(MaterialTheme.colorScheme.primaryContainer)
                         .clickable {
-                            // Al hacer clic, abrimos la galería pidiendo solo imágenes
                             photoPickerLauncher.launch("image/*")
                         },
                     contentAlignment = Alignment.Center
                 ) {
                     if (imageUri != null) {
-                        // Si hay foto seleccionada, la cargamos con Coil
                         AsyncImage(
                             model = imageUri,
                             contentDescription = "Foto de perfil",
                             modifier = Modifier.fillMaxSize(),
-                            contentScale = ContentScale.Crop // Recorta la foto para que llene el círculo
+                            contentScale = ContentScale.Crop
                         )
                     } else {
-                        // Si no hay foto, mostramos el icono por defecto
                         Icon(
                             imageVector = Icons.Filled.Person,
                             contentDescription = "Avatar",
@@ -139,7 +150,6 @@ fun ProfileScreen(
                     }
                 }
 
-                // El pequeño icono de editar (Lápiz) encima de la foto
                 Box(
                     modifier = Modifier
                         .size(36.dp)
@@ -163,7 +173,10 @@ fun ProfileScreen(
             if (uiState.isLoading) {
                 CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
                 Spacer(modifier = Modifier.height(8.dp))
-                Text(text = stringResource(R.string.perfil_cargando), color = MaterialTheme.colorScheme.secondary)
+                Text(
+                    text = stringResource(R.string.perfil_cargando),
+                    color = MaterialTheme.colorScheme.secondary
+                )
             } else {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
@@ -178,7 +191,10 @@ fun ProfileScreen(
                             label = stringResource(R.string.perfil_nombre),
                             value = uiState.nombre
                         )
-                        HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp), color = Color.Gray.copy(alpha = 0.2f))
+                        HorizontalDivider(
+                            modifier = Modifier.padding(vertical = 12.dp),
+                            color = Color.Gray.copy(alpha = 0.2f)
+                        )
                         ProfileDataItem(
                             icon = Icons.Filled.Email,
                             label = stringResource(R.string.perfil_correo),
@@ -187,21 +203,114 @@ fun ProfileScreen(
                     }
                 }
 
-                Spacer(modifier = Modifier.height(24.dp))
+                // --- AJUSTES DE LA CUENTA ---
+                Text(
+                    text = stringResource(R.string.perfil_ajustes),
+                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                    color = MaterialTheme.colorScheme.secondary,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 24.dp, bottom = 8.dp)
+                )
 
-                OutlinedButton(
-                    onClick = { /* Acción futura */ },
-                    modifier = Modifier.fillMaxWidth().height(56.dp),
-                    shape = RoundedCornerShape(MaterialTheme.Dimens.medium)
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(MaterialTheme.Dimens.medium),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
                 ) {
-                    Icon(Icons.Filled.Settings, contentDescription = null, modifier = Modifier.size(20.dp))
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(text = stringResource(R.string.perfil_ajustes), style = MaterialTheme.typography.titleMedium)
+                    Column(modifier = Modifier.padding(16.dp)) {
+                        Text(
+                            text = "Tema de la aplicación",
+                            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        Spacer(modifier = Modifier.height(12.dp))
+
+                        // Fila con los 3 botones de Tema
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            ThemeButton(
+                                text = "Sistema",
+                                isSelected = currentTheme == 0,
+                                onClick = { viewModel.cambiarTema(0) },
+                                modifier = Modifier.weight(1f)
+                            )
+                            ThemeButton(
+                                text = "Claro",
+                                isSelected = currentTheme == 1,
+                                onClick = { viewModel.cambiarTema(1) },
+                                modifier = Modifier.weight(1f)
+                            )
+                            ThemeButton(
+                                text = "Oscuro",
+                                isSelected = currentTheme == 2,
+                                onClick = { viewModel.cambiarTema(2) },
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(32.dp))
+
+                // --- BOTÓN DE BORRAR CUENTA ---
+                Button(
+                    onClick = { mostrarDialogoBorrar = true }, // Mostramos la alerta
+                    modifier = Modifier.fillMaxWidth().height(56.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.errorContainer,
+                        contentColor = MaterialTheme.colorScheme.onErrorContainer
+                    ),
+                    shape = RoundedCornerShape(MaterialTheme.Dimens.small)
+                ) {
+                    Text(
+                        text = "Borrar todos mis datos",
+                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(32.dp))
+
+                // --- DIÁLOGO DE CONFIRMACIÓN ---
+                if (mostrarDialogoBorrar) {
+                    AlertDialog(
+                        onDismissRequest = { mostrarDialogoBorrar = false },
+                        title = { Text(text = "⚠️ ¿Estás completamente seguro?") },
+                        text = {
+                            Text(text = "Esta acción eliminará tu cuenta, tu saldo y todo tu historial de movimientos para siempre. No se puede deshacer.")
+                        },
+                        confirmButton = {
+                            TextButton(
+                                onClick = {
+                                    mostrarDialogoBorrar = false
+                                    // Llamamos al ViewModel y navegamos al Login
+                                    viewModel.borrarCuenta(
+                                        onSuccess = {
+                                            navStack.clear()
+                                            navStack.add(AppRoutes.Login)
+                                        }
+                                    )
+                                }
+                            ) {
+                                Text("Sí, borrar todo", color = MaterialTheme.colorScheme.error, fontWeight = FontWeight.Bold)
+                            }
+                        },
+                        dismissButton = {
+                            TextButton(onClick = { mostrarDialogoBorrar = false }) {
+                                Text("Cancelar", color = MaterialTheme.colorScheme.primary)
+                            }
+                        },
+                        containerColor = MaterialTheme.colorScheme.surfaceVariant
+                    )
                 }
             }
         }
     }
 }
+
+// --- COMPONENTES REUTILIZABLES ---
 
 @Composable
 fun ProfileDataItem(icon: ImageVector, label: String, value: String) {
@@ -217,8 +326,38 @@ fun ProfileDataItem(icon: ImageVector, label: String, value: String) {
         )
         Spacer(modifier = Modifier.width(16.dp))
         Column {
-            Text(text = label, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.secondary)
-            Text(text = value, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold), color = MaterialTheme.colorScheme.onSurface)
+            Text(
+                text = label,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.secondary
+            )
+            Text(
+                text = value,
+                style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold),
+                color = MaterialTheme.colorScheme.onSurface
+            )
         }
+    }
+}
+
+@Composable
+fun ThemeButton(
+    text: String,
+    isSelected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Button(
+        onClick = onClick,
+        modifier = modifier.height(40.dp),
+        colors = ButtonDefaults.buttonColors(
+            containerColor = if (isSelected) MaterialTheme.colorScheme.primary else Color.Transparent,
+            contentColor = if (isSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.primary
+        ),
+        shape = RoundedCornerShape(50),
+        border = if (!isSelected) BorderStroke(1.dp, MaterialTheme.colorScheme.primary) else null,
+        contentPadding = PaddingValues(0.dp)
+    ) {
+        Text(text = text, style = MaterialTheme.typography.labelLarge)
     }
 }
