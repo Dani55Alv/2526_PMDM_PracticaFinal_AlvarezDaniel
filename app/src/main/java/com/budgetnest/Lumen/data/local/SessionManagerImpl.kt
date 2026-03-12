@@ -4,6 +4,7 @@ import kotlinx.coroutines.flow.Flow
 import android.content.Context
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import kotlinx.coroutines.flow.map
 import kotlin.collections.get
@@ -27,6 +28,7 @@ class SessionManagerImpl(
          */
         private val IS_LOGGED_IN = booleanPreferencesKey("is_logged_in")
         private val USERNAME = stringPreferencesKey("username")
+        private val THEME_MODE = intPreferencesKey("theme_mode")
     }
 
     /**
@@ -67,6 +69,17 @@ class SessionManagerImpl(
     override suspend fun clearSession() {
         dataStore.edit { preferences ->
             preferences.clear()
+        }
+    }
+    override fun getThemeMode(): Flow<Int> {
+        return dataStore.data.map { preferences ->
+            preferences[THEME_MODE] ?: 0 // 0 por defecto (Sistema)
+        }
+    }
+
+    override suspend fun saveThemeMode(mode: Int) {
+        dataStore.edit { preferences ->
+            preferences[THEME_MODE] = mode
         }
     }
 }

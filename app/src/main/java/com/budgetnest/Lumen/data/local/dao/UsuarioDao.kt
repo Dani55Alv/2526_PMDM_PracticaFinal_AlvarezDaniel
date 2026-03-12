@@ -42,4 +42,8 @@ interface UsuarioDao {
     // Busca un usuario por su nombre (para leer los datos completos en el Perfil)
     @Query("SELECT * FROM usuario WHERE Nombre_usuario = :nombreUsuario LIMIT 1")
     fun getUsuarioByNombre(nombreUsuario: String): Flow<UsuarioEntity?>
+
+    // Borra un usuario (y por CASCADE, todos sus datos)
+    @Query("DELETE FROM usuario WHERE Nombre_usuario = :nombreUsuario")
+    suspend fun eliminarUsuarioPorNombre(nombreUsuario: String)
 }

@@ -12,8 +12,6 @@ import kotlinx.coroutines.flow.Flow
  */
 
 
-
-
 //La extensión: Añade automáticamente .preferences_pb.
 // El _pb viene de Protocol Buffers, que es un formato de Google
 // para guardar datos de forma binaria,
@@ -25,7 +23,17 @@ interface SessionManager {
      *
      * @param username Nombre del usuario autenticado
      */
+
     suspend fun saveSession(username: String)
+
+
+    /**
+     *
+     * Preferencias con DataStore
+     */
+
+    fun getThemeMode(): Flow<Int>
+    suspend fun saveThemeMode(mode: Int)
 
     /**
      * Verifica si hay un usuario con sesión activa

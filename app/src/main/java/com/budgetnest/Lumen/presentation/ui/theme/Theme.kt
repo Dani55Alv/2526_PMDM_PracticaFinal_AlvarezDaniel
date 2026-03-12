@@ -14,38 +14,45 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 
-//private val LocalDimens = staticCompositionLocalOf { Dimens() } esta linea la tenemos publica en dimens
-
 // Esquema para MODO OSCURO
 private val DarkColorScheme = darkColorScheme(
-    primary = BlueDarkSecondary,   // Azul más brillante para que resalte
-    secondary = BlueDarkPrimary,
-    background = BlueDarkBackground,
-    surface = BlueDarkBackground,
-    onPrimary = White,
-    onBackground = White,
-    onSurface = White
+    primary = DarkPrimary,
+    secondary = DarkSecondary,
+    background = DarkBackground,
+    surface = DarkSurface,
+    onPrimary = DarkBackground,
+    onBackground = DarkText,
+    onSurface = DarkText
 )
 
 // Esquema para MODO CLARO
 private val LightColorScheme = lightColorScheme(
-    primary = BlueLightPrimary,
-    secondary = BlueLightSecondary,
-    background = BlueLightBackground,
-    surface = BlueLightBackground,
+    primary = LightPrimary,
+    secondary = LightSecondary,
+    background = LightBackground,
+    surface = LightSurface,
     onPrimary = White,
-    onBackground = Black,
-    onSurface = Black
+    onBackground = LightText,
+    onSurface = LightText
 )
+
+@Composable
+fun ProvideDimensions(
+    dimens: Dimens,
+    content: @Composable () -> Unit
+) {
+    val dimensionSet = remember { dimens }
+    // Asumiendo que LocalAppDimens (o LocalDimens) lo tienes en tu archivo Dimens.kt
+    CompositionLocalProvider(LocalAppDimens provides dimensionSet, content = content)
+}
 
 @Composable
 fun LumenTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color disponible en Android 12+
+    // False para que Android no intente sobreescribir nuestros colores bonitos
     dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
-    // 1. Lógica de Color (Soporta Material You)
     val colorScheme = when {
         dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
             val context = LocalContext.current
@@ -55,32 +62,16 @@ fun LumenTheme(
         else -> LightColorScheme
     }
 
-    // 2. Lógica para diseño adaptativo (Dimensiones)
-    // Obtenemos el ancho de la pantalla actual
+    // Lógica para diseño adaptativo (Dimensiones)
     val configuration = LocalConfiguration.current
     val screenWidthDp = configuration.screenWidthDp.dp
 
-    // Clasificamos según los breakpoints oficiales de Material Design
     val dimens = when {
         screenWidthDp < 600.dp -> CompactDimens
         screenWidthDp < 840.dp -> MediumDimens
         else -> ExpandedDimens
     }
 
-
-    @Composable
-    fun ProvideDimensions(
-        dimens: Dimens,
-        content: @Composable () -> Unit) {
-
-        val dimensionSet = remember { dimens }
-
-        // Permite proporcionar las dimensiones a lo largo del arbol de compose.
-        CompositionLocalProvider(LocalAppDimens provides dimensionSet, content = content)
-    }
-
-    // 3. Proveedor de Dimensiones y MaterialTheme
-    // Usamos ProvideDimensions para inyectar nuestras dimens personalizadas
     ProvideDimensions(dimens = dimens) {
         MaterialTheme(
             colorScheme = colorScheme,
@@ -88,6 +79,4 @@ fun LumenTheme(
             content = content
         )
     }
-
-
 }

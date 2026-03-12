@@ -25,8 +25,6 @@ import com.budgetnest.Lumen.R
 import com.budgetnest.Lumen.domain.model.Resource
 import com.budgetnest.Lumen.presentation.ui.navigation.AppRoutes
 import com.budgetnest.Lumen.presentation.ui.navigation.LocalNavStack
-import com.budgetnest.Lumen.presentation.ui.theme.Black
-import com.budgetnest.Lumen.presentation.ui.theme.BlueLightPrimary
 import com.budgetnest.Lumen.presentation.ui.theme.Dimens
 import com.budgetnest.Lumen.presentation.viewmodel.HomeViewModel
 import org.koin.androidx.compose.koinViewModel
@@ -104,7 +102,7 @@ fun HomeScreen(
                     Text(
                         text = "Balance Actual",
                         style = MaterialTheme.typography.titleSmall,
-                        color = BlueLightPrimary
+                        color = MaterialTheme.colorScheme.primary // 👈 Arreglado
                     )
 
                     // Lógica para reflejar el estado real de Room
@@ -112,20 +110,20 @@ fun HomeScreen(
                         is Resource.Loading -> {
                             CircularProgressIndicator(
                                 modifier = Modifier.size(24.dp).padding(top = 8.dp),
-                                color = BlueLightPrimary
+                                color = MaterialTheme.colorScheme.primary // 👈 Arreglado
                             )
                         }
                         is Resource.Success -> {
                             Text(
                                 text = "${resource.data} €",
                                 style = MaterialTheme.typography.displaySmall.copy(fontWeight = FontWeight.ExtraBold),
-                                color = Black
+                                color = MaterialTheme.colorScheme.onPrimaryContainer // 👈 Arreglado y adaptativo
                             )
                         }
                         is Resource.Error -> {
                             Text(
                                 text = "Error de conexión",
-                                color = Color.Red,
+                                color = MaterialTheme.colorScheme.error,
                                 style = MaterialTheme.typography.bodyMedium
                             )
                         }
