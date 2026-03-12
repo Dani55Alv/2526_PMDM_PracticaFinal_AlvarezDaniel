@@ -21,7 +21,7 @@ import java.util.Locale
     ]
 )
 data class ImporteEntity(
-    @PrimaryKey
+    @PrimaryKey(autoGenerate = true)
     @ColumnInfo(name = "ID_importe") val idImporte: Int = 0,
     @ColumnInfo(name = "Concepto") val concepto: String,
     @ColumnInfo(name = "Fecha") val fechaCreacion: Date, // En el PC se llama "Fecha"

@@ -25,8 +25,7 @@ interface SessionManager {
      *
      * @param username Nombre del usuario autenticado
      */
-    suspend fun saveSession(username: String)
-
+    suspend fun saveSession(username: String, userId: Int)
     /**
      * Verifica si hay un usuario con sesión activa
      *
@@ -45,4 +44,6 @@ interface SessionManager {
      * Limpia la sesión del usuario (logout)
      */
     suspend fun clearSession()
+
+    fun getUserId(): Flow<Int?> // 👈 Añade esto
 }

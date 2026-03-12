@@ -1,11 +1,15 @@
 package com.budgetnest.Lumen.presentation.ui.screens
 
+import android.R.attr.onClick
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.Home
@@ -18,11 +22,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.budgetnest.Lumen.R
 import com.budgetnest.Lumen.domain.model.Resource
+import com.budgetnest.Lumen.domain.model.TransactionCategory
 import com.budgetnest.Lumen.presentation.ui.navigation.AppRoutes
 import com.budgetnest.Lumen.presentation.ui.navigation.LocalNavStack
 import com.budgetnest.Lumen.presentation.ui.theme.Black
@@ -48,6 +56,47 @@ fun HomeScreen(
     val nombre by viewModel.userName.collectAsState()
     val balanceResource by viewModel.balanceState.collectAsState()
 
+    val dialogState by viewModel.dialogState.collectAsState()
+
+// 2. Si el estado dice que hay que mostrarlo...
+    if (dialogState.isShowing) {
+        AlertDialog(
+            onDismissRequest = { viewModel.cerrarDialogo() },
+            title = {
+                Text(
+                    text = "Nuevo gasto: ${dialogState.categoria?.name?.lowercase()?.replaceFirstChar { it.uppercase() }}",
+                    style = MaterialTheme.typography.titleMedium
+                )
+            },
+            text = {
+                Column {
+                    Text("Introduce el importe:")
+                    Spacer(modifier = Modifier.height(8.dp))
+                    TextField(
+                        value = dialogState.monto,
+                        onValueChange = { viewModel.onMontoChanged(it) },
+                        placeholder = { Text("0.00 €") },
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+            },
+            confirmButton = {
+                Button(
+                    onClick = { viewModel.confirmarGasto() },
+                    enabled = dialogState.monto.isNotEmpty() // Solo se activa si hay texto
+                ) {
+                    Text("Guardar")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { viewModel.cerrarDialogo() }) {
+                    Text("Cancelar")
+                }
+            }
+        )
+    }
     var selectedItem by remember { mutableIntStateOf(0) }
 
     val items = listOf(
@@ -94,7 +143,8 @@ fun HomeScreen(
 
             // --- TARJETA DE BALANCE DINÁMICA ---
             Card(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth()
+               ,
                 colors = CardDefaults.cardColors(
                     containerColor = MaterialTheme.colorScheme.primaryContainer
                 ),
@@ -135,9 +185,9 @@ fun HomeScreen(
 
             Spacer(modifier = Modifier.height(32.dp))
 
-            // --- NUEVA SECCIÓN: MERCADO CRYPTO ---
+            // --- NUEVA SECCIÓN: CATEGOORIA IMPORTES---
             Text(
-                text = "Mercado en vivo",
+                text = "Creacion de importes por categoria",
                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                 color = MaterialTheme.colorScheme.secondary
             )
@@ -150,32 +200,27 @@ fun HomeScreen(
                     .horizontalScroll(rememberScrollState()),
                 horizontalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                CryptoCard(
-                    name = "Bitcoin",
-                    symbol = "BTC",
-                    price = "$ 64,230.50",
-                    change = "+2.4%",
-                    isPositive = true,
-                    iconColor = Color(0xFFF7931A) // Naranja
+                CategoriaImporte(
+                    symbol = "Gimnasio",
+                    iconRes = R.drawable.gym,
+                    onClick = { viewModel.abrirDialogo(TransactionCategory.GYM) }
                 )
-                CryptoCard(
-                    name = "Ethereum",
-                    symbol = "ETH",
-                    price = "$ 3,450.00",
-                    change = "+1.2%",
-                    isPositive = true,
-                    iconColor = Color(0xFF627EEA) // Azul
+                CategoriaImporte(
+                    symbol = "Restaurante",
+                    iconRes = R.drawable.restaurante,
+                    onClick = { viewModel.abrirDialogo(TransactionCategory.RESTAURANT) }
                 )
-                CryptoCard(
-                    name = "Solana",
-                    symbol = "SOL",
-                    price = "$ 145.20",
-                    change = "-0.5%",
-                    isPositive = false,
-                    iconColor = Color(0xFF14F195) // Verde
+                CategoriaImporte(
+                    symbol = "Mercado",
+                    iconRes = R.drawable.supermercado,
+                    onClick = { viewModel.abrirDialogo(TransactionCategory.SUPERMARKET) }
+                )
+                CategoriaImporte(
+                    symbol = "Ocio",
+                    iconRes = R.drawable.ocio,
+                    onClick = { viewModel.abrirDialogo(TransactionCategory.IEISURE) } // O LEISURE según tu Enum
                 )
             }
-
             Spacer(modifier = Modifier.weight(1f))
 
             // --- BOTÓN CERRAR SESIÓN ---
@@ -208,76 +253,48 @@ fun HomeScreen(
 
 // --- COMPONENTE VISUAL PARA LAS TARJETAS CRYPTO ---
 @Composable
-fun CryptoCard(
-    name: String,
+fun CategoriaImporte(
     symbol: String,
-    price: String,
-    change: String,
-    isPositive: Boolean,
-    iconColor: Color
+    iconRes: Int, // ID de la imagen (ej: R.drawable.gym)
+    onClick: () -> Unit // 1. Agregamos el parámetro de acción
 ) {
     Card(
-        modifier = Modifier.width(160.dp),
+        modifier = Modifier.width(160.dp) .clickable { onClick() }, // Mantenemos el ancho para el scroll horizontal
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
         Column(
-            modifier = Modifier.padding(16.dp)
+            modifier = Modifier
+                .padding(16.dp)
+                .fillMaxWidth(),
+            // ✅ Centramos todo el contenido horizontalmente
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(
-                    modifier = Modifier
-                        .size(32.dp)
-                        .clip(CircleShape)
-                        .background(iconColor.copy(alpha = 0.2f)),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = symbol.take(1),
-                        color = iconColor,
-                        fontWeight = FontWeight.ExtraBold
-                    )
-                }
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(
-                    text = symbol,
-                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
+            // 1. EL TEXTO DEL SÍMBOLO (Arriba)
+            Text(
+                text = symbol,
+                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+
+            Spacer(modifier = Modifier.height(16.dp)) // Espacio entre texto e imagen
+
+            // 2. LA IMAGEN (Grande y Debajo)
+            Box(
+                modifier = Modifier
+                    .size(100.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Image(
+                    painter = painterResource(id = iconRes),
+                    contentDescription = symbol,
+                    modifier = Modifier.size(100.dp).clip(RoundedCornerShape(16.dp)),
+                    // ✅ Asegura que la imagen se ajuste bien sin deformarse
                 )
             }
 
-            Spacer(modifier = Modifier.height(12.dp))
-
-            Text(
-                text = name,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.secondary
-            )
-
-            Spacer(modifier = Modifier.height(4.dp))
-
-            Text(
-                text = price,
-                style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.ExtraBold),
-                color = MaterialTheme.colorScheme.onSurface
-            )
-
-            Spacer(modifier = Modifier.height(8.dp))
-
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(
-                    imageVector = if (isPositive) Icons.Filled.TrendingUp else Icons.Filled.TrendingDown,
-                    contentDescription = null,
-                    tint = if (isPositive) Color(0xFF4CAF50) else Color(0xFFF44336),
-                    modifier = Modifier.size(16.dp)
-                )
-                Spacer(modifier = Modifier.width(4.dp))
-                Text(
-                    text = change,
-                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                    color = if (isPositive) Color(0xFF4CAF50) else Color(0xFFF44336)
-                )
-            }
+            // ... resto de tu código (puedes borrar los Spacers y Rows vacíos que tenías abajo)
         }
     }
 }

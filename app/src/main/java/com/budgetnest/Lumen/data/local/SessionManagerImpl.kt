@@ -4,6 +4,7 @@ import kotlinx.coroutines.flow.Flow
 import android.content.Context
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import kotlinx.coroutines.flow.map
 import kotlin.collections.get
@@ -27,15 +28,18 @@ class SessionManagerImpl(
          */
         private val IS_LOGGED_IN = booleanPreferencesKey("is_logged_in")
         private val USERNAME = stringPreferencesKey("username")
+
+        private val USER_ID = intPreferencesKey("user_id")
     }
 
     /**
      * Guarda la sesión del usuario en DataStore
      */
-    override suspend fun saveSession(username: String) {
+    override suspend fun saveSession(username: String, userId: Int) { // 👈 Añadimos userId
         dataStore.edit { preferences ->
             preferences[IS_LOGGED_IN] = true
             preferences[USERNAME] = username
+            preferences[USER_ID] = userId // 👈 Guardamos el ID
         }
     }
 
@@ -67,6 +71,18 @@ class SessionManagerImpl(
     override suspend fun clearSession() {
         dataStore.edit { preferences ->
             preferences.clear()
+        }
+    }
+
+    override fun getUserId(): Flow<Int?> {
+        return dataStore.data.map { preferences ->
+            // Si no existe la llave USER_ID, devolvemos NULL explícitamente
+            if (preferences.contains(USER_ID)) {
+                preferences[USER_ID]
+            } else {
+                println("DEBUG_LUMEN: ⚠️ DataStore NO contiene la llave USER_ID aún.")
+                null
+            }
         }
     }
 }

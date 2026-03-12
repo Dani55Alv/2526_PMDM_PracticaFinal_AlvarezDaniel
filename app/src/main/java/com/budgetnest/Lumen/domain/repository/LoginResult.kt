@@ -12,8 +12,7 @@ sealed class LoginResult {
     * Login exitoso
     * @param username Nombre del usuario autenticado
     */
-    data class Success(val username: String) : LoginResult()
-
+    data class Success(val username: String, val userId: Int) : LoginResult()
     /**
      * Login fallido
      * @param message Mensaje describiendo el error

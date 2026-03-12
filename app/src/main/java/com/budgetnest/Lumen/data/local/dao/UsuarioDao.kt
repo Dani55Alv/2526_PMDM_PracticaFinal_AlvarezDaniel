@@ -16,7 +16,7 @@ interface UsuarioDao {
     fun getUsuariosById(nombreUsuario: String, idUsuario: Int): Flow<List<UsuarioEntity>>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertarUsuario(usuario: UsuarioEntity)
+    suspend fun insertarUsuario(usuario: UsuarioEntity): Long
 
 
 

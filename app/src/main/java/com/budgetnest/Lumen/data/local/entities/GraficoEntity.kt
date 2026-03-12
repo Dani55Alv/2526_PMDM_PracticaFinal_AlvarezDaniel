@@ -19,7 +19,7 @@ import java.util.Date
     ]
 )
 data class GraficoEntity(
-    @PrimaryKey
+    @PrimaryKey(autoGenerate = true)
     @ColumnInfo(name = "ID_grafico") val idGrafico: Int = 0,
     @ColumnInfo(name = "Nombre") val nombre: String,
     @ColumnInfo(name = "Fecha_de_creacion") val fechaCreacion: Date,

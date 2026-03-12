@@ -45,7 +45,9 @@ class LoginViewModel(
 
             when (result) {
                 is LoginResult.Success -> {
-                    sessionManager.saveSession(result.username)
+                    sessionManager.saveSession(result.username,
+                        userId = result.userId
+                        )
                     _uiState.update {
                         it.copy(isLoading = false, isLoginSuccessful = true)
                     }
@@ -75,7 +77,8 @@ class LoginViewModel(
             val result = authRepository.loginWithGoogle(email, name)
 
             if (result is LoginResult.Success) {
-                sessionManager.saveSession(result.username)
+                sessionManager.saveSession(result.username,
+                    userId = result.userId )
                 _uiState.update { it.copy(isLoading = false, isLoginSuccessful = true) }
             } else {
                 _uiState.update { it.copy(isLoading = false, errorMessage = "Error conectando con Google") }

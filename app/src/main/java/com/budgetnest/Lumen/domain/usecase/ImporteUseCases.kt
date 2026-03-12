@@ -1,5 +1,6 @@
 package com.budgetnest.Lumen.domain.usecase
 
+import com.budgetnest.Lumen.data.local.entities.ImporteEntity
 import com.budgetnest.Lumen.domain.model.Importe
 import com.budgetnest.Lumen.domain.model.Resource
 import com.budgetnest.Lumen.domain.repository.ImporteRepository
@@ -27,5 +28,13 @@ class ImporteUseCases(
      */
     suspend fun borrarMovimiento(importe: Importe): Resource<Unit> {
         return repository.eliminarImporte(importe)
+    }
+
+    /**
+     * Caso de uso para agregar un registro
+     */
+    suspend fun guardarImporte(importe: Importe) { // Recuerda usar Importe (Dominio)
+        // ✅ Cambiamos insertImporte por guardarImporte
+        repository.guardarImporte(importe)
     }
 }

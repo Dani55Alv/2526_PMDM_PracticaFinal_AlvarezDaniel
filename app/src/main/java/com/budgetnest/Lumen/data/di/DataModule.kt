@@ -25,6 +25,11 @@ val dataModule = module {
 
     // 3. Repositorios (Cambiamos a factory para que no guarden basura de sesiones anteriores)
     factory<AuthRepository> { AuthTrueRepositoryImpl(get()) }
-    factory<ImporteRepository> { ImporteRepositoryImpl(get()) }
+    factory<ImporteRepository> { ImporteRepositoryImpl(get(), get(), get()) }
 
-    }
+
+// 2. Los DAOs
+    single { get<AppDatabase>().usuarioDao() }
+    single { get<AppDatabase>().importeDao() }
+    single { get<AppDatabase>().graficoDao() }
+}

@@ -11,7 +11,6 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import com.budgetnest.Lumen.LumenApp
 import com.budgetnest.Lumen.data.local.SessionManagerImpl
-import com.budgetnest.Lumen.data.repository.AuthFakeRepositoryImpl
 import com.budgetnest.Lumen.presentation.ui.screens.*
 import com.budgetnest.Lumen.presentation.viewmodel.LoginViewModel
 import com.budgetnest.Lumen.presentation.viewmodel.LoginViewModelFactory

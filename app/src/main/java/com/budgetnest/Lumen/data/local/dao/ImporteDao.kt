@@ -51,5 +51,11 @@ interface ImporteDao {
     @Query("SELECT SUM(Importe) FROM importe")
     fun getSumOfImportes(): Flow<Double?>
 
+    @Query("""
+    SELECT importe.* FROM importe 
+    INNER JOIN grafico ON importe.ID_GRAFICO_FK = grafico.ID_grafico 
+    WHERE grafico.ID_usuario_FK = :usuarioId
+""")
+    fun getImportesPorUsuario(usuarioId: Int): Flow<List<ImporteEntity>>
 
 }

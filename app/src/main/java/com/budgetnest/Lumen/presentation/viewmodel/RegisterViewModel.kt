@@ -93,8 +93,10 @@ class RegisterViewModel(
             when (result) {
                 is RegisterResult.Success -> {
                     // Guardar sesión automáticamente tras registro
-                    sessionManager.saveSession(result.username)
-
+                    sessionManager.saveSession(result.username,
+                        userId = result.userId
+                        )
+                    println("DEBUG_LUMEN: ViewModel guardando sesión para ${result.username} con ID: ${result.userId}")
                     _uiState.update {
                         it.copy(
                             isLoading = false,
@@ -130,7 +132,7 @@ class RegisterViewModel(
 
             if (resultado is RegisterResult.Success) {
                 // 2. 🚀 Guardamos la sesión para que Daniel no tenga que loguearse luego
-                sessionManager.saveSession(nombre)
+                sessionManager.saveSession(nombre, resultado.userId)
 
 
             } else if (resultado is RegisterResult.Error) {

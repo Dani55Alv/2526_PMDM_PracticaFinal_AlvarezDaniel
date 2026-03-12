@@ -8,7 +8,8 @@ sealed class RegisterResult {
      * Registro exitoso
      * @param username Nombre del usuario registrado
      */
-    data class Success(val username: String) : RegisterResult()
+    data class Success(val username: String, val userId: Int) : RegisterResult()
+
 
     /**
      * Registro fallido
