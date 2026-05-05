@@ -17,14 +17,6 @@
     <string name="label_email">Email</string>
     <string name="placeHolder_email">Introduce tu email</string>
 
-    <!-- Recursos para la pantalla home -->
-
-    <string name="home_welcome_title">Home Screen - Bienvenidos a Lumen</string>
-    <string name="home_nav_home">Home</string>
-    <string name="home_nav_library">Gráficos</string>
-    <string name="home_nav_profile">Perfil</string>
-    <string name="home_logout_button">Cerrar Sesión</string>
-
     <!-- Recursos para el registro -->
 
     <string name="login_label_usuario">Nombre de usuario</string>
@@ -35,7 +27,16 @@
     <string name="login_button_cargando">Cargando…</string>
     <string name="login_footer_corp">Lumen Corp</string>
 
-    <!-- Pagina de perfil -->
+    <!-- Navegación -->
+
+    <string name="home_welcome_title">Home Screen - Bienvenidos a Lumen</string>
+    <string name="home_nav_home">Home</string>
+    <string name="home_nav_library">Gráficos</string>
+    <string name="home_nav_profile">Perfil</string>
+    <string name="home_logout_button">Cerrar Sesión</string>
+
+    <!-- Página de perfil -->
+
     <string name="perfil_titulo">Perfil</string>
     <string name="perfil_cargando">Cargando perfil...</string>
     <string name="perfil_nombre">Nombre</string>
@@ -56,32 +57,33 @@
     <string name="perfil_dialogo_borrar_confirmar">Sí, borrar todo</string>
     <string name="perfil_dialogo_borrar_cancelar">Cancelar</string>
 
-    <!-- Pagina home -->
+    <!-- Página home -->
+
     <string name="home_saludo">Hola, %1$s 👋</string>
     <string name="home_balance_titulo">Balance Actual</string>
     <string name="home_balance_format">%1$s €</string>
     <string name="home_balance_error">Error de conexión</string>
-    <string name="home_seccion_categorias">Creación de importes por categoría</string>
-
-    <string name="home_categoria_gimnasio">Gimnasio</string>
-    <string name="home_categoria_restaurante">Restaurante</string>
-    <string name="home_categoria_mercado">Mercado</string>
-    <string name="home_categoria_ocio">Ocio</string>
 
     <string name="home_dialogo_placeholder_monto">0.00 €</string>
     <string name="home_dialogo_btn_guardar">Guardar</string>
     <string name="home_dialogo_btn_cancelar">Cancelar</string>
 
-    <string name="home_dialogo_gasto_titulo">Nuevo gasto: %1$s</string>
-    <string name="home_dialogo_gasto_instruccion">Introduce el importe:</string>
-
+    <!-- Diálogo ingreso -->
     <string name="home_dialogo_ingreso_titulo">Añadir nuevo ingreso</string>
     <string name="home_dialogo_ingreso_instruccion">Detalles del ingreso:</string>
     <string name="home_dialogo_ingreso_placeholder_concepto">Concepto (ej. Nómina)</string>
     <string name="home_dialogo_ingreso_btn_guardar">Guardar Ingreso</string>
     <string name="home_fab_add_ingreso_desc">Añadir Ingreso</string>
 
-    <!-- Pagina graficos -->
+    <!-- Diálogo gasto -->
+    <string name="home_btn_add_gasto">Añadir Gasto</string>
+    <string name="home_dialogo_gasto_titulo">Añadir gasto</string>
+    <string name="home_dialogo_gasto_instruccion">Introduce el concepto y el importe del gasto.</string>
+    <string name="home_dialogo_gasto_placeholder_concepto">Ej: Supermercado, Alquiler…</string>
+    <string name="home_dialogo_gasto_btn_guardar">Guardar Gasto</string>
+
+    <!-- Página gráficos -->
+
     <string name="graficos_titulo">Mi Biblioteca</string>
     <string name="graficos_estado_vacio">No hay datos disponibles para mostrar.</string>
     <string name="graficos_evolucion_saldo">Evolución del Saldo</string>

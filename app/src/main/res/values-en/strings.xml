@@ -1,5 +1,7 @@
 <resources>
 
+    <!-- Login / Register -->
+
     <string name="app_name">Lumen Corp</string>
     <string name="inicia_sesion_lumen">Log in to Lumen</string>
     <string name="ya_tienes_cuenta_login_Pregunta">Already have an account? Log in</string>
@@ -15,12 +17,6 @@
     <string name="label_email">Email</string>
     <string name="placeHolder_email">Enter your email</string>
 
-    <string name="home_welcome_title">Home Screen - Welcome to Lumen</string>
-    <string name="home_nav_home">Home</string>
-    <string name="home_nav_library">Library</string>
-    <string name="home_nav_profile">Profile</string>
-    <string name="home_logout_button">Log Out</string>
-
     <string name="login_label_usuario">Username</string>
     <string name="login_placeholder_usuario">Enter your username</string>
     <string name="login_label_password">Password</string>
@@ -29,7 +25,16 @@
     <string name="login_button_cargando">Loading…</string>
     <string name="login_footer_corp">Lumen Corp</string>
 
-    <!--Perfil -->
+    <!-- Navigation -->
+
+    <string name="home_welcome_title">Home Screen - Welcome to Lumen</string>
+    <string name="home_nav_home">Home</string>
+    <string name="home_nav_library">Charts</string>
+    <string name="home_nav_profile">Profile</string>
+    <string name="home_logout_button">Log Out</string>
+
+    <!-- Profile -->
+
     <string name="perfil_titulo">Profile</string>
     <string name="perfil_cargando">Loading profile...</string>
     <string name="perfil_nombre">Name</string>
@@ -50,36 +55,38 @@
     <string name="perfil_dialogo_borrar_confirmar">Yes, delete everything</string>
     <string name="perfil_dialogo_borrar_cancelar">Cancel</string>
 
-    <!--Home -->
+    <!-- Home -->
+
     <string name="home_saludo">Hello, %1$s 👋</string>
     <string name="home_balance_titulo">Current Balance</string>
     <string name="home_balance_format">€%1$s</string>
     <string name="home_balance_error">Connection Error</string>
-    <string name="home_seccion_categorias">Select an expense category</string>
-
-    <string name="home_categoria_gimnasio">Gym</string>
-    <string name="home_categoria_restaurante">Restaurant</string>
-    <string name="home_categoria_mercado">Groceries</string>
-    <string name="home_categoria_ocio">Leisure</string>
 
     <string name="home_dialogo_placeholder_monto">€0.00</string>
     <string name="home_dialogo_btn_guardar">Save</string>
     <string name="home_dialogo_btn_cancelar">Cancel</string>
 
-    <string name="home_dialogo_gasto_titulo">New expense: %1$s</string>
-    <string name="home_dialogo_gasto_instruccion">Enter the amount:</string>
-
+    <!-- Income dialog -->
     <string name="home_dialogo_ingreso_titulo">Add new income</string>
     <string name="home_dialogo_ingreso_instruccion">Income details:</string>
     <string name="home_dialogo_ingreso_placeholder_concepto">Concept (e.g. Salary)</string>
     <string name="home_dialogo_ingreso_btn_guardar">Save Income</string>
     <string name="home_fab_add_ingreso_desc">Add Income</string>
 
-    <!--graficos -->
+    <!-- Expense dialog -->
+    <string name="home_btn_add_gasto">Add Expense</string>
+    <string name="home_dialogo_gasto_titulo">Add expense</string>
+    <string name="home_dialogo_gasto_instruccion">Enter the concept and amount of the expense.</string>
+    <string name="home_dialogo_gasto_placeholder_concepto">E.g.: Supermarket, Rent…</string>
+    <string name="home_dialogo_gasto_btn_guardar">Save Expense</string>
+
+    <!-- Charts -->
+
     <string name="graficos_titulo">My Library</string>
     <string name="graficos_estado_vacio">No data available to display.</string>
     <string name="graficos_evolucion_saldo">Balance Evolution</string>
     <string name="graficos_historial_movimientos">Transaction History</string>
     <string name="graficos_error">Error: %1$s</string>
-    <string name="graficos_prefijo_gasto">Expense in  </string>
+    <string name="graficos_prefijo_gasto">Expense in </string>
+
 </resources>
