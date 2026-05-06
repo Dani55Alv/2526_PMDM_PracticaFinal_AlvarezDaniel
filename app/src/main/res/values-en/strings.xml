@@ -52,9 +52,6 @@
     <string name="perfil_dialogo_borrar_texto">This action will permanently delete your account, your balance, and your entire transaction history. This cannot be undone.</string>
     <string name="perfil_dialogo_borrar_confirmar">Yes, delete everything</string>
     <string name="perfil_dialogo_borrar_cancelar">Cancel</string>
-
-    <!-- Profile - section labels (new) -->
-
     <string name="perfil_info_cuenta">Account information</string>
     <string name="perfil_seccion_apariencia">Appearance</string>
     <string name="perfil_seccion_sesion">Session</string>
@@ -69,14 +66,8 @@
     <string name="home_dialogo_placeholder_monto">€0.00</string>
     <string name="home_dialogo_btn_guardar">Save</string>
     <string name="home_dialogo_btn_cancelar">Cancel</string>
-
-    <!-- Home - mini stat cards -->
-
     <string name="home_stat_ingresos">Income</string>
     <string name="home_stat_gastos">Expenses</string>
-
-    <!-- Home - actions section -->
-
     <string name="home_seccion_acciones">Quick actions</string>
 
     <!-- Home - income dialog -->
@@ -105,10 +96,11 @@
 
     <!-- Charts -->
 
-    <string name="graficos_titulo">My Library</string>
+    <string name="graficos_titulo">My transactions</string>
+    <string name="graficos_subtitulo">Complete transaction history</string>
     <string name="graficos_estado_vacio">No data available to display.</string>
-    <string name="graficos_evolucion_saldo">Balance Evolution</string>
-    <string name="graficos_historial_movimientos">Transaction History</string>
+    <string name="graficos_evolucion_saldo">Balance evolution</string>
+    <string name="graficos_historial_movimientos">Transaction history</string>
     <string name="graficos_error">Error: %1$s</string>
     <string name="graficos_prefijo_gasto">Expense in </string>
 

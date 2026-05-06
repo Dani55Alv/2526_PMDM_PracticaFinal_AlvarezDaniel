@@ -52,9 +52,6 @@
     <string name="perfil_dialogo_borrar_texto">Esta acción eliminará tu cuenta, tu saldo y todo tu historial de movimientos para siempre. No se puede deshacer.</string>
     <string name="perfil_dialogo_borrar_confirmar">Sí, borrar todo</string>
     <string name="perfil_dialogo_borrar_cancelar">Cancelar</string>
-
-    <!-- Perfil - etiquetas de sección (nuevas) -->
-
     <string name="perfil_info_cuenta">Información de cuenta</string>
     <string name="perfil_seccion_apariencia">Apariencia</string>
     <string name="perfil_seccion_sesion">Sesión</string>
@@ -69,14 +66,8 @@
     <string name="home_dialogo_placeholder_monto">0.00 €</string>
     <string name="home_dialogo_btn_guardar">Guardar</string>
     <string name="home_dialogo_btn_cancelar">Cancelar</string>
-
-    <!-- Home - minitarjetas -->
-
     <string name="home_stat_ingresos">Ingresos</string>
     <string name="home_stat_gastos">Gastos</string>
-
-    <!-- Home - sección acciones -->
-
     <string name="home_seccion_acciones">Acciones rápidas</string>
 
     <!-- Home - diálogo ingreso -->
@@ -105,10 +96,11 @@
 
     <!-- Gráficos -->
 
-    <string name="graficos_titulo">Mi Biblioteca</string>
+    <string name="graficos_titulo">Mis movimientos</string>
+    <string name="graficos_subtitulo">Historial completo de transacciones</string>
     <string name="graficos_estado_vacio">No hay datos disponibles para mostrar.</string>
-    <string name="graficos_evolucion_saldo">Evolución del Saldo</string>
-    <string name="graficos_historial_movimientos">Historial de Movimientos</string>
+    <string name="graficos_evolucion_saldo">Evolución del saldo</string>
+    <string name="graficos_historial_movimientos">Historial de movimientos</string>
     <string name="graficos_error">Error: %1$s</string>
     <string name="graficos_prefijo_gasto">Gasto en </string>
 
