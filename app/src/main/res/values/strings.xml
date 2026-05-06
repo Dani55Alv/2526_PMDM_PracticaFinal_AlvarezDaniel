@@ -1,6 +1,6 @@
 <resources>
 
-    <!-- Recursos para la pantalla de inicio de sesion -->
+    <!-- Login -->
 
     <string name="app_name">Lumen Corp</string>
     <string name="inicia_sesion_lumen">Inicia sesión en lumen</string>
@@ -16,8 +16,6 @@
     <string name="label_usuario">Nombre de Usuario</string>
     <string name="label_email">Email</string>
     <string name="placeHolder_email">Introduce tu email</string>
-
-    <!-- Recursos para el registro -->
 
     <string name="login_label_usuario">Nombre de usuario</string>
     <string name="login_placeholder_usuario">Introduce tu nombre de usuario</string>
@@ -35,7 +33,7 @@
     <string name="home_nav_profile">Perfil</string>
     <string name="home_logout_button">Cerrar Sesión</string>
 
-    <!-- Página de perfil -->
+    <!-- Perfil -->
 
     <string name="perfil_titulo">Perfil</string>
     <string name="perfil_cargando">Cargando perfil...</string>
@@ -45,44 +43,67 @@
     <string name="perfil_cd_foto">Foto de perfil</string>
     <string name="perfil_cd_avatar">Avatar</string>
     <string name="perfil_cd_cambiar_foto">Cambiar foto</string>
-
     <string name="perfil_tema_titulo">Tema de la aplicación</string>
     <string name="perfil_tema_sistema">Sistema</string>
     <string name="perfil_tema_claro">Claro</string>
     <string name="perfil_tema_oscuro">Oscuro</string>
-
     <string name="perfil_btn_borrar_datos">Borrar todos mis datos</string>
     <string name="perfil_dialogo_borrar_titulo">⚠️ ¿Estás completamente seguro?</string>
     <string name="perfil_dialogo_borrar_texto">Esta acción eliminará tu cuenta, tu saldo y todo tu historial de movimientos para siempre. No se puede deshacer.</string>
     <string name="perfil_dialogo_borrar_confirmar">Sí, borrar todo</string>
     <string name="perfil_dialogo_borrar_cancelar">Cancelar</string>
 
-    <!-- Página home -->
+    <!-- Perfil - etiquetas de sección (nuevas) -->
+
+    <string name="perfil_info_cuenta">Información de cuenta</string>
+    <string name="perfil_seccion_apariencia">Apariencia</string>
+    <string name="perfil_seccion_sesion">Sesión</string>
+
+    <!-- Home - general -->
 
     <string name="home_saludo">Hola, %1$s 👋</string>
-    <string name="home_balance_titulo">Balance Actual</string>
+    <string name="home_balance_titulo">Balance total</string>
     <string name="home_balance_format">%1$s €</string>
     <string name="home_balance_error">Error de conexión</string>
-
+    <string name="home_balance_tendencia">Ahorro este mes: %1$s%2$s €</string>
     <string name="home_dialogo_placeholder_monto">0.00 €</string>
     <string name="home_dialogo_btn_guardar">Guardar</string>
     <string name="home_dialogo_btn_cancelar">Cancelar</string>
 
-    <!-- Diálogo ingreso -->
+    <!-- Home - minitarjetas -->
+
+    <string name="home_stat_ingresos">Ingresos</string>
+    <string name="home_stat_gastos">Gastos</string>
+
+    <!-- Home - sección acciones -->
+
+    <string name="home_seccion_acciones">Acciones rápidas</string>
+
+    <!-- Home - diálogo ingreso -->
+
     <string name="home_dialogo_ingreso_titulo">Añadir nuevo ingreso</string>
     <string name="home_dialogo_ingreso_instruccion">Detalles del ingreso:</string>
     <string name="home_dialogo_ingreso_placeholder_concepto">Concepto (ej. Nómina)</string>
     <string name="home_dialogo_ingreso_btn_guardar">Guardar Ingreso</string>
     <string name="home_fab_add_ingreso_desc">Añadir Ingreso</string>
 
-    <!-- Diálogo gasto -->
+    <!-- Home - diálogo gasto -->
+
     <string name="home_btn_add_gasto">Añadir Gasto</string>
     <string name="home_dialogo_gasto_titulo">Añadir gasto</string>
     <string name="home_dialogo_gasto_instruccion">Introduce el concepto y el importe del gasto.</string>
     <string name="home_dialogo_gasto_placeholder_concepto">Ej: Supermercado, Alquiler…</string>
     <string name="home_dialogo_gasto_btn_guardar">Guardar Gasto</string>
 
-    <!-- Página gráficos -->
+    <!-- Home - compartir resumen mensual -->
+
+    <string name="share_btn_compartir">Compartir resumen mensual</string>
+    <string name="share_chooser_titulo">Compartir resumen vía…</string>
+    <string name="share_resumen_completo">Hola, %1$s 👋\n\nDesde Lumen queremos compartir contigo tu resumen financiero de %2$s. Esperamos que te sea de utilidad para seguir tomando el control de tus finanzas.\n\n──────────────────\n💚 Ingresos totales:   +%3$s €\n🔴 Gastos totales:     -%4$s €\n──────────────────\n%5$s\n\nSigue así. Cada decisión financiera cuenta. 💪\n\n— Lumen Corp</string>
+    <string name="share_resumen_ahorro_positivo">✅ Ahorro neto del mes:  +%1$s €\n\n¡Excelente trabajo! Has cerrado el mes en positivo.</string>
+    <string name="share_resumen_ahorro_negativo">❌ Balance del mes:      -%1$s €\n\nEste mes los gastos han superado los ingresos. ¡El mes que viene lo clavamos!</string>
+
+    <!-- Gráficos -->
 
     <string name="graficos_titulo">Mi Biblioteca</string>
     <string name="graficos_estado_vacio">No hay datos disponibles para mostrar.</string>

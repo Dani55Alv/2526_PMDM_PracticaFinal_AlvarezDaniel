@@ -1,6 +1,6 @@
 <resources>
 
-    <!-- Login / Register -->
+    <!-- Login -->
 
     <string name="app_name">Lumen Corp</string>
     <string name="inicia_sesion_lumen">Log in to Lumen</string>
@@ -43,42 +43,65 @@
     <string name="perfil_cd_foto">Profile photo</string>
     <string name="perfil_cd_avatar">Avatar</string>
     <string name="perfil_cd_cambiar_foto">Change photo</string>
-
     <string name="perfil_tema_titulo">App Theme</string>
     <string name="perfil_tema_sistema">System</string>
     <string name="perfil_tema_claro">Light</string>
     <string name="perfil_tema_oscuro">Dark</string>
-
     <string name="perfil_btn_borrar_datos">Delete all my data</string>
     <string name="perfil_dialogo_borrar_titulo">⚠️ Are you absolutely sure?</string>
     <string name="perfil_dialogo_borrar_texto">This action will permanently delete your account, your balance, and your entire transaction history. This cannot be undone.</string>
     <string name="perfil_dialogo_borrar_confirmar">Yes, delete everything</string>
     <string name="perfil_dialogo_borrar_cancelar">Cancel</string>
 
-    <!-- Home -->
+    <!-- Profile - section labels (new) -->
+
+    <string name="perfil_info_cuenta">Account information</string>
+    <string name="perfil_seccion_apariencia">Appearance</string>
+    <string name="perfil_seccion_sesion">Session</string>
+
+    <!-- Home - general -->
 
     <string name="home_saludo">Hello, %1$s 👋</string>
-    <string name="home_balance_titulo">Current Balance</string>
+    <string name="home_balance_titulo">Total balance</string>
     <string name="home_balance_format">€%1$s</string>
     <string name="home_balance_error">Connection Error</string>
-
+    <string name="home_balance_tendencia">This month\'s savings: %1$s%2$s €</string>
     <string name="home_dialogo_placeholder_monto">€0.00</string>
     <string name="home_dialogo_btn_guardar">Save</string>
     <string name="home_dialogo_btn_cancelar">Cancel</string>
 
-    <!-- Income dialog -->
+    <!-- Home - mini stat cards -->
+
+    <string name="home_stat_ingresos">Income</string>
+    <string name="home_stat_gastos">Expenses</string>
+
+    <!-- Home - actions section -->
+
+    <string name="home_seccion_acciones">Quick actions</string>
+
+    <!-- Home - income dialog -->
+
     <string name="home_dialogo_ingreso_titulo">Add new income</string>
     <string name="home_dialogo_ingreso_instruccion">Income details:</string>
     <string name="home_dialogo_ingreso_placeholder_concepto">Concept (e.g. Salary)</string>
     <string name="home_dialogo_ingreso_btn_guardar">Save Income</string>
     <string name="home_fab_add_ingreso_desc">Add Income</string>
 
-    <!-- Expense dialog -->
+    <!-- Home - expense dialog -->
+
     <string name="home_btn_add_gasto">Add Expense</string>
     <string name="home_dialogo_gasto_titulo">Add expense</string>
     <string name="home_dialogo_gasto_instruccion">Enter the concept and amount of the expense.</string>
     <string name="home_dialogo_gasto_placeholder_concepto">E.g.: Supermarket, Rent…</string>
     <string name="home_dialogo_gasto_btn_guardar">Save Expense</string>
+
+    <!-- Home - share monthly summary -->
+
+    <string name="share_btn_compartir">Share monthly summary</string>
+    <string name="share_chooser_titulo">Share summary via…</string>
+    <string name="share_resumen_completo">Hi, %1$s 👋\n\nHere is your Lumen financial summary for %2$s. We hope it helps you stay in control of your finances.\n\n──────────────────\n💚 Total income:    +%3$s €\n🔴 Total expenses:  -%4$s €\n──────────────────\n%5$s\n\nKeep it up. Every financial decision matters. 💪\n\n— Lumen Corp</string>
+    <string name="share_resumen_ahorro_positivo">✅ Net savings this month:  +%1$s €\n\nGreat work! You closed the month in the green.</string>
+    <string name="share_resumen_ahorro_negativo">❌ Monthly balance:         -%1$s €\n\nExpenses exceeded income this month. Next month we\'ll nail it!</string>
 
     <!-- Charts -->
 
