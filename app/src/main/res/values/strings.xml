@@ -94,6 +94,16 @@
     <string name="share_resumen_ahorro_positivo">✅ Ahorro neto del mes:  +%1$s €\n\n¡Excelente trabajo! Has cerrado el mes en positivo.</string>
     <string name="share_resumen_ahorro_negativo">❌ Balance del mes:      -%1$s €\n\nEste mes los gastos han superado los ingresos. ¡El mes que viene lo clavamos!</string>
 
+    <!-- Home - borrar importe -->
+    <string name="home_btn_eliminar_importe">Eliminar importe</string>
+    <string name="home_borrar_titulo">Selecciona el movimiento a eliminar</string>
+    <string name="home_borrar_cancelar">Cancelar</string>
+
+
+    <string name="formato_ingreso">+ %1$.2f €</string>
+    <string name="formato_gasto">- %1$.2f €</string>
+
+
     <!-- Gráficos -->
 
     <string name="graficos_titulo">Mis movimientos</string>

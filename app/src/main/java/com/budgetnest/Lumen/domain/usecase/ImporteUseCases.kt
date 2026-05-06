@@ -26,7 +26,7 @@ class ImporteUseCases(
     /**
      * Caso de uso para borrar un registro
      */
-    suspend fun borrarMovimiento(importe: Importe): Resource<Unit> {
+    suspend fun eliminarImporte(importe: Importe): Resource<Unit> {
         return repository.eliminarImporte(importe)
     }
 

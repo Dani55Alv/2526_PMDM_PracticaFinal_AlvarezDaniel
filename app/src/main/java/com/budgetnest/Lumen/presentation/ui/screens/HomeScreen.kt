@@ -3,6 +3,8 @@ package com.budgetnest.Lumen.presentation.ui.screens
 import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -10,6 +12,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BarChart
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.TrendingDown
@@ -62,6 +65,7 @@ fun HomeScreen(
     val ingresoDialogState by viewModel.ingresoDialogState.collectAsState()
     val gastoDialogState by viewModel.gastoDialogState.collectAsState()
     val resumenMensual by viewModel.resumenMensual.collectAsState()
+    val borrarDialogState by viewModel.borrarDialogState.collectAsState()
 
     // --- DIÁLOGO AÑADIR INGRESO ---
     if (ingresoDialogState.isShowing) {
@@ -159,6 +163,66 @@ fun HomeScreen(
             }
         )
     }
+
+    // --- DIÁLOGO BORRAR IMPORTE ---
+
+    if (borrarDialogState.isShowing) {
+        AlertDialog(
+            onDismissRequest = { viewModel.cerrarDialogoBorrar() },
+            title = { Text(stringResource(R.string.home_borrar_titulo)) },
+            text = {
+                LazyColumn(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(max = 400.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    items(borrarDialogState.movimientos) { movimiento ->
+
+                        val esIngreso = movimiento.valorImporte > 0
+                        val montoAbsoluto = kotlin.math.abs(movimiento.valorImporte)
+
+                        Surface(
+                            // Le pasamos el objeto completo a la función
+                            onClick = { viewModel.eliminarMovimiento(movimiento) },
+                            shape = RoundedCornerShape(12.dp),
+                            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
+                        ) {
+                            Row(
+                                modifier = Modifier
+                                    .padding(12.dp)
+                                    .fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Column {
+                                    Text(movimiento.concepto, fontWeight = FontWeight.Bold)
+                                    Text(movimiento.fechaCreacion, style = MaterialTheme.typography.bodySmall)
+                                }
+                                Text(
+                                    text = stringResource(
+                                        id = if (esIngreso) R.string.formato_ingreso else R.string.formato_gasto,
+                                        montoAbsoluto
+                                    ),
+                                    color = if (esIngreso) ColorIngreso else ColorGasto,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
+                        }
+                    }
+                }
+            },
+            confirmButton = {}, // No hace falta botón de confirmar, el click en la lista confirma
+            dismissButton = {
+                TextButton(onClick = { viewModel.cerrarDialogoBorrar() }) {
+                    Text(stringResource(R.string.home_borrar_cancelar))
+                }
+            }
+
+
+            )
+    }
+
 
     // Construimos el texto del resumen aquí, en el scope Composable
     val lineaAhorro = if (resumenMensual.ahorro >= 0) {
@@ -521,8 +585,31 @@ fun HomeScreen(
             }
 
             Spacer(modifier = Modifier.height(16.dp))
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                //Boton borrar movimiento
+
+                ActionButton(
+                    modifier = Modifier.weight(1f),
+                    label = stringResource(R.string.home_btn_eliminar_importe),
+                    icon = Icons.Filled.Delete,
+                    iconTint = ColorGasto,
+                    iconBackground = ColorGastoFondo,
+                    containerColor = ColorGastoFondo,
+                    borderColor = ColorGasto.copy(alpha = 0.3f),
+                    textColor = ColorGasto,
+                    onClick = { viewModel.abrirDialogoBorrar() }                )
+
+
+            }
         }
     }
+
+
+
 }
 
 // ── COMPONENTE REUTILIZABLE: botón de acción ─────────────────────────────────

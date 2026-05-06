@@ -94,6 +94,15 @@
     <string name="share_resumen_ahorro_positivo">✅ Net savings this month:  +%1$s €\n\nGreat work! You closed the month in the green.</string>
     <string name="share_resumen_ahorro_negativo">❌ Monthly balance:         -%1$s €\n\nExpenses exceeded income this month. Next month we\'ll nail it!</string>
 
+
+    <!-- Home - delete import -->
+    <string name="home_btn_eliminar_importe">Delete amount</string>
+    <string name="home_borrar_titulo">Select the transaction to delete</string>
+    <string name="home_borrar_cancelar">Cancel</string>
+
+    <string name="formato_ingreso">+ €%1$.2f</string>
+    <string name="formato_gasto">- €%1$.2f</string>
+
     <!-- Charts -->
 
     <string name="graficos_titulo">My transactions</string>

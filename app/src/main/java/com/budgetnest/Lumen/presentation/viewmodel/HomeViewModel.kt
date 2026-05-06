@@ -1,5 +1,7 @@
 package com.budgetnest.Lumen.presentation.viewmodel
 
+import androidx.compose.animation.core.copy
+import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.budgetnest.Lumen.data.local.SessionManager
@@ -33,6 +35,12 @@ data class ResumenMensual(
     val ahorro: Double = 0.0
 )
 
+data class BorrarDialogState(
+    val isShowing: Boolean = false,
+    val movimientos: List<Importe> = emptyList()
+)
+
+
 class HomeViewModel(
     private val useCases: ImporteUseCases,
     private val sessionManager: SessionManager
@@ -46,6 +54,37 @@ class HomeViewModel(
             initialValue = "Cargando..."
         )
 
+
+    // --- DIÁLOGO BORRAR ---
+    private val _borrarDialogState = MutableStateFlow(BorrarDialogState())
+    val borrarDialogState: StateFlow<BorrarDialogState> = _borrarDialogState.asStateFlow()
+
+    fun abrirDialogoBorrar() {
+        viewModelScope.launch {
+            _borrarDialogState.value = _borrarDialogState.value.copy(isShowing = true)
+
+            // Usamos .first() para tomar solo "una foto" del estado actual de la BD,
+            // evitando dejar suscripciones infinitas abiertas.
+            val resource = useCases.obtenerMovimientos().first()
+
+            if (resource is Resource.Success) {
+                _borrarDialogState.value = _borrarDialogState.value.copy(
+                    movimientos = resource.data.take(10) // Últimos 10 importes
+                )
+            }
+        }
+    }
+
+    fun cerrarDialogoBorrar() {
+        _borrarDialogState.value = _borrarDialogState.value.copy(isShowing = false)
+    }
+
+    fun eliminarMovimiento(importe: Importe) {
+        viewModelScope.launch {
+            useCases.eliminarImporte(importe)
+            cerrarDialogoBorrar()
+        }
+    }
     val balanceState: StateFlow<Resource<Double>> = useCases.obtenerBalanceTotal()
         .stateIn(
             scope = viewModelScope,
