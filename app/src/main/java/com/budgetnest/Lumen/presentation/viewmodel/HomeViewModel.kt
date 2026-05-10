@@ -51,17 +51,22 @@ class HomeViewModel(
     // En el init de tu HomeViewModel para cargar los datos de la nube
     init {
         viewModelScope.launch {
-            // 1. Obtenemos el ID que acabamos de restaurar
-            val id = sessionManager.getUserId().firstOrNull()
+            // En lugar de firstOrNull() (que solo mira una vez), usamos collect
+            sessionManager.getUserId().collect { id ->
+                if (id != null && id != 0) {
+                    println("DEBUG_LUMEN: 🚀 ViewModel detectó usuario $id. Lanzando descarga...")
 
-            if (id != null && id != 0) {
-                println("DEBUG_LUMEN: 🚀 ViewModel detectó usuario $id. Lanzando descarga...")
-                // 2. LLAMADA CRÍTICA: Aquí es donde se bajan los gastos
-                importeRepository.sincronizarTodoDesdeNube(id)
+                    // Lanzamos la sincronización
+                    importeRepository.sincronizarTodoDesdeNube(id)
+
+                    // Opcional: Si solo quieres sincronizar una vez al entrar,
+                    // puedes cancelar este collect aquí o usar un flag.
+                } else {
+                    println("DEBUG_LUMEN: ⏳ Esperando ID real del SessionManager...")
+                }
             }
         }
     }
-
     val userName: StateFlow<String> = sessionManager.getUserName()
         .map { nombre -> if (nombre.isNullOrBlank()) "Usuario" else nombre }
         .stateIn(
