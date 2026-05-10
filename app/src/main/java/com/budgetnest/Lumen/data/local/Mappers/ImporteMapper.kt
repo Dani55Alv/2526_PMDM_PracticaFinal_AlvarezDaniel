@@ -41,21 +41,11 @@ fun ImporteEntity.toDomain(): Importe {
 
 // --- 3. Mapper para SUPABASE: Dominio -> DTO (Nube) ---
 fun Importe.toDto(graficoIdFk: Int): ImporteDto {
-    // Formatos
-    val formatoEntrada = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
-    val formatoSalidaISO = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSXXX", Locale.getDefault())
-
-    // Convertimos el String de fecha del dominio a Date para poder reformatearlo
-    val fechaDate = try {
-        formatoEntrada.parse(this.fechaCreacion) ?: Date()
-    } catch (e: Exception) {
-        Date()
-    }
 
     return ImporteDto(
         idImporte = this.id,
         concepto = this.concepto,
-        fecha = formatoSalidaISO.format(fechaDate), // Ahora va con el formato que Supabase entiende
+        fecha = null, // Ahora va con el formato que Supabase entiende
         importe = this.valorImporte,
         idGraficoFk = graficoIdFk,
         categoria = this.categoria.name // Convertimos el Enum a String (ej: "COMIDA")
