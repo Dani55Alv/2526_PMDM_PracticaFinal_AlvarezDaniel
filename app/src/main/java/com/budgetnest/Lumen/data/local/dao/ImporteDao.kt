@@ -20,7 +20,7 @@ interface ImporteDao {
     fun getImporteById(id: Int): Flow<ImporteEntity?>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertarImporte(importe: ImporteEntity)
+    suspend fun insertarImporte(importe: ImporteEntity): Long
 
     @Delete
     suspend fun eliminarImporte(importe: ImporteEntity)
@@ -57,5 +57,9 @@ interface ImporteDao {
     WHERE grafico.ID_usuario_FK = :usuarioId
 """)
     fun getImportesPorUsuario(usuarioId: Int): Flow<List<ImporteEntity>>
+
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertarListaImportes(importes: List<ImporteEntity>)
 
 }

@@ -2,7 +2,7 @@ package com.budgetnest.Lumen.data.local
 
 import androidx.room.Database
 import androidx.room.RoomDatabase
-import androidx.room.TypeConverters // 👈 Importante
+import androidx.room.TypeConverters
 import com.budgetnest.Lumen.data.local.dao.UsuarioDao
 import com.budgetnest.Lumen.data.local.dao.GraficoDao
 import com.budgetnest.Lumen.data.local.dao.ImporteDao

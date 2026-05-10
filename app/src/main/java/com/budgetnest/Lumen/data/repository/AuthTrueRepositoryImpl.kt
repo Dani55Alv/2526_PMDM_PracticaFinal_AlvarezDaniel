@@ -1,104 +1,157 @@
 package com.budgetnest.Lumen.data.repository
 
-
+import com.budgetnest.Lumen.data.local.Mappers.toDto
+import com.budgetnest.Lumen.data.local.dao.GraficoDao
+import com.budgetnest.Lumen.data.local.dao.ImporteDao
 import com.budgetnest.Lumen.data.local.dao.UsuarioDao
+import com.budgetnest.Lumen.data.local.entities.UsuarioEntity
+import com.budgetnest.Lumen.data.remote.dto.UsuarioDto
+import com.budgetnest.Lumen.domain.model.AppError
+import com.budgetnest.Lumen.domain.model.Resource
+import com.budgetnest.Lumen.domain.model.Usuario
 import com.budgetnest.Lumen.domain.repository.AuthRepository
 import com.budgetnest.Lumen.domain.repository.LoginResult
 import com.budgetnest.Lumen.domain.repository.RegisterResult
-import com.budgetnest.Lumen.data.local.entities.UsuarioEntity
+import io.github.jan.supabase.SupabaseClient
+import io.github.jan.supabase.postgrest.from
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
 /**
- * Implementación real del repositorio que utiliza el DAO de Room.
- * Recibe el UsuarioDao mediante inyección de dependencias (Koin).
+ * Implementación real del repositorio que utiliza el DAO de Room y Supabase.
  */
 class AuthTrueRepositoryImpl(
-    private val usuarioDao: UsuarioDao
+    private val usuarioDao: UsuarioDao,
+    private val importeDao: ImporteDao,
+    private val graficoDao: GraficoDao,
+    private val supabase: SupabaseClient
+
 ) : AuthRepository {
 
     override suspend fun login(username: String, password: String): LoginResult = withContext(Dispatchers.IO) {
         try {
-            // 1. Intentamos buscar al usuario
             val usuario = usuarioDao.login(username, password)
-
             if (usuario != null) {
-                println("DEBUG_LUMEN: ¡Éxito! He encontrado a: ${usuario.nombreUsuario} con ID: ${usuario.idUsuario}")
-            } else {
-                println("DEBUG_LUMEN: Error. La BD devolvió NULL para el usuario: '$username' y pass: '$password'")
-            }
-
-            if (usuario != null) {
-                LoginResult.Success(usuario.nombreUsuario,
-                    userId = usuario.idUsuario
-                    )
+                LoginResult.Success(usuario.nombreUsuario, userId = usuario.idUsuario)
             } else {
                 LoginResult.Error("Usuario o contraseña incorrectos")
             }
         } catch (e: Exception) {
-            println("DEBUG_LUMEN: ¡EXPLOSIÓN! Error grave: ${e.message}")
             LoginResult.Error("Error de conexión: ${e.message}")
         }
     }
 
-
     override suspend fun register(username: String, email: String, password: String): RegisterResult = withContext(Dispatchers.IO) {
         try {
-            val nuevoUsuario = UsuarioEntity(
-                nombreUsuario = username,
-                password = password,
-                email = email
-            )
+            println("DEBUG_LUMEN: 👤 Iniciando registro de usuario: $username")
 
-            // 1. Capturamos el ID real que genera Room (devuelve un Long)
+            // --- ☁️ 1. PREGUNTAR A LA NUBE ANTES DE NADA ---
+            println("DEBUG_LUMEN: 🔍 Comprobando si el email ya existe en Supabase...")
+            val usuarioExistenteNube = supabase.from("usuarios")
+                .select { filter { eq("email", email) } }
+                .decodeSingleOrNull<UsuarioDto>()
+
+            if (usuarioExistenteNube != null) {
+                println("DEBUG_LUMEN: 📥 ¡Usuario detectado en la nube! Restaurando cuenta...")
+
+                // Si existe en la nube pero no en el móvil, lo metemos en Room con su ID original
+                val entidadRestaurada = UsuarioEntity(
+                    idUsuario = usuarioExistenteNube.idUsuario, // <--- Usamos el ID de la nube
+                    nombreUsuario = usuarioExistenteNube.nombreUsuario,
+                    email = usuarioExistenteNube.email,
+                    password = usuarioExistenteNube.password
+                )
+                usuarioDao.insertarUsuario(entidadRestaurada)
+                return@withContext RegisterResult.Success(usuarioExistenteNube.nombreUsuario, usuarioExistenteNube.idUsuario)
+            }
+
+            // --- 2. SI NO EXISTE EN LA NUBE, REGISTRO NORMAL ---
+            val nuevoUsuario = UsuarioEntity(nombreUsuario = username, password = password, email = email)
             val idGenerado = usuarioDao.insertarUsuario(nuevoUsuario).toInt()
-// 🚨 MIRA ESTE LOG:
-//            println("DEBUG_LUMEN: --- VERIFICACIÓN DE BD ---")
-//            println("DEBUG_LUMEN: El ID que me da Room es: $idRealGenerado")
-//
-//            if (idRealGenerado == 0) {
-//                println("DEBUG_LUMEN: ❌ ERROR: Room devolvió 0. El ID no se está autogenerando.")
-//            }
-            println("DEBUG_LUMEN: Usuario insertado con éxito. ID REAL en BD: $idGenerado")
 
-            // 2. ✅ PASAMOS EL ID GENERADO, NO EL 0
+            try {
+                val usuarioDominio = Usuario(id = idGenerado, nombreUsuario = username, password = password, email = email)
+                supabase.from("usuarios").insert(usuarioDominio.toDto())
+                println("DEBUG_LUMEN: ☁️ ¡ÉXITO! Nuevo usuario creado en la nube.")
+            } catch(e: Exception) {
+                println("DEBUG_LUMEN: ⚠️ Solo guardado en local: ${e.message}")
+            }
+
             RegisterResult.Success(username, idGenerado)
 
         } catch (e: Exception) {
-            RegisterResult.Error("No se pudo crear la cuenta: ${e.message}")
+            RegisterResult.Error("Error: ${e.message}")
         }
     }
+
 
     override suspend fun loginWithGoogle(email: String, name: String): LoginResult = withContext(Dispatchers.IO) {
         try {
-            // 1. Buscamos si el usuario ya existe en la tabla de Room por su correo
-            val usuarioExistente = usuarioDao.obtenerUsuarioPorEmail(email)
+            // 1. Mirar en el móvil
+            val usuarioLocal = usuarioDao.obtenerUsuarioPorEmail(email)
 
-            return@withContext if (usuarioExistente != null) {
-                // ✅ Caso A: Ya existe, usamos su ID
-                LoginResult.Success(
-                    username = usuarioExistente.nombreUsuario,
-                    userId = usuarioExistente.idUsuario
+            if (usuarioLocal != null) {
+                return@withContext LoginResult.Success(usuarioLocal.nombreUsuario, usuarioLocal.idUsuario)
+            }
+
+            // 2. Si no está en el móvil, preguntar a la nube (Caso Borrado Nuclear)
+            println("DEBUG_LUMEN: 🌐 Buscando en Supabase: $email")
+            val usuarioNube = supabase.from("usuarios")
+                .select { filter { eq("email", email) } }
+                .decodeSingleOrNull<UsuarioDto>()
+
+            return@withContext if (usuarioNube != null) {
+                // ✅ Caso: Existe en la nube. Lo "bajamos" al móvil.
+                println("DEBUG_LUMEN: 📥 Restaurando usuario de Google desde la nube.")
+                val entidad = UsuarioEntity(
+                    idUsuario = usuarioNube.idUsuario,
+                    nombreUsuario = usuarioNube.nombreUsuario,
+                    email = usuarioNube.email,
+                    password = "OAUTH_USER"
                 )
+                usuarioDao.insertarUsuario(entidad)
+                LoginResult.Success(usuarioNube.nombreUsuario, usuarioNube.idUsuario)
             } else {
-                // 🆕 Caso B: Es nuevo
-                val nuevoUsuario = UsuarioEntity(
-                    nombreUsuario = name,
-                    password = "OAUTH_USER",
-                    email = email
-                )
-                // Al insertar, Room nos devuelve el nuevo ID generado
-                val nuevoId = usuarioDao.insertarUsuario(nuevoUsuario).toInt()
-
-                LoginResult.Success(
-                    username = name,
-                    userId = nuevoId // ✅ Usamos el ID recién creado
-                )
+                // 🆕 Caso: Es un usuario realmente nuevo.
+                val nuevoId = usuarioDao.insertarUsuario(UsuarioEntity(nombreUsuario = name, password = "OAUTH_USER", email = email)).toInt()
+                val dto = Usuario(id = nuevoId, nombreUsuario = name, password = "OAUTH_USER", email = email).toDto()
+                supabase.from("usuarios").insert(dto)
+                LoginResult.Success(name, nuevoId)
             }
         } catch (e: Exception) {
-            LoginResult.Error("Error en el registro con Google: ${e.message}")
+            LoginResult.Error("Error: ${e.message}")
         }
+
     }
 
+    override suspend fun eliminarCuentaCompleta(usuarioId: Int): Resource<Unit> {
+        return try {
+            println("DEBUG_LUMEN: ☢️ INICIANDO BORRADO NUCLEAR (Usuario ID: $usuarioId)")
+
+            // --- 1. 🌐 BORRADO EN LA NUBE (Supabase) ---
+            // Al borrar el usuario de la tabla 'usuarios' segun la configuracion de supabase se borrará en cascada
+            println("DEBUG_LUMEN: ☁️ Eliminando usuario de Supabase...")
+            supabase.from("usuarios").delete {
+                filter { eq("id_usuario", usuarioId) }
+            }
+
+            // 2. 📱 BORRADO LOCAL (Room) ---
+            // Limpiamos las tablas locales para que el móvil quede como nuevo.
+            println("DEBUG_LUMEN: 📱 Limpiando base de datos local (Room)...")
+
+            // ¡La cascada configurada en entity se encarga de limpiar las demas tablas.
+            usuarioDao.deleteUsuarioById(usuarioId)
+            println("DEBUG_LUMEN: 💥 ✅ Borrado nuclear completado con éxito.")
+
+            // Devolvemos el estado del exito
+            Resource.Success(Unit)
+
+        } catch (e: Exception) {
+            println("DEBUG_LUMEN: ❌ ERROR CRÍTICO en borrado nuclear: ${e.message}")
+            e.printStackTrace()
+
+            // Devolvemos el estado de "Resource.Success" con el error para que la UI sepa qué pasó
+            Resource.Error(AppError.Unknown(e.message ?: "Error al eliminar la cuenta"))
+        }
+    }
 }

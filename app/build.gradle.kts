@@ -124,6 +124,15 @@ dependencies {
     //splash
     implementation("androidx.core:core-splashscreen:1.0.1")
 
+        // La librería principal de Supabase
+        implementation("io.github.jan-tennert.supabase:postgrest-kt:2.5.0") // Para la base de datos
+        implementation("io.github.jan-tennert.supabase:gotrue-kt:2.5.0")    // Para el Login (Auth)
+        implementation("io.github.jan-tennert.supabase:realtime-kt:2.5.0")  // Por si quieres datos en tiempo real
+
+    // El motor de red para Supabase
+    implementation("io.ktor:ktor-client-android:2.3.6") // o 3.x si usas versiones nuevas
+    implementation("io.ktor:ktor-client-core:2.3.6")
+
 }
 
         //Room persistenca

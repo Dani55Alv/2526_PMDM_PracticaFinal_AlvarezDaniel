@@ -33,4 +33,8 @@ interface ImporteRepository {
      * Calcula y emite el balance total actual (Ingresos - Gastos).
      */
     fun obtenerBalanceTotal(): Flow<Resource<Double>>
+
+    suspend fun sincronizarTodoDesdeNube(usuarioId: Int)
+
+
 }

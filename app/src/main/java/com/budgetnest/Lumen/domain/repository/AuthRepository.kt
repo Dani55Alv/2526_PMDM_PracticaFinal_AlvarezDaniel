@@ -1,4 +1,8 @@
 package com.budgetnest.Lumen.domain.repository
+
+import com.budgetnest.Lumen.domain.model.Resource
+
+
 /**
  * 📋 Interfaz que define las operaciones de autenticación
  *
@@ -42,5 +46,13 @@ interface AuthRepository {
         password: String
     ): RegisterResult
 
+
+    /**
+     * Borra la cuenta del usuario y todos sus datos asociados
+     *  @param usuarioId el id del usuario a borrar
+     *  El formato resource devuelve el estado de exito del método.
+     */
+
+    suspend fun eliminarCuentaCompleta(usuarioId: Int): Resource<Unit>
 
 }

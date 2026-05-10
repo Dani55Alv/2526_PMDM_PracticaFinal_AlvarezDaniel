@@ -21,9 +21,13 @@ interface UsuarioDao {
 
 
 
-    // Borrado usando el nuevo nombre idUsuario
+    // Borrado usando el nuevo nombre y el idUsuario
     @Query("DELETE FROM usuario WHERE Nombre_usuario = :nombreUsuario AND ID_usuario = :id")
     suspend fun deleteUsuario(nombreUsuario: String, id: Int)
+
+    // Borrado usando el nuevo nombre idUsuario
+    @Query("DELETE FROM usuario WHERE ID_usuario = :id")
+    suspend fun deleteUsuarioById(id: Int)
 
 
     // En UsuarioDao.kt

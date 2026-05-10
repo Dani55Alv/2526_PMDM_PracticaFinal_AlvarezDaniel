@@ -8,6 +8,7 @@ import com.budgetnest.Lumen.data.local.SessionManager
 import com.budgetnest.Lumen.domain.model.Importe
 import com.budgetnest.Lumen.domain.model.Resource
 import com.budgetnest.Lumen.domain.model.TransactionCategory
+import com.budgetnest.Lumen.domain.repository.ImporteRepository
 import com.budgetnest.Lumen.domain.usecase.ImporteUseCases
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
@@ -43,8 +44,23 @@ data class BorrarDialogState(
 
 class HomeViewModel(
     private val useCases: ImporteUseCases,
-    private val sessionManager: SessionManager
+    private val sessionManager: SessionManager,
+    private val importeRepository: ImporteRepository,
 ) : ViewModel() {
+
+    // En el init de tu HomeViewModel para cargar los datos de la nube
+    init {
+        viewModelScope.launch {
+            // 1. Obtenemos el ID que acabamos de restaurar
+            val id = sessionManager.getUserId().firstOrNull()
+
+            if (id != null && id != 0) {
+                println("DEBUG_LUMEN: 🚀 ViewModel detectó usuario $id. Lanzando descarga...")
+                // 2. LLAMADA CRÍTICA: Aquí es donde se bajan los gastos
+                importeRepository.sincronizarTodoDesdeNube(id)
+            }
+        }
+    }
 
     val userName: StateFlow<String> = sessionManager.getUserName()
         .map { nombre -> if (nombre.isNullOrBlank()) "Usuario" else nombre }
