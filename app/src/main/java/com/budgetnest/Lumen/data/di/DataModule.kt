@@ -45,7 +45,7 @@ val dataModule = module {
     // 3. Repositorios (Cambiamos a factory para que no guarden basura de sesiones anteriores)
 
     factory<AuthRepository> {
-        AuthTrueRepositoryImpl(get(), get(), get(), get())
+        AuthTrueRepositoryImpl(get(), get())
     }
 
     factory<ImporteRepository> { ImporteRepositoryImpl(get(), get(), get(), get<SupabaseClient>())}
