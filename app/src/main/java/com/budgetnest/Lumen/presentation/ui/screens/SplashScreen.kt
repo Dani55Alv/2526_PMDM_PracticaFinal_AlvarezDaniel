@@ -17,40 +17,28 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.budgetnest.Lumen.R
-import com.budgetnest.Lumen.presentation.ui.navigation.AppRoutes
 import com.budgetnest.Lumen.presentation.ui.navigation.LocalNavStack
 import com.budgetnest.Lumen.presentation.viewmodel.SplashViewModel
 import com.budgetnest.Lumen.presentation.viewmodel.SplashViewModelFactory
 import kotlinx.coroutines.delay
 
 @Composable
-fun SplashScreen(onNavigateToLogin: () -> Unit = {}, //Para poder navegar
-                 onNavigateToHome: () -> Unit = {},
-    // 1. Integramos el ViewModel con su Factory
+fun SplashScreen(
+    onNavigateToLogin: () -> Unit = {},
+    onNavigateToHome: () -> Unit = {},
     viewModel: SplashViewModel = viewModel(
         factory = SplashViewModelFactory(LocalContext.current)
     )
 ) {
-    // 2. Obtenemos el acceso a la navegación
     val navStack = LocalNavStack.current
-
-    // 3. Observamos el estado de sesión desde el DataStore a través del ViewModel
     val isLoggedIn by viewModel.isUserLoggedIn.collectAsState()
 
-    // 4. Lógica de decisión de navegación
     LaunchedEffect(Unit) {
-        delay(2000) // Mostrar el logo de Lumen durante 2 segundos
-
-        navStack.clear() // Limpiamos el Splash del historial
-
-        if (isLoggedIn) {
-            onNavigateToHome() // Esto ejecutará lo que definiste en el NavHost
-        } else {
-            onNavigateToLogin() // Esto ejecutará lo que definiste en el NavHost
-        }
+        delay(2000)
+        navStack.clear()
+        if (isLoggedIn) onNavigateToHome() else onNavigateToLogin()
     }
 
-    // UI del Splash Screen
     Box(
         modifier = Modifier
             .fillMaxSize()
