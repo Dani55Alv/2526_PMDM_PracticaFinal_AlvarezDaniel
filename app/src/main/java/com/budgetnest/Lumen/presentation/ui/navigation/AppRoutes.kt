@@ -1,8 +1,6 @@
-//Rutas ( La ruta de la carpeta donde vive el .kt que la esta usando)
 package com.budgetnest.Lumen.presentation.ui.navigation
 
 
-// presentation/ui/navigation/AppRoutes.kt
 import kotlinx.serialization.Serializable
 import androidx.navigation3.runtime.NavKey
 

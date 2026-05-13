@@ -11,9 +11,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-/**
- * ViewModel para gestionar el estado y la lógica de la pantalla de Registro
- */
+
 class RegisterViewModel(
     private val authRepository: AuthRepository,
     private val sessionManager: SessionManager
@@ -38,9 +36,9 @@ class RegisterViewModel(
         _uiState.update { it.copy(confirmPassword = newConfirmPassword, errorMessage = null) }
     }
 
-    /**
-     * Ejecuta el proceso de registro con validaciones
-     */
+
+      //Ejecuta el proceso de registro con validaciones
+
     fun onRegisterClick() {
         val state = _uiState.value
 
@@ -127,16 +125,13 @@ class RegisterViewModel(
 
     fun registrarNuevoUsuario(nombre: String, correo: String, pass: String) {
         viewModelScope.launch {
-            // 1. Llamamos a la función correcta: .register(...)
             val resultado = authRepository.register(nombre, correo, pass)
 
             if (resultado is RegisterResult.Success) {
-                // 2. 🚀 Guardamos la sesión para que Daniel no tenga que loguearse luego
                 sessionManager.saveSession(nombre, resultado.userId)
 
 
             } else if (resultado is RegisterResult.Error) {
-                // Manejar el error si hace falta
             }
         }
     }

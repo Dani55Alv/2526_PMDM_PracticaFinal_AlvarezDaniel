@@ -16,30 +16,27 @@ import org.koin.compose.koinInject
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
-        // 🚀 1. INSTALAMOS EL SPLASH ANTES DE SUPER.ONCREATE
-        // Esto lee el tema "Theme.App.Starting" que pusimos en el Manifest
         installSplashScreen()
 
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
         setContent {
-            // 2. Iniciamos Koin
+            // Inicio de Koin
             KoinContext {
-                // 3. Inyectamos tu DataStore (SessionManager)
+                //  Inteccion de DataStore (SessionManager)
                 val sessionManager: SessionManager = koinInject()
 
-                // 4. Escuchamos el tema seleccionado (0=Sistema, 1=Claro, 2=Oscuro)
+                // Se escucha el tema seleccionado (0=Sistema, 1=Claro, 2=Oscuro)
                 val themeMode by sessionManager.getThemeMode().collectAsState(initial = 0)
 
-                // 5. Decidimos qué boolean enviarle al Tema
                 val isDark = when(themeMode) {
                     1 -> false // Forzar Claro
                     2 -> true  // Forzar Oscuro
                     else -> isSystemInDarkTheme() // Seguir al móvil (Sistema)
                 }
 
-                // 6. Aplicamos el tema
+                // Aplicacion del tema elegido
                 LumenTheme(darkTheme = isDark) {
                     AppNavigation()
                 }

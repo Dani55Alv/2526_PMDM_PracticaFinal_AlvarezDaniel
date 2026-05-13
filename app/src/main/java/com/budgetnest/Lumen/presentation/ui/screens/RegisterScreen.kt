@@ -42,13 +42,12 @@ import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun RegisterScreen(
-    // Koin se encarga de todo, ya no necesitas LocalContext ni Factory
+    // Koin se encarga de todo, No hace falta local context ni factory
     viewModel: RegisterViewModel = koinViewModel(),
     onRegisterSuccess: () -> Unit = {},
     onNavigateToLogin: () -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsState()
-    // ... resto del código igual
     val snackbarHostState = remember { SnackbarHostState() }
 
     // Mostrar errores
@@ -176,7 +175,7 @@ fun RegisterScreen(
                 )
             }
 
-            // Loading indicator
+            // Indicador de loading es decir cargando
             if (uiState.isLoading) {
                 CircularProgressIndicator(
                     modifier = Modifier

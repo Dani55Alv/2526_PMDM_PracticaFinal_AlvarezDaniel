@@ -12,16 +12,13 @@ class UsuarioRepositoryImpl(
 
     override suspend fun validarUsuario(nombre: String, pass: String): Resource<UsuarioEntity> {
         return try {
-            // Buscamos al usuario "Daniel" con su "pass123"
             val usuario = usuarioDao.login(nombre, pass)
 
-            //Mensaje de debugeo
             android.util.Log.d("LUMEN_DB", "Espacio libre detectado. Buscando a: $nombre")
 
             if (usuario != null) {
                 Resource.Success(usuario)
             } else {
-                // Si no coincide, devolvemos un error de "No encontrado"
                 Resource.Error(AppError.NotFound)
             }
         } catch (e: Exception) {

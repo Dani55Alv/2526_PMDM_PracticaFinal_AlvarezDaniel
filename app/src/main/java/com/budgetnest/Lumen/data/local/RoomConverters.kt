@@ -6,7 +6,6 @@ import java.util.Date
 
 class RoomConverters {
 
-    // --- CONVERSOR PARA CATEGORÍAS (ENUM) ---
     // Convierte el Enum a String para guardarlo en la base de datos
     @TypeConverter
     fun fromCategory(category: TransactionCategory): String = category.name
@@ -16,7 +15,6 @@ class RoomConverters {
     fun toCategory(value: String): TransactionCategory = TransactionCategory.valueOf(value)
 
 
-    // --- CONVERSOR PARA FECHAS (DATE) ---
     // Convierte la Fecha a un número Long (milisegundos) para SQLite
 
     @TypeConverter

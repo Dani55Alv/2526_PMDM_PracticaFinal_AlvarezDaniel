@@ -6,7 +6,6 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import com.budgetnest.Lumen.data.local.entities.GraficoEntity
-import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface GraficoDao {
@@ -19,9 +18,6 @@ interface GraficoDao {
         // Cambia el retorno de insertarGrafico a Long para obtener el ID generado
         @Insert(onConflict = OnConflictStrategy.REPLACE)
         suspend fun insertarGrafico(grafico: GraficoEntity): Long
-
-
-
 
     // Borra un gráfico (recuerda que por el CASCADE, se borrarán todos sus importes)
     @Delete

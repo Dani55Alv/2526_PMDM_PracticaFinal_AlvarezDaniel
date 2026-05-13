@@ -18,7 +18,7 @@ class LumenApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        // Inicialización de la base de datos como Singleton
+        // Inicialización de la base de datos
         database = Room.databaseBuilder(
             applicationContext,
             AppDatabase::class.java,
@@ -28,7 +28,7 @@ class LumenApp : Application() {
 
 
     startKoin {
-        // Logger de Koin (ERROR en producción, DEBUG en desarrollo)
+        // Logger de Koin tanto errores de produccion como debug
         androidLogger(Level.ERROR)
 
         // Contexto de Android

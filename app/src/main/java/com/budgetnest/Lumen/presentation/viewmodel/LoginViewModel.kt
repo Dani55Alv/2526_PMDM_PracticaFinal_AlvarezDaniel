@@ -59,9 +59,8 @@ class LoginViewModel(
                 }
             }
         }
-    } // 👈 Aquí termina onLoginClick
+    }
 
-    // Estas funciones deben estar fuera de onLoginClick, pero dentro de la clase
     fun clearError() {
         _uiState.update { it.copy(errorMessage = null) }
     }
@@ -93,4 +92,4 @@ class LoginViewModel(
 
 
 
-} // 👈 Aquí termina la clase LoginViewModel
+}

@@ -8,7 +8,7 @@ import androidx.room.PrimaryKey
 import java.util.Date
 
 @Entity(
-    tableName = "grafico", // En el PC es "grafico"
+    tableName = "grafico",
     foreignKeys = [
         ForeignKey(
             entity = UsuarioEntity::class,

@@ -45,8 +45,6 @@ fun AppNavigation() {
                     )
                 }
 
-                // ── ONBOARDING ───────────────────────────────────────────────
-                // Solo se llega aquí desde Login o Register, nunca desde Splash
                 entry(AppRoutes.Onboarding) {
                     OnboardingScreen(
                         onFinish = {
@@ -56,7 +54,6 @@ fun AppNavigation() {
                     )
                 }
 
-                // ── LOGIN ────────────────────────────────────────────────────
                 entry(AppRoutes.Login) {
                     LoginScreen(
                         onNavigateToRegister = {
@@ -66,7 +63,7 @@ fun AppNavigation() {
                             scope.launch {
                                 val sessionManager = GlobalContext.get().get<SessionManager>()
                                 val seen = sessionManager.hasSeenOnboarding().first()
-                                println("DEBUG_ONBOARDING: seen = $seen")  // 👈
+                                println("DEBUG_ONBOARDING: seen = $seen")
                                 backStack.clear()
                                 if (!seen) backStack.add(AppRoutes.Onboarding)
                                 else backStack.add(AppRoutes.Home)
@@ -75,7 +72,6 @@ fun AppNavigation() {
                     )
                 }
 
-                // ── REGISTER ─────────────────────────────────────────────────
                 entry(AppRoutes.Register) {
                     val registerViewModel: RegisterViewModel = koinViewModel()
                     RegisterScreen(
@@ -95,7 +91,6 @@ fun AppNavigation() {
                     )
                 }
 
-                // ── MAIN SCREENS ─────────────────────────────────────────────
                 entry(AppRoutes.Home)     { HomeScreen() }
                 entry(AppRoutes.Graficos) { GraficosScreen() }
                 entry(AppRoutes.Profile)  { ProfileScreen() }

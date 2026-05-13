@@ -13,9 +13,6 @@ class GraficosViewModel(
     private val useCases: ImporteUseCases
 ) : ViewModel() {
 
-    // 🚀 MUCHO MÁS LIMPIO:
-    // Pasamos el Resource con la lista de 'Importe' original.
-    // Así la UI tiene acceso al valor, a la fecha y al concepto para pintar la lista.
     val importesState: StateFlow<Resource<List<Importe>>> = useCases.obtenerMovimientos()
         .stateIn(
             scope = viewModelScope,

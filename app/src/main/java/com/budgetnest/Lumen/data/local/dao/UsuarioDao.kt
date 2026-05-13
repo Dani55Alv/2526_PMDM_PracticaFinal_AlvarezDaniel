@@ -4,7 +4,6 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
-import com.budgetnest.Lumen.data.local.entities.ImporteEntity
 import com.budgetnest.Lumen.data.local.entities.UsuarioEntity
 import kotlinx.coroutines.flow.Flow
 
@@ -30,24 +29,23 @@ interface UsuarioDao {
     suspend fun deleteUsuarioById(id: Int)
 
 
-    // En UsuarioDao.kt
     @Query("SELECT * FROM usuario WHERE Nombre_usuario = :username COLLATE NOCASE AND Password = :password LIMIT 1")
     suspend fun login(username: String, password: String): UsuarioEntity?
 
 
-    // 1. Busca un usuario por su email (vital para el login de Google)
+    // Busca un usuario por su email para el registro de google
     @Query("SELECT * FROM usuario WHERE Correo = :email LIMIT 1")
     suspend fun obtenerUsuarioPorEmail(email: String): UsuarioEntity?
 
-    // 2. Opcional: Una forma de obtener todos los usuarios (útil para debug)
+    // obtener todos los usuarios
     @Query("SELECT * FROM usuario")
     fun getAllUsuarios(): Flow<List<UsuarioEntity>>
 
-    // Busca un usuario por su nombre (para leer los datos completos en el Perfil)
+    // Busca un usuario por su nombre
     @Query("SELECT * FROM usuario WHERE Nombre_usuario = :nombreUsuario LIMIT 1")
     fun getUsuarioByNombre(nombreUsuario: String): Flow<UsuarioEntity?>
 
-    // Borra un usuario (y por CASCADE, todos sus datos)
+    // Borra un usuario por su nombre
     @Query("DELETE FROM usuario WHERE Nombre_usuario = :nombreUsuario")
     suspend fun eliminarUsuarioPorNombre(nombreUsuario: String)
 }

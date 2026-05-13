@@ -45,7 +45,6 @@ data class BottomNavItem(
     val route: AppRoutes
 )
 
-// Colores semánticos fijos (no dependen del tema)
 private val ColorIngreso = Color(0xFF10B981)
 private val ColorIngresoFondo = Color(0x2610B981)
 private val ColorGasto = Color(0xFFF87171)
@@ -67,7 +66,6 @@ fun HomeScreen(
     val resumenMensual by viewModel.resumenMensual.collectAsState()
     val borrarDialogState by viewModel.borrarDialogState.collectAsState()
 
-    // --- DIÁLOGO AÑADIR INGRESO ---
     if (ingresoDialogState.isShowing) {
         AlertDialog(
             onDismissRequest = { viewModel.cerrarDialogoIngreso() },
@@ -115,7 +113,6 @@ fun HomeScreen(
         )
     }
 
-    // --- DIÁLOGO AÑADIR GASTO ---
     if (gastoDialogState.isShowing) {
         AlertDialog(
             onDismissRequest = { viewModel.cerrarDialogoGasto() },
@@ -164,7 +161,6 @@ fun HomeScreen(
         )
     }
 
-    // --- DIÁLOGO BORRAR IMPORTE ---
 
     if (borrarDialogState.isShowing) {
         AlertDialog(
@@ -183,7 +179,6 @@ fun HomeScreen(
                         val montoAbsoluto = kotlin.math.abs(movimiento.valorImporte)
 
                         Surface(
-                            // Le pasamos el objeto completo a la función
                             onClick = { viewModel.eliminarMovimiento(movimiento) },
                             shape = RoundedCornerShape(12.dp),
                             color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
@@ -212,7 +207,7 @@ fun HomeScreen(
                     }
                 }
             },
-            confirmButton = {}, // No hace falta botón de confirmar, el click en la lista confirma
+            confirmButton = {},
             dismissButton = {
                 TextButton(onClick = { viewModel.cerrarDialogoBorrar() }) {
                     Text(stringResource(R.string.home_borrar_cancelar))
@@ -224,7 +219,6 @@ fun HomeScreen(
     }
 
 
-    // Construimos el texto del resumen aquí, en el scope Composable
     val lineaAhorro = if (resumenMensual.ahorro >= 0) {
         stringResource(
             R.string.share_resumen_ahorro_positivo,
@@ -285,7 +279,7 @@ fun HomeScreen(
                 .padding(top = MaterialTheme.Dimens.paddingMedium),
         ) {
 
-            // ── HEADER: saludo + avatar ──────────────────────────────────────
+            //Header saludo
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -321,7 +315,6 @@ fun HomeScreen(
 
             Spacer(modifier = Modifier.height(20.dp))
 
-            // ── TARJETA HÉROE: balance total ─────────────────────────────────
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(24.dp),
@@ -407,7 +400,6 @@ fun HomeScreen(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // ── MINITARJETAS: ingresos y gastos del mes ──────────────────────
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
@@ -505,7 +497,6 @@ fun HomeScreen(
 
             Spacer(modifier = Modifier.height(28.dp))
 
-            // ── SECCIÓN: acciones rápidas ────────────────────────────────────
             Text(
                 text = stringResource(R.string.home_seccion_acciones).uppercase(),
                 style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 1.2.sp),
@@ -547,7 +538,7 @@ fun HomeScreen(
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            // Botón Compartir (ancho completo)
+            // Botón Compartir
             Surface(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(18.dp),
@@ -612,7 +603,6 @@ fun HomeScreen(
 
 }
 
-// ── COMPONENTE REUTILIZABLE: botón de acción ─────────────────────────────────
 @Composable
 private fun ActionButton(
     modifier: Modifier = Modifier,

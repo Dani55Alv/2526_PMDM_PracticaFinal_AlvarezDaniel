@@ -2,7 +2,7 @@ package com.budgetnest.Lumen.data.local.Mappers
 
 import com.budgetnest.Lumen.data.local.entities.ImporteEntity
 import com.budgetnest.Lumen.domain.model.Importe
-import com.budgetnest.Lumen.data.remote.dto.ImporteDto // Asegúrate de que esta ruta sea la correcta
+import com.budgetnest.Lumen.data.remote.dto.ImporteDto
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -25,7 +25,6 @@ fun Importe.toEntity(): ImporteEntity {
     )
 }
 
-// --- 2. Mapper para la APP: Entity -> Dominio (Uso en UI) ---
 fun ImporteEntity.toDomain(): Importe {
     val formatter = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
 
@@ -39,7 +38,6 @@ fun ImporteEntity.toDomain(): Importe {
     )
 }
 
-// --- 3. Mapper para SUPABASE: Dominio -> DTO (Nube) ---
 fun Importe.toDto(graficoIdFk: Int): ImporteDto {
 
     return ImporteDto(
