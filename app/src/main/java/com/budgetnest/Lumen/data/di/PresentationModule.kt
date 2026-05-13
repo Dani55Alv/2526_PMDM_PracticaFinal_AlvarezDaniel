@@ -6,6 +6,8 @@ import com.budgetnest.Lumen.presentation.viewmodel.LoginViewModel
 import com.budgetnest.Lumen.presentation.viewmodel.ProfileViewModel
 import com.budgetnest.Lumen.presentation.viewmodel.RegisterViewModel
 import com.budgetnest.Lumen.presentation.viewmodel.SplashViewModel
+import com.budgetnest.Lumen.presentation.viewmodel.OnboardingViewModel
+
 
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.androidx.viewmodel.dsl.viewModel
@@ -45,6 +47,8 @@ val presentationModule = module {
 
     //GraficosViewModel
     viewModelOf(::GraficosViewModel)
+    //OnBoarding
+    viewModelOf(::OnboardingViewModel)
 
 
     // DetailViewModel (con parámetro gameId que se pasa desde la Screen)

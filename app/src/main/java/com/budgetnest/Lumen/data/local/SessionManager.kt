@@ -58,4 +58,10 @@ interface SessionManager {
      * Guarda la preferencia del modo de tema
      */
     suspend fun saveThemeMode(mode: Int)
+    // --- Onboarding ---
+    /** Devuelve true si el usuario ya ha visto el onboarding */
+    fun hasSeenOnboarding(): Flow<Boolean>
+
+    /** Marca el onboarding como completado */
+    suspend fun setOnboardingSeen()
 }

@@ -114,4 +114,24 @@
     <string name="graficos_error">Error: %1$s</string>
     <string name="graficos_prefijo_gasto">Gasto en </string>
 
+    <!-- Onboarding -->
+    <string name="onboarding_saltar">Saltar</string>
+    <string name="onboarding_siguiente">Siguiente</string>
+    <string name="onboarding_comenzar">Comenzar</string>
+
+    <string name="onboarding_0_titulo">Lumen Corp</string>
+    <string name="onboarding_0_subtitulo">Finanzas Inteligentes</string>
+    <string name="onboarding_0_desc">Somos tu aliado en el camino hacia la libertad financiera. Con Lumen, cada decisión es informada y cada euro cuenta.</string>
+
+    <string name="onboarding_1_titulo">Bienvenido</string>
+    <string name="onboarding_1_desc">Registra tus ingresos y gastos en segundos. Tu dinero, en tus manos y bajo tu control.</string>
+
+    <string name="onboarding_2_titulo">Visualiza tus datos</string>
+    <string name="onboarding_2_desc">Gráficos en tiempo real que muestran tu evolución financiera. Ve exactamente a dónde va tu dinero.</string>
+
+    <string name="onboarding_3_titulo">Toma el control</string>
+    <string name="onboarding_3_desc">Analiza patrones, identifica oportunidades y optimiza tus decisiones financieras desde hoy.</string>
+
+
+
 </resources>

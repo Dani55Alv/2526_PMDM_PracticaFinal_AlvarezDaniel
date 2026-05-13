@@ -113,4 +113,22 @@
     <string name="graficos_error">Error: %1$s</string>
     <string name="graficos_prefijo_gasto">Expense in </string>
 
+    <!-- Onboarding -->
+    <string name="onboarding_saltar">Skip</string>
+    <string name="onboarding_siguiente">Next</string>
+    <string name="onboarding_comenzar">Get started</string>
+
+    <string name="onboarding_0_titulo">Lumen Corp</string>
+    <string name="onboarding_0_subtitulo">Smart Finance</string>
+    <string name="onboarding_0_desc">We are your ally on the path to financial freedom. With Lumen, every decision is informed and every euro counts.</string>
+
+    <string name="onboarding_1_titulo">Welcome</string>
+    <string name="onboarding_1_desc">Log your income and expenses in seconds. Your money, in your hands and under your control.</string>
+
+    <string name="onboarding_2_titulo">Visualize your data</string>
+    <string name="onboarding_2_desc">Real-time charts showing your financial progress. See exactly where your money goes.</string>
+
+    <string name="onboarding_3_titulo">Take control</string>
+    <string name="onboarding_3_desc">Analyze patterns, identify opportunities and optimize your financial decisions starting today.</string>
+
 </resources>
