@@ -41,17 +41,17 @@ class ProfileViewModel(
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(isLoading = true)
 
-            // 1. Obtenemos el nombre del usuario logueado desde tu DataStore (SessionManager)
+            // Obtenemos el nombre del usuario logueado con SessionManager
             sessionManager.getUserName().collectLatest { usernameGuardado ->
                 if (usernameGuardado != null) {
 
-                    // 2. Buscamos todos sus datos reales en SQLite (Room)
+                    //  Buscamos todos sus datos reales en SQLite (Room)
                     usuarioDao.getUsuarioByNombre(usernameGuardado).collectLatest { usuarioReal ->
                         if (usuarioReal != null) {
-                            // 3. ¡Bingo! Actualizamos la pantalla con los datos de verdad
+                            // Si se encuentra actualizamos la pantalla con los datos de verdad
                             _uiState.value = ProfileUiState(
                                 nombre = usuarioReal.nombreUsuario,
-                                correo = usuarioReal.email, // Aquí cogemos el correo real de la BD
+                                correo = usuarioReal.email,
                                 isLoading = false
                             )
                         } else {
@@ -74,7 +74,7 @@ class ProfileViewModel(
             sessionManager.saveThemeMode(modo)
         }
     }
-    // Función para cerrar sesión (solo limpia el DataStore)
+    // Función para cerrar sesión
     fun logout(onSuccess: () -> Unit) {
         viewModelScope.launch {
             sessionManager.clearSession()
@@ -85,31 +85,29 @@ class ProfileViewModel(
     //funcion para borrar usuario de la BBDD
     fun borrarCuenta(onSuccess: () -> Unit) {
         viewModelScope.launch {
-            // 1. Obtenemos el ID real del usuario desde la sesión
+            //  Obtenemos el ID real del usuario desde la sesión
             val userId = sessionManager.getUserId().firstOrNull() ?: 0
 
             if (userId != 0) {
-                println("DEBUG_LUMEN: ☢️ Iniciando borrado nuclear para ID: $userId")
+                println("DEBUG_LUMEN:  Iniciando borrado nuclear para ID: $userId")
 
-                // 2. Llamamos directamente al Repositorio (Saltándonos el Use Case)
                 val resultado = authRepository.eliminarCuentaCompleta(userId)
 
                 when (resultado) {
                     is Resource.Success -> {
-                        // 3. Si la nube y Room ya están limpios, cerramos sesión local
                         sessionManager.clearSession()
-                        println("DEBUG_LUMEN: 💥 Borrado total éxito. Redirigiendo...")
+                        println("DEBUG_LUMEN:  Borrado total éxito. Redirigiendo...")
                         onSuccess()
                     }
                     is Resource.Error -> {
-                        // Si algo falla (ej. no hay internet), avisamos
-                        println("DEBUG_LUMEN: ❌ Error al borrar: ${resultado.error}")                    }
+                        // Si algo falla (ej. no hay internet), se imprime en el logcat
+                        println("DEBUG_LUMEN:  Error al borrar: ${resultado.error}")                    }
                     is Resource.Loading -> {
-                        // Aquí podrías activar un estado de "Cargando..." si quisieras
+                        println("DEBUG_LUMEN:  Cargando...")
                     }
                 }
             } else {
-                println("DEBUG_LUMEN: ⚠️ No se pudo obtener el ID del usuario")
+                println("DEBUG_LUMEN:  No se pudo obtener el ID del usuario")
             }
         }
     }

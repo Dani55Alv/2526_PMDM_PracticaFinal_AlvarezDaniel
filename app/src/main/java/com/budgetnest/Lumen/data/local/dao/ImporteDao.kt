@@ -11,7 +11,7 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface ImporteDao {
 
-    // Obtiene los importes de un gráfico (útil para ver el detalle de una tarjeta)
+    // Obtiene los importes de un gráfico
     @Query("SELECT * FROM importe WHERE ID_GRAFICO_FK = :graficoId ORDER BY Fecha DESC")
     fun getImportesByGrafico(graficoId: Int): Flow<List<ImporteEntity>>
 
@@ -19,16 +19,16 @@ interface ImporteDao {
     @Query("SELECT * FROM importe WHERE ID_importe = :id")
     fun getImporteById(id: Int): Flow<ImporteEntity?>
 
+
+    //Inserta importe
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertarImporte(importe: ImporteEntity): Long
 
+    //Elimina importe
     @Delete
     suspend fun eliminarImporte(importe: ImporteEntity)
 
-    /**
-     * BALANCE TOTAL DEL USUARIO (Suma todos los gráficos de ese usuario)
-     * Usamos el JOIN porque el Importe no conoce al Usuario directamente.
-     */
+  // Obtiene el balance actual del usuario
     @Query("""
         SELECT SUM(i.Importe) FROM importe i
         INNER JOIN grafico g ON i.ID_GRAFICO_FK = g.ID_grafico
@@ -37,17 +37,14 @@ interface ImporteDao {
     fun getBalanceTotalUsuario(idUsuario: Int): Flow<Double?>
 
 
-    // --- NUEVA FUNCIÓN AÑADIDA ---
+    //Orderna los importes ordeneados por fecha
     @Query("SELECT * FROM importe ORDER BY Fecha DESC")
     fun getAllImportes(): Flow<List<ImporteEntity>>
 
 
 
-    // He añadido esta para que el Repositorio no dé error de "Unresolved reference"
-    @Delete
-    suspend fun deleteImporte(importe: ImporteEntity)
 
-
+    //Obtener suma de importes
     @Query("SELECT SUM(Importe) FROM importe")
     fun getSumOfImportes(): Flow<Double?>
 
@@ -56,9 +53,13 @@ interface ImporteDao {
     INNER JOIN grafico ON importe.ID_GRAFICO_FK = grafico.ID_grafico 
     WHERE grafico.ID_usuario_FK = :usuarioId
 """)
+
+
+    //Obtener importes por usuario id
     fun getImportesPorUsuario(usuarioId: Int): Flow<List<ImporteEntity>>
 
 
+    // Insertar lista de importes
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertarListaImportes(importes: List<ImporteEntity>)
 

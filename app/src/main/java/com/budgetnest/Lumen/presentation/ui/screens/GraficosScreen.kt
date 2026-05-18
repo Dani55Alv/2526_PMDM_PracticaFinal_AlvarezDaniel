@@ -31,7 +31,6 @@ import com.budgetnest.Lumen.presentation.ui.navigation.LocalNavStack
 import com.budgetnest.Lumen.presentation.ui.theme.Dimens
 import com.budgetnest.Lumen.presentation.viewmodel.GraficosViewModel
 
-// IMPORTS DE VICO
 import com.patrykandpatrick.vico.compose.cartesian.CartesianChartHost
 import com.patrykandpatrick.vico.compose.cartesian.axis.rememberBottomAxis
 import com.patrykandpatrick.vico.compose.cartesian.axis.rememberStartAxis
@@ -44,15 +43,14 @@ import org.koin.androidx.compose.koinViewModel
 import java.text.SimpleDateFormat
 import java.util.Locale
 
-// ── Colores semánticos ────────────────────────────────────────────────────────
-private val ColorIngreso        = Color(0xFF2E7D32)  // verde oscuro — texto importe ingreso
-private val ColorIngresoFondo   = Color(0x2E4CAF50)  // verde claro ~18% opacidad — fondo tarjeta
-private val ColorIngresoIconBg  = Color(0x4C4CAF50)  // verde ~30% — fondo icono flecha
-private val ColorGasto          = Color(0xFFC62828)  // rojo oscuro — texto importe gasto
-private val ColorGastoFondo     = Color(0x2EF44336)  // rojo claro ~18% opacidad — fondo tarjeta
-private val ColorGastoIconBg    = Color(0x40F44336)  // rojo ~25% — fondo icono flecha
-private val ColorSeccion        = Color(0xFF4F46E5)  // índigo — etiquetas de sección
-private val ColorChartBorde     = Color(0xFFE0E7FF)  // índigo muy claro — borde tarjeta gráfico
+private val ColorIngreso        = Color(0xFF2E7D32)
+private val ColorIngresoFondo   = Color(0x2E4CAF50)
+private val ColorIngresoIconBg  = Color(0x4C4CAF50)
+private val ColorGasto          = Color(0xFFC62828)
+private val ColorGastoFondo     = Color(0x2EF44336)
+private val ColorGastoIconBg    = Color(0x40F44336)
+private val ColorSeccion        = Color(0xFF4F46E5)
+private val ColorChartBorde     = Color(0xFFE0E7FF)
 
 @Composable
 fun GraficosScreen(
@@ -96,7 +94,6 @@ fun GraficosScreen(
         ) {
             Spacer(modifier = Modifier.height(MaterialTheme.Dimens.paddingMedium))
 
-            // ── TÍTULO ───────────────────────────────────────────────────────
             Text(
                 text = stringResource(R.string.graficos_titulo),
                 style = MaterialTheme.typography.headlineMedium.copy(
@@ -187,7 +184,6 @@ fun GraficosScreen(
                             contentPadding = PaddingValues(bottom = 80.dp)
                         ) {
 
-                            // ── TARJETA DEL GRÁFICO ──────────────────────────
                             item {
                                 Card(
                                     modifier = Modifier.fillMaxWidth(),
@@ -252,7 +248,6 @@ fun GraficosScreen(
 
                                 Spacer(modifier = Modifier.height(20.dp))
 
-                                // ── ETIQUETA SECCIÓN HISTORIAL ───────────────
                                 Text(
                                     text = stringResource(R.string.graficos_historial_movimientos).uppercase(),
                                     style = MaterialTheme.typography.labelSmall.copy(
@@ -265,7 +260,6 @@ fun GraficosScreen(
                                 Spacer(modifier = Modifier.height(10.dp))
                             }
 
-                            // ── LISTA DE MOVIMIENTOS ─────────────────────────
                             items(
                                 items = try { datosOrdenados.reversed() }
                                 catch (_: Exception) { datosOrdenados }
@@ -280,7 +274,6 @@ fun GraficosScreen(
     }
 }
 
-// ── COMPONENTE ITEM ───────────────────────────────────────────────────────────
 @Composable
 fun MovimientoItem(importe: Importe) {
     val esIngreso = try { importe.valorImporte > 0 } catch (_: Exception) { false }
@@ -307,7 +300,6 @@ fun MovimientoItem(importe: Importe) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        // Flecha (icono direccional)
         Box(
             modifier = Modifier
                 .size(34.dp)
@@ -323,7 +315,6 @@ fun MovimientoItem(importe: Importe) {
             )
         }
 
-        // Concepto + fecha (apilados)
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = conceptoMostrado,
@@ -340,7 +331,6 @@ fun MovimientoItem(importe: Importe) {
             )
         }
 
-        // Importe en color según tipo
         Text(
             text = importeTexto,
             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.ExtraBold),
@@ -349,7 +339,6 @@ fun MovimientoItem(importe: Importe) {
     }
 }
 
-// ── HELPER ────────────────────────────────────────────────────────────────────
 fun formatearFechaCorta(fechaIso: String): String {
     return try {
         val formatoOriginal = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())

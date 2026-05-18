@@ -8,28 +8,27 @@ import com.budgetnest.Lumen.data.repository.AuthTrueRepositoryImpl
 import com.budgetnest.Lumen.data.repository.ImporteRepositoryImpl
 import com.budgetnest.Lumen.domain.repository.AuthRepository
 import com.budgetnest.Lumen.domain.repository.ImporteRepository
-import com.budgetnest.Lumen.presentation.viewmodel.RegisterViewModel
 import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.gotrue.Auth
 import io.github.jan.supabase.postgrest.Postgrest
 import org.koin.android.ext.koin.androidContext
-import org.koin.androidx.viewmodel.dsl.viewModel // ESTE ES EL IMPORT CLAVE
 import org.koin.dsl.module
 
 val dataModule = module {
 
-    // 1. Base de Datos y DAOs (Deben ser Single)
+    // Base de Datos local Room sqlite
     single { LumenApp.database }
 
+    //DAOs
     single { get<AppDatabase>().usuarioDao() }
     single { get<AppDatabase>().importeDao() }
     single { get<AppDatabase>().graficoDao() }
 
 
-    // 2. Gestión de Sesión (Debe ser Single para que todos lean lo mismo)
+    // Gestión de Sesión
     single<SessionManager> { SessionManagerImpl(androidContext()) }
 
-    //Nube supabase
+    //Nube supabase, la conexión con nuestro servidor online.
     single<SupabaseClient> {
         io.github.jan.supabase.createSupabaseClient(
             supabaseUrl = "https://mwcnpzsksruhlcmalmlz.supabase.co",
@@ -42,8 +41,7 @@ val dataModule = module {
 
 
 
-    // 3. Repositorios (Cambiamos a factory para que no guarden basura de sesiones anteriores)
-
+    // Repositorio de Importes que necesita obtener sus daos y el  supabase
     factory<AuthRepository> {
         AuthTrueRepositoryImpl(get(), get())
     }

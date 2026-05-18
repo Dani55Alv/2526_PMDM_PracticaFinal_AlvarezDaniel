@@ -7,9 +7,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
-/**
- * Clase de datos que define las dimensiones estándar de Lumen.
- */
+//Esta clase define las dimensiones
 data class Dimens(
     val extraSmall: Dp = 4.dp,
     val small: Dp = 8.dp,
@@ -42,18 +40,16 @@ val ExpandedDimens = Dimens(
     paddingLarge = 48.dp
 )
 
-// --- Lógica de Integración (Lo que hace que MaterialTheme.Dimens funcione) ---
 
-/**
- * Creamos el CompositionLocal para almacenar las dimensiones actuales.
- */
+
+ //CompositionLocal para almacenar las dimensiones actuales.
 
  val LocalAppDimens = staticCompositionLocalOf { Dimens() }
 
 
-/**
- * Extensión para MaterialTheme que permite acceder a Dimens desde cualquier Composable.
- */
+
+ // Extensión para MaterialTheme que permite acceder a Dimens desde cualquier Composable.
+
 val MaterialTheme.Dimens: Dimens
     @Composable
     @ReadOnlyComposable

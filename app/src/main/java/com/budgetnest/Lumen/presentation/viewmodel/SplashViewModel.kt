@@ -14,7 +14,7 @@ class SplashViewModel(
     private val sessionManager: SessionManager = SessionManagerImpl(context)
 ) : ViewModel() {
 
-    /** true si el usuario tiene sesión activa */
+    //true si el usuario tiene sesión activa
     val isUserLoggedIn: StateFlow<Boolean> = sessionManager.isUserLoggedIn()
         .stateIn(
             scope = viewModelScope,

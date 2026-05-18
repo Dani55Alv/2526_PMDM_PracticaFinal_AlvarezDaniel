@@ -3,8 +3,7 @@ package com.budgetnest.Lumen.data.local.Mappers
 import com.budgetnest.Lumen.data.local.entities.GraficoEntity
 import com.budgetnest.Lumen.data.local.entities.ImporteEntity
 import com.budgetnest.Lumen.data.remote.dto.GraficoDto
-import com.budgetnest.Lumen.domain.model.Importe
-import com.budgetnest.Lumen.data.remote.dto.ImporteDto // Asegúrate de que esta ruta sea la correcta
+import com.budgetnest.Lumen.data.remote.dto.ImporteDto
 import com.budgetnest.Lumen.domain.model.Grafico
 import com.budgetnest.Lumen.domain.model.TransactionCategory
 import java.text.SimpleDateFormat
@@ -56,10 +55,10 @@ fun Grafico.toDto(): GraficoDto {
 //Mappers para la sincronizacion con la nube.
 
 fun GraficoDto.toEntity(): GraficoEntity {
-    // Supabase suele enviar las fechas en formato ISO (con T y Z)
+
     val formatoISO = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.getDefault())
     val fechaConvertida = try {
-        // Intentamos parsear la fecha que viene de la nube
+        // Parseamos la fecha que viene de la nube
         formatoISO.parse(this.fechaCreacion) ?: Date()
     } catch (e: Exception) {
         Date() // Si falla, ponemos la fecha actual
@@ -74,7 +73,7 @@ fun GraficoDto.toEntity(): GraficoEntity {
 }
 
 fun ImporteDto.toEntity(): ImporteEntity {
-    // 1. Traducción de la fecha de la nube (String ISO) a Date de Room
+    // Traducción de la fecha de la nube (String ISO) a Date de Room
     val formatoISO = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.getDefault())
     val fechaConvertida = try {
         this.fecha?.let { formatoISO.parse(it) } ?: Date()
@@ -87,7 +86,7 @@ fun ImporteDto.toEntity(): ImporteEntity {
         TransactionCategory.OTROS
     }
     return ImporteEntity(
-        idImporte = this.idImporte,    // ID que viene de Supabase
+        idImporte = this.idImporte,
         concepto = this.concepto,
         fechaCreacion = fechaConvertida,
         valorImporte = this.importe,

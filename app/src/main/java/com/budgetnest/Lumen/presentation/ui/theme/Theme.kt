@@ -42,14 +42,12 @@ fun ProvideDimensions(
     content: @Composable () -> Unit
 ) {
     val dimensionSet = remember { dimens }
-    // Asumiendo que LocalAppDimens (o LocalDimens) lo tienes en tu archivo Dimens.kt
     CompositionLocalProvider(LocalAppDimens provides dimensionSet, content = content)
 }
 
 @Composable
 fun LumenTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // False para que Android no intente sobreescribir nuestros colores bonitos
     dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
@@ -62,7 +60,6 @@ fun LumenTheme(
         else -> LightColorScheme
     }
 
-    // Lógica para diseño adaptativo (Dimensiones)
     val configuration = LocalConfiguration.current
     val screenWidthDp = configuration.screenWidthDp.dp
 

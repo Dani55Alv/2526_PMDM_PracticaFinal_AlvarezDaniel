@@ -15,45 +15,22 @@ import org.koin.core.module.dsl.factoryOf
 import org.koin.core.module.dsl.singleOf
 import org.koin.dsl.module
 
-/**
- * Módulo de Koin para la capa de PRESENTACIÓN
- *
- * Responsabilidades:
- * - Proveer ViewModels
- * - Gestionar el ciclo de vida vinculado a las pantallas
- *
- * Ciclos de vida:
- * - viewModel: Vinculado al ciclo de vida del Composable/Activity
- *
- * Nota: Los parámetros de navegación (como gameId en DetailViewModel)
- * se pasan directamente en la Screen con viewModel(parameters = { parametersOf(gameId) })
- */
+//Gestiona el ciclo de vida de las pantallas este modulo koin
 val presentationModule = module {
 
-    // SplashViewModel
     viewModelOf(::SplashViewModel)
 
-    // LoginViewModel
     viewModelOf(::LoginViewModel)
 
-    // RegisterViewModel
     viewModelOf(::RegisterViewModel)
 
-    // HomeViewModel
     viewModelOf(::HomeViewModel)
 
-    // ProfileViewModel
     viewModelOf(::ProfileViewModel)
 
-    //GraficosViewModel
     viewModelOf(::GraficosViewModel)
-    //OnBoarding
+
     viewModelOf(::OnboardingViewModel)
 
 
-    // DetailViewModel (con parámetro gameId que se pasa desde la Screen)
-   // viewModelOf(::DetailViewModel)  // Acepta parámetros dinámicos
-
-    // LibraryViewModel
-    ///viewModelOf(::LibraryViewModel)
 }

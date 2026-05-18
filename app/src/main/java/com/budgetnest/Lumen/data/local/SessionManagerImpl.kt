@@ -19,7 +19,7 @@ class SessionManagerImpl(
         private val USERNAME           = stringPreferencesKey("username")
         private val USER_ID            = intPreferencesKey("user_id")
         private val THEME_MODE         = intPreferencesKey("theme_mode")
-        private val ONBOARDING_SEEN    = booleanPreferencesKey("onboarding_seen") // 👈 nuevo
+        private val ONBOARDING_SEEN    = booleanPreferencesKey("onboarding_seen")
     }
 
     override suspend fun saveSession(username: String, userId: Int) {
@@ -40,7 +40,7 @@ class SessionManagerImpl(
     override fun getUserId(): Flow<Int?> =
         dataStore.data.map { preferences ->
             val id = preferences[USER_ID]
-            if (id == null) println("DEBUG_LUMEN: ⚠️ getUserId() emitiendo NULL")
+            if (id == null) println("DEBUG_LUMEN: getUserId() emitiendo NULL")
             id
         }
 
@@ -69,6 +69,6 @@ class SessionManagerImpl(
 
     override suspend fun setOnboardingSeen() {
         dataStore.edit { it[ONBOARDING_SEEN] = true }
-        println("DEBUG_LUMEN: ✅ Onboarding marcado como completado.")
+        println("DEBUG_LUMEN:  Onboarding marcado como completado.")
     }
 }

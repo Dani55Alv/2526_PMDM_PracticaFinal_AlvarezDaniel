@@ -38,16 +38,15 @@ import com.budgetnest.Lumen.presentation.ui.theme.Dimens
 import com.budgetnest.Lumen.presentation.viewmodel.ProfileViewModel
 import org.koin.androidx.compose.koinViewModel
 
-// ── Colores semánticos ────────────────────────────────────────────────────────
-// Usamos colores fijos para que el diseño sea vibrante tanto en claro como oscuro
-private val ColorIconInfo   = Color(0xFF0EA5E9)   // azul cielo — iconos de tarjeta de info
+
+private val ColorIconInfo   = Color(0xFF0EA5E9)
 private val ColorIconInfoBg = Color(0xFF0EA5E9)
-private val ColorLogout     = Color(0xFF4F46E5)   // índigo — botón cerrar sesión
+private val ColorLogout     = Color(0xFF4F46E5)
 private val ColorLogoutBg   = Color(0xFF4F46E5)
-private val ColorDanger     = Color(0xFFDC2626)   // rojo — botón borrar
+private val ColorDanger     = Color(0xFFDC2626)
 private val ColorDangerBg   = Color(0xFFFEE2E2)
 private val ColorDangerBorder = Color(0xFFFCA5A5)
-private val ColorSectionLabel = Color(0xFF4F46E5) // índigo — etiquetas de sección
+private val ColorSectionLabel = Color(0xFF4F46E5)
 
 @Composable
 fun ProfileScreen(
@@ -72,7 +71,7 @@ fun ProfileScreen(
         BottomNavItem(stringResource(R.string.home_nav_profile), Icons.Filled.Person, AppRoutes.Profile)
     )
 
-    // --- DIÁLOGO CONFIRMACIÓN BORRAR CUENTA ---
+    // Dialogo de borrar cuenta
     if (mostrarDialogoBorrar) {
         AlertDialog(
             onDismissRequest = { mostrarDialogoBorrar = false },
@@ -139,7 +138,6 @@ fun ProfileScreen(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
 
-            // ── HERO: avatar + nombre + email ────────────────────────────────
             Spacer(modifier = Modifier.height(12.dp))
 
             Box(contentAlignment = Alignment.BottomEnd) {
@@ -169,7 +167,6 @@ fun ProfileScreen(
                         )
                     }
                 }
-                // Botón editar — verde esmeralda para diferenciarlo del avatar
                 Box(
                     modifier = Modifier
                         .size(28.dp)
@@ -222,7 +219,6 @@ fun ProfileScreen(
 
                 Spacer(modifier = Modifier.height(28.dp))
 
-                // ── SECCIÓN: información de cuenta ───────────────────────────
                 ProfileSectionLabel(stringResource(R.string.perfil_info_cuenta))
 
                 Card(
@@ -235,7 +231,6 @@ fun ProfileScreen(
                     border = BorderStroke(1.5.dp, ColorIconInfo.copy(alpha = 0.25f))
                 ) {
                     Column {
-                        // Fila nombre — icono azul cielo (igual que correo)
                         ProfileDataRow(
                             icon = Icons.Filled.Person,
                             iconBackgroundColor = ColorIconInfoBg,
@@ -247,7 +242,6 @@ fun ProfileScreen(
                             thickness = 0.5.dp,
                             color = ColorIconInfo.copy(alpha = 0.12f)
                         )
-                        // Fila correo — también azul cielo
                         ProfileDataRow(
                             icon = Icons.Filled.Email,
                             iconBackgroundColor = ColorIconInfoBg,
@@ -259,7 +253,6 @@ fun ProfileScreen(
 
                 Spacer(modifier = Modifier.height(24.dp))
 
-                // ── SECCIÓN: apariencia ──────────────────────────────────────
                 ProfileSectionLabel(stringResource(R.string.perfil_seccion_apariencia))
 
                 Card(
@@ -308,10 +301,9 @@ fun ProfileScreen(
 
                 Spacer(modifier = Modifier.height(24.dp))
 
-                // ── SECCIÓN: sesión ──────────────────────────────────────────
                 ProfileSectionLabel(stringResource(R.string.perfil_seccion_sesion))
 
-                // Botón cerrar sesión — índigo sólido
+                // Botón cerrar sesión
                 Button(
                     onClick = {
                         viewModel.logout {
@@ -338,7 +330,7 @@ fun ProfileScreen(
 
                 Spacer(modifier = Modifier.height(10.dp))
 
-                // Botón borrar datos — rojo con fondo tintado
+                // Botón borrar datos de la cuenta
                 Surface(
                     modifier = Modifier
                         .fillMaxWidth()

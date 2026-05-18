@@ -25,11 +25,10 @@ import com.budgetnest.Lumen.presentation.viewmodel.OnboardingViewModel
 import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
 
-// ── Modelo de datos de cada página ───────────────────────────────────────────
 data class OnboardingPage(
     val emoji: String,
     val titleRes: Int,
-    val subtitleRes: Int?,   // Solo la primera página tiene subtítulo
+    val subtitleRes: Int?,   // Solo la primera página tiene subtítulo es decir admite nulos
     val descRes: Int
 )
 
@@ -88,7 +87,7 @@ fun OnboardingScreen(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
 
-            // ── BOTÓN SALTAR ────────────────────────────────────────────────
+            //Boton de salto
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -106,7 +105,6 @@ fun OnboardingScreen(
                 }
             }
 
-            // ── PAGER ───────────────────────────────────────────────────────
             HorizontalPager(
                 state = pagerState,
                 modifier = Modifier
@@ -116,7 +114,6 @@ fun OnboardingScreen(
                 OnboardingPageContent(page = pages[pageIndex])
             }
 
-            // ── DOTS ────────────────────────────────────────────────────────
             DotsIndicator(
                 totalDots = pages.size,
                 selectedIndex = pagerState.currentPage
@@ -124,7 +121,6 @@ fun OnboardingScreen(
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            // ── BOTÓN PRINCIPAL ─────────────────────────────────────────────
             Button(
                 onClick = {
                     if (isLastPage) {
@@ -157,7 +153,6 @@ fun OnboardingScreen(
     }
 }
 
-// ── CONTENIDO DE CADA PÁGINA ──────────────────────────────────────────────────
 @Composable
 private fun OnboardingPageContent(page: OnboardingPage) {
     Column(
@@ -219,7 +214,6 @@ private fun OnboardingPageContent(page: OnboardingPage) {
     }
 }
 
-// ── DOTS INDICATOR ────────────────────────────────────────────────────────────
 @Composable
 private fun DotsIndicator(
     totalDots: Int,

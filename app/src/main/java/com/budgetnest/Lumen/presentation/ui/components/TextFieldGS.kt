@@ -79,7 +79,6 @@ fun LabeledTextFieldGS(
     val dimens = MaterialTheme.Dimens
 
     Column(modifier = modifier) {
-        // Label
         Text(
             text = label,
             style = MaterialTheme.typography.titleMedium,
@@ -89,7 +88,6 @@ fun LabeledTextFieldGS(
 
         Spacer(modifier = Modifier.height(spacerHeight))
 
-        // TextField
         TextFieldGS(
             value = value,
             onValueChange = onValueChange,

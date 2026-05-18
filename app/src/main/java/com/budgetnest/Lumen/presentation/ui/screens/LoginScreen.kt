@@ -30,24 +30,19 @@ import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun LoginScreen(
-    // 1. Usamos lambdas, igual que en tu ejemplo exitoso
     onLoginSuccess: () -> Unit = {},
     onNavigateToRegister: () -> Unit = {}
 ) {
-    // El "cerebro" de la pantalla
     val viewModel: LoginViewModel = koinViewModel()
 
-    // Herramientas para Google y para mostrar mensajes (Snackbar)
     val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
     val credentialManager = remember { CredentialManager.create(context) }
 
-    // Los estados que observamos
     val uiState by viewModel.uiState.collectAsState()
     val snackbarHostState = remember { SnackbarHostState() }
 
 
-    // Si hay un error, lo mostramos en el Snackbar
     LaunchedEffect(uiState.errorMessage) {
         uiState.errorMessage?.let { error ->
             snackbarHostState.showSnackbar(error)
@@ -55,10 +50,9 @@ fun LoginScreen(
         }
     }
 
-    // Si el login es un éxito, avisamos al "exterior" (al NavHost)
     LaunchedEffect(uiState.isLoginSuccessful) {
         if (uiState.isLoginSuccessful) {
-            onLoginSuccess() // Esta es la función que definimos arriba
+            onLoginSuccess()
             viewModel.resetLoginSuccess()
         }
     }
@@ -117,7 +111,7 @@ fun LoginScreen(
                 modifier = Modifier.fillMaxWidth().height(56.dp)
             )
 
-            // --- INICIO BOTÓN GOOGLE MODERNO ---
+            // Boton de google
             Spacer(modifier = Modifier.height(MaterialTheme.Dimens.medium))
             Text(text = "O", color = MaterialTheme.colorScheme.secondary)
             Spacer(modifier = Modifier.height(MaterialTheme.Dimens.medium))
@@ -155,7 +149,6 @@ fun LoginScreen(
                     }
                 }
             )
-            // --- FIN BOTÓN GOOGLE MODERNO ---
 
             if (uiState.isLoading) {
                 Spacer(modifier = Modifier.height(MaterialTheme.Dimens.medium))
@@ -185,7 +178,6 @@ fun LoginScreen(
     }
 }
 
-// --- COMPONENTES ---
 
 @Composable
 fun GoogleSignInButton(

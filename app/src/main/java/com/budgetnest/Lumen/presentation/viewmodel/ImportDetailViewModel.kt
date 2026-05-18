@@ -13,7 +13,7 @@ import kotlinx.coroutines.launch
 
 class ImporteDetailViewModel(
     private val repository: ImporteRepository,
-    private val importeId: Int // El ID del gasto que queremos ver
+    private val importeId: Int
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(ImporteDetailUiState())

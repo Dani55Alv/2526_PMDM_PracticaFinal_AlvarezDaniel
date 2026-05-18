@@ -7,6 +7,6 @@ import kotlinx.serialization.SerialName
 data class GraficoDto(
     @SerialName("id_grafico") val idGrafico: Int,
     @SerialName("nombre") val nombre: String,
-    @SerialName("fecha_creacion") val fechaCreacion: String, // Las fechas viajan como texto ISO 8601
+    @SerialName("fecha_creacion") val fechaCreacion: String,
     @SerialName("id_usuario_fk") val idUsuarioFk: Int
 )
