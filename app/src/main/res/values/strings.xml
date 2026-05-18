@@ -1,7 +1,6 @@
 <resources>
 
     <!-- Login -->
-
     <string name="app_name">Lumen Corp</string>
     <string name="inicia_sesion_lumen">Inicia sesión en lumen</string>
     <string name="ya_tienes_cuenta_login_Pregunta">¿Ya tienes una cuenta? Inicia sesión</string>
@@ -16,7 +15,6 @@
     <string name="label_usuario">Nombre de Usuario</string>
     <string name="label_email">Email</string>
     <string name="placeHolder_email">Introduce tu email</string>
-
     <string name="login_label_usuario">Nombre de usuario</string>
     <string name="login_placeholder_usuario">Introduce tu nombre de usuario</string>
     <string name="login_label_password">Contraseña</string>
@@ -25,16 +23,54 @@
     <string name="login_button_cargando">Cargando…</string>
     <string name="login_footer_corp">Lumen Corp</string>
 
-    <!-- Navegación -->
+    <!-- Registro - política de privacidad -->
+    <string name="register_privacy_prefijo">He leído y acepto la</string>
+    <string name="register_privacy_enlace">Política de Privacidad</string>
+    <string name="register_privacy_titulo">Política de Privacidad</string>
+    <string name="register_privacy_btn_aceptar">Aceptar</string>
+    <string name="register_privacy_btn_cerrar">Cerrar</string>
 
+    <string name="register_privacy_intro">En Lumen Corp nos tomamos muy en serio la privacidad de nuestros usuarios. Esta política describe qué datos recopilamos, cómo los usamos y cómo los protegemos.</string>
+
+    <string name="register_privacy_s1_titulo">1. Datos que recopilamos</string>
+    <string name="register_privacy_s1_cuerpo">Recopilamos únicamente los datos necesarios para el funcionamiento de la app: nombre de usuario, dirección de correo electrónico y los movimientos financieros (ingresos y gastos) que el usuario registra voluntariamente. No recopilamos datos de ubicación, contactos ni ninguna otra información personal adicional.</string>
+
+    <string name="register_privacy_s2_titulo">2. Cómo usamos tus datos</string>
+    <string name="register_privacy_s2_cuerpo">Tus datos se utilizan exclusivamente para ofrecerte el servicio de gestión financiera personal de Lumen. Los movimientos financieros se almacenan en tu dispositivo (Room/SQLite) y se sincronizan con nuestra base de datos en la nube (Supabase) para que puedas acceder a ellos desde cualquier dispositivo. En ningún caso compartimos, vendemos ni cedemos tus datos a terceros.</string>
+
+    <string name="register_privacy_s3_titulo">3. Almacenamiento y seguridad</string>
+    <string name="register_privacy_s3_cuerpo">Tus datos se almacenan de forma segura en servidores de Supabase con cifrado en tránsito (HTTPS/TLS). El acceso a tu cuenta está protegido por contraseña. Recomendamos usar una contraseña segura y no compartirla con nadie.</string>
+
+    <string name="register_privacy_s4_titulo">4. Tus derechos</string>
+    <string name="register_privacy_s4_cuerpo">Tienes derecho a acceder, rectificar y eliminar tus datos en cualquier momento. Desde la pantalla de Perfil puedes borrar tu cuenta y todos los datos asociados de forma permanente e irreversible. También puedes contactarnos para cualquier consulta relacionada con tu privacidad.</string>
+
+    <string name="register_privacy_s5_titulo">5. Cambios en esta política</string>
+    <string name="register_privacy_s5_cuerpo">Lumen Corp se reserva el derecho a actualizar esta política de privacidad. En caso de cambios significativos, te notificaremos a través de la app. El uso continuado de la aplicación tras dichos cambios implica la aceptación de la nueva política.</string>
+
+    <string name="register_privacy_footer">Última actualización: Mayo 2025 · Lumen Corp</string>
+
+    <!-- Navegación -->
     <string name="home_welcome_title">Home Screen - Bienvenidos a Lumen</string>
     <string name="home_nav_home">Home</string>
     <string name="home_nav_library">Gráficos</string>
     <string name="home_nav_profile">Perfil</string>
     <string name="home_logout_button">Cerrar Sesión</string>
 
-    <!-- Perfil -->
+    <!-- Onboarding -->
+    <string name="onboarding_saltar">Saltar</string>
+    <string name="onboarding_siguiente">Siguiente</string>
+    <string name="onboarding_comenzar">Comenzar</string>
+    <string name="onboarding_0_titulo">Lumen Corp</string>
+    <string name="onboarding_0_subtitulo">Finanzas Inteligentes</string>
+    <string name="onboarding_0_desc">Somos tu aliado en el camino hacia la libertad financiera. Con Lumen, cada decisión es informada y cada euro cuenta.</string>
+    <string name="onboarding_1_titulo">Bienvenido</string>
+    <string name="onboarding_1_desc">Registra tus ingresos y gastos en segundos. Tu dinero, en tus manos y bajo tu control.</string>
+    <string name="onboarding_2_titulo">Visualiza tus datos</string>
+    <string name="onboarding_2_desc">Gráficos en tiempo real que muestran tu evolución financiera. Ve exactamente a dónde va tu dinero.</string>
+    <string name="onboarding_3_titulo">Toma el control</string>
+    <string name="onboarding_3_desc">Analiza patrones, identifica oportunidades y optimiza tus decisiones financieras desde hoy.</string>
 
+    <!-- Perfil -->
     <string name="perfil_titulo">Perfil</string>
     <string name="perfil_cargando">Cargando perfil...</string>
     <string name="perfil_nombre">Nombre</string>
@@ -57,55 +93,34 @@
     <string name="perfil_seccion_sesion">Sesión</string>
 
     <!-- Home - general -->
-
     <string name="home_saludo">Hola, %1$s 👋</string>
     <string name="home_balance_titulo">Balance total</string>
     <string name="home_balance_format">%1$s €</string>
     <string name="home_balance_error">Error de conexión</string>
-    <string name="home_balance_tendencia">Ahorro este mes: %1$s%2$s €</string>
+    <string name="home_balance_tendencia">Saldo de este mes: %1$s%2$s €</string>
     <string name="home_dialogo_placeholder_monto">0.00 €</string>
     <string name="home_dialogo_btn_guardar">Guardar</string>
     <string name="home_dialogo_btn_cancelar">Cancelar</string>
     <string name="home_stat_ingresos">Ingresos</string>
     <string name="home_stat_gastos">Gastos</string>
     <string name="home_seccion_acciones">Acciones rápidas</string>
-
-    <!-- Home - diálogo ingreso -->
-
     <string name="home_dialogo_ingreso_titulo">Añadir nuevo ingreso</string>
     <string name="home_dialogo_ingreso_instruccion">Detalles del ingreso:</string>
     <string name="home_dialogo_ingreso_placeholder_concepto">Concepto (ej. Nómina)</string>
     <string name="home_dialogo_ingreso_btn_guardar">Guardar Ingreso</string>
     <string name="home_fab_add_ingreso_desc">Añadir Ingreso</string>
-
-    <!-- Home - diálogo gasto -->
-
     <string name="home_btn_add_gasto">Añadir Gasto</string>
     <string name="home_dialogo_gasto_titulo">Añadir gasto</string>
     <string name="home_dialogo_gasto_instruccion">Introduce el concepto y el importe del gasto.</string>
     <string name="home_dialogo_gasto_placeholder_concepto">Ej: Supermercado, Alquiler…</string>
     <string name="home_dialogo_gasto_btn_guardar">Guardar Gasto</string>
-
-    <!-- Home - compartir resumen mensual -->
-
     <string name="share_btn_compartir">Compartir resumen mensual</string>
     <string name="share_chooser_titulo">Compartir resumen vía…</string>
     <string name="share_resumen_completo">Hola, %1$s 👋\n\nDesde Lumen queremos compartir contigo tu resumen financiero de %2$s. Esperamos que te sea de utilidad para seguir tomando el control de tus finanzas.\n\n──────────────────\n💚 Ingresos totales:   +%3$s €\n🔴 Gastos totales:     -%4$s €\n──────────────────\n%5$s\n\nSigue así. Cada decisión financiera cuenta. 💪\n\n— Lumen Corp</string>
     <string name="share_resumen_ahorro_positivo">✅ Ahorro neto del mes:  +%1$s €\n\n¡Excelente trabajo! Has cerrado el mes en positivo.</string>
     <string name="share_resumen_ahorro_negativo">❌ Balance del mes:      -%1$s €\n\nEste mes los gastos han superado los ingresos. ¡El mes que viene lo clavamos!</string>
 
-    <!-- Home - borrar importe -->
-    <string name="home_btn_eliminar_importe">Eliminar importe</string>
-    <string name="home_borrar_titulo">Selecciona el movimiento a eliminar</string>
-    <string name="home_borrar_cancelar">Cancelar</string>
-
-
-    <string name="formato_ingreso">+ %1$.2f €</string>
-    <string name="formato_gasto">- %1$.2f €</string>
-
-
     <!-- Gráficos -->
-
     <string name="graficos_titulo">Mis movimientos</string>
     <string name="graficos_subtitulo">Historial completo de transacciones</string>
     <string name="graficos_estado_vacio">No hay datos disponibles para mostrar.</string>
@@ -114,24 +129,11 @@
     <string name="graficos_error">Error: %1$s</string>
     <string name="graficos_prefijo_gasto">Gasto en </string>
 
-    <!-- Onboarding -->
-    <string name="onboarding_saltar">Saltar</string>
-    <string name="onboarding_siguiente">Siguiente</string>
-    <string name="onboarding_comenzar">Comenzar</string>
-
-    <string name="onboarding_0_titulo">Lumen Corp</string>
-    <string name="onboarding_0_subtitulo">Finanzas Inteligentes</string>
-    <string name="onboarding_0_desc">Somos tu aliado en el camino hacia la libertad financiera. Con Lumen, cada decisión es informada y cada euro cuenta.</string>
-
-    <string name="onboarding_1_titulo">Bienvenido</string>
-    <string name="onboarding_1_desc">Registra tus ingresos y gastos en segundos. Tu dinero, en tus manos y bajo tu control.</string>
-
-    <string name="onboarding_2_titulo">Visualiza tus datos</string>
-    <string name="onboarding_2_desc">Gráficos en tiempo real que muestran tu evolución financiera. Ve exactamente a dónde va tu dinero.</string>
-
-    <string name="onboarding_3_titulo">Toma el control</string>
-    <string name="onboarding_3_desc">Analiza patrones, identifica oportunidades y optimiza tus decisiones financieras desde hoy.</string>
-
-
+    <!-- Home - diálogo borrar movimiento -->
+    <string name="home_borrar_titulo">¿Eliminar movimiento?</string>
+    <string name="home_borrar_cancelar">Cancelar</string>
+    <string name="home_btn_eliminar_importe">Eliminar</string>
+    <string name="formato_ingreso">+%.2f €</string>
+    <string name="formato_gasto">-%.2f €</string>
 
 </resources>

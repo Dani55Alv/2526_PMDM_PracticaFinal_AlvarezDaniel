@@ -1,7 +1,6 @@
 <resources>
 
     <!-- Login -->
-
     <string name="app_name">Lumen Corp</string>
     <string name="inicia_sesion_lumen">Log in to Lumen</string>
     <string name="ya_tienes_cuenta_login_Pregunta">Already have an account? Log in</string>
@@ -16,7 +15,6 @@
     <string name="label_usuario">Username</string>
     <string name="label_email">Email</string>
     <string name="placeHolder_email">Enter your email</string>
-
     <string name="login_label_usuario">Username</string>
     <string name="login_placeholder_usuario">Enter your username</string>
     <string name="login_label_password">Password</string>
@@ -25,16 +23,54 @@
     <string name="login_button_cargando">Loading…</string>
     <string name="login_footer_corp">Lumen Corp</string>
 
-    <!-- Navigation -->
+    <!-- Register - privacy policy -->
+    <string name="register_privacy_prefijo">I have read and accept the</string>
+    <string name="register_privacy_enlace">Privacy Policy</string>
+    <string name="register_privacy_titulo">Privacy Policy</string>
+    <string name="register_privacy_btn_aceptar">Accept</string>
+    <string name="register_privacy_btn_cerrar">Close</string>
 
+    <string name="register_privacy_intro">At Lumen Corp we take the privacy of our users very seriously. This policy describes what data we collect, how we use it and how we protect it.</string>
+
+    <string name="register_privacy_s1_titulo">1. Data we collect</string>
+    <string name="register_privacy_s1_cuerpo">We only collect data necessary for the app to function: username, email address, and the financial transactions (income and expenses) that the user voluntarily registers. We do not collect location data, contacts, or any other additional personal information.</string>
+
+    <string name="register_privacy_s2_titulo">2. How we use your data</string>
+    <string name="register_privacy_s2_cuerpo">Your data is used exclusively to provide you with Lumen\'s personal finance management service. Financial transactions are stored on your device (Room/SQLite) and synced with our cloud database (Supabase) so you can access them from any device. We never share, sell, or transfer your data to third parties.</string>
+
+    <string name="register_privacy_s3_titulo">3. Storage and security</string>
+    <string name="register_privacy_s3_cuerpo">Your data is stored securely on Supabase servers with encryption in transit (HTTPS/TLS). Access to your account is protected by a password. We recommend using a strong password and not sharing it with anyone.</string>
+
+    <string name="register_privacy_s4_titulo">4. Your rights</string>
+    <string name="register_privacy_s4_cuerpo">You have the right to access, rectify and delete your data at any time. From the Profile screen you can permanently and irreversibly delete your account and all associated data. You can also contact us for any privacy-related queries.</string>
+
+    <string name="register_privacy_s5_titulo">5. Changes to this policy</string>
+    <string name="register_privacy_s5_cuerpo">Lumen Corp reserves the right to update this privacy policy. In the event of significant changes, we will notify you through the app. Continued use of the application after such changes implies acceptance of the new policy.</string>
+
+    <string name="register_privacy_footer">Last updated: May 2025 · Lumen Corp</string>
+
+    <!-- Navigation -->
     <string name="home_welcome_title">Home Screen - Welcome to Lumen</string>
     <string name="home_nav_home">Home</string>
     <string name="home_nav_library">Charts</string>
     <string name="home_nav_profile">Profile</string>
     <string name="home_logout_button">Log Out</string>
 
-    <!-- Profile -->
+    <!-- Onboarding -->
+    <string name="onboarding_saltar">Skip</string>
+    <string name="onboarding_siguiente">Next</string>
+    <string name="onboarding_comenzar">Get started</string>
+    <string name="onboarding_0_titulo">Lumen Corp</string>
+    <string name="onboarding_0_subtitulo">Smart Finance</string>
+    <string name="onboarding_0_desc">We are your ally on the path to financial freedom. With Lumen, every decision is informed and every euro counts.</string>
+    <string name="onboarding_1_titulo">Welcome</string>
+    <string name="onboarding_1_desc">Log your income and expenses in seconds. Your money, in your hands and under your control.</string>
+    <string name="onboarding_2_titulo">Visualize your data</string>
+    <string name="onboarding_2_desc">Real-time charts showing your financial progress. See exactly where your money goes.</string>
+    <string name="onboarding_3_titulo">Take control</string>
+    <string name="onboarding_3_desc">Analyze patterns, identify opportunities and optimize your financial decisions starting today.</string>
 
+    <!-- Profile -->
     <string name="perfil_titulo">Profile</string>
     <string name="perfil_cargando">Loading profile...</string>
     <string name="perfil_nombre">Name</string>
@@ -57,7 +93,6 @@
     <string name="perfil_seccion_sesion">Session</string>
 
     <!-- Home - general -->
-
     <string name="home_saludo">Hello, %1$s 👋</string>
     <string name="home_balance_titulo">Total balance</string>
     <string name="home_balance_format">€%1$s</string>
@@ -69,42 +104,23 @@
     <string name="home_stat_ingresos">Income</string>
     <string name="home_stat_gastos">Expenses</string>
     <string name="home_seccion_acciones">Quick actions</string>
-
-    <!-- Home - income dialog -->
-
     <string name="home_dialogo_ingreso_titulo">Add new income</string>
     <string name="home_dialogo_ingreso_instruccion">Income details:</string>
     <string name="home_dialogo_ingreso_placeholder_concepto">Concept (e.g. Salary)</string>
     <string name="home_dialogo_ingreso_btn_guardar">Save Income</string>
     <string name="home_fab_add_ingreso_desc">Add Income</string>
-
-    <!-- Home - expense dialog -->
-
     <string name="home_btn_add_gasto">Add Expense</string>
     <string name="home_dialogo_gasto_titulo">Add expense</string>
     <string name="home_dialogo_gasto_instruccion">Enter the concept and amount of the expense.</string>
     <string name="home_dialogo_gasto_placeholder_concepto">E.g.: Supermarket, Rent…</string>
     <string name="home_dialogo_gasto_btn_guardar">Save Expense</string>
-
-    <!-- Home - share monthly summary -->
-
     <string name="share_btn_compartir">Share monthly summary</string>
     <string name="share_chooser_titulo">Share summary via…</string>
     <string name="share_resumen_completo">Hi, %1$s 👋\n\nHere is your Lumen financial summary for %2$s. We hope it helps you stay in control of your finances.\n\n──────────────────\n💚 Total income:    +%3$s €\n🔴 Total expenses:  -%4$s €\n──────────────────\n%5$s\n\nKeep it up. Every financial decision matters. 💪\n\n— Lumen Corp</string>
     <string name="share_resumen_ahorro_positivo">✅ Net savings this month:  +%1$s €\n\nGreat work! You closed the month in the green.</string>
     <string name="share_resumen_ahorro_negativo">❌ Monthly balance:         -%1$s €\n\nExpenses exceeded income this month. Next month we\'ll nail it!</string>
 
-
-    <!-- Home - delete import -->
-    <string name="home_btn_eliminar_importe">Delete amount</string>
-    <string name="home_borrar_titulo">Select the transaction to delete</string>
-    <string name="home_borrar_cancelar">Cancel</string>
-
-    <string name="formato_ingreso">+ €%1$.2f</string>
-    <string name="formato_gasto">- €%1$.2f</string>
-
     <!-- Charts -->
-
     <string name="graficos_titulo">My transactions</string>
     <string name="graficos_subtitulo">Complete transaction history</string>
     <string name="graficos_estado_vacio">No data available to display.</string>
@@ -113,22 +129,11 @@
     <string name="graficos_error">Error: %1$s</string>
     <string name="graficos_prefijo_gasto">Expense in </string>
 
-    <!-- Onboarding -->
-    <string name="onboarding_saltar">Skip</string>
-    <string name="onboarding_siguiente">Next</string>
-    <string name="onboarding_comenzar">Get started</string>
-
-    <string name="onboarding_0_titulo">Lumen Corp</string>
-    <string name="onboarding_0_subtitulo">Smart Finance</string>
-    <string name="onboarding_0_desc">We are your ally on the path to financial freedom. With Lumen, every decision is informed and every euro counts.</string>
-
-    <string name="onboarding_1_titulo">Welcome</string>
-    <string name="onboarding_1_desc">Log your income and expenses in seconds. Your money, in your hands and under your control.</string>
-
-    <string name="onboarding_2_titulo">Visualize your data</string>
-    <string name="onboarding_2_desc">Real-time charts showing your financial progress. See exactly where your money goes.</string>
-
-    <string name="onboarding_3_titulo">Take control</string>
-    <string name="onboarding_3_desc">Analyze patterns, identify opportunities and optimize your financial decisions starting today.</string>
+    <!-- Home - delete transaction dialog -->
+    <string name="home_borrar_titulo">Delete transaction?</string>
+    <string name="home_borrar_cancelar">Cancel</string>
+    <string name="home_btn_eliminar_importe">Delete</string>
+    <string name="formato_ingreso">+%.2f €</string>
+    <string name="formato_gasto">-%.2f €</string>
 
 </resources>

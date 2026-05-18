@@ -12,7 +12,7 @@ class UsuarioRepositoryImpl(
 
     override suspend fun validarUsuario(nombre: String, pass: String): Resource<UsuarioEntity> {
         return try {
-            // Buscamos al usuario "Daniel" con su "pass123"
+            // Buscamos al usuario  con su contraseña
             val usuario = usuarioDao.login(nombre, pass)
 
             //Mensaje de debugeo

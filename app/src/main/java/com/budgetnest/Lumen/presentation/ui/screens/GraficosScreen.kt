@@ -354,8 +354,8 @@ fun formatearFechaCorta(fechaIso: String): String {
     return try {
         val formatoOriginal = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
         val fechaDate = formatoOriginal.parse(fechaIso) ?: return fechaIso
-        val formatoNuevo = SimpleDateFormat("dd MMM", Locale.getDefault())
-        formatoNuevo.format(fechaDate).lowercase()
+        val formatoNuevo = SimpleDateFormat("d/M", Locale.getDefault())
+        formatoNuevo.format(fechaDate)
     } catch (_: Exception) {
         fechaIso
     }

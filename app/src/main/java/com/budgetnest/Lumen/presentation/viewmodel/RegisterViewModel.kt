@@ -38,6 +38,28 @@ class RegisterViewModel(
         _uiState.update { it.copy(confirmPassword = newConfirmPassword, errorMessage = null) }
     }
 
+    // --- Política de privacidad ---
+
+    /** Actualiza el estado del checkbox de aceptación */
+    fun onPrivacyPolicyChecked(accepted: Boolean) {
+        _uiState.update { it.copy(acceptedPrivacyPolicy = accepted, errorMessage = null) }
+    }
+
+    /** Abre el diálogo con el contenido de la política */
+    fun onShowPrivacyDialog() {
+        _uiState.update { it.copy(showPrivacyDialog = true) }
+    }
+
+    /** Cierra el diálogo sin aceptar */
+    fun onDismissPrivacyDialog() {
+        _uiState.update { it.copy(showPrivacyDialog = false) }
+    }
+
+    /** Cierra el diálogo y marca el checkbox como aceptado automáticamente */
+    fun onAcceptPrivacyPolicy() {
+        _uiState.update { it.copy(acceptedPrivacyPolicy = true, showPrivacyDialog = false) }
+    }
+
     /**
      * Ejecuta el proceso de registro con validaciones
      */
@@ -80,6 +102,12 @@ class RegisterViewModel(
             return
         }
 
+        // Validación: Política de privacidad — el usuario debe haberla aceptado explícitamente
+        if (!state.acceptedPrivacyPolicy) {
+            _uiState.update { it.copy(errorMessage = "Debes aceptar la política de privacidad para continuar") }
+            return
+        }
+
         // Proceso de registro
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, errorMessage = null) }
@@ -93,24 +121,16 @@ class RegisterViewModel(
             when (result) {
                 is RegisterResult.Success -> {
                     // Guardar sesión automáticamente tras registro
-                    sessionManager.saveSession(result.username,
-                        userId = result.userId
-                        )
+                    sessionManager.saveSession(result.username, userId = result.userId)
                     println("DEBUG_LUMEN: ViewModel guardando sesión para ${result.username} con ID: ${result.userId}")
                     _uiState.update {
-                        it.copy(
-                            isLoading = false,
-                            isRegisterSuccessful = true
-                        )
+                        it.copy(isLoading = false, isRegisterSuccessful = true)
                     }
                 }
 
                 is RegisterResult.Error -> {
                     _uiState.update {
-                        it.copy(
-                            isLoading = false,
-                            errorMessage = result.message
-                        )
+                        it.copy(isLoading = false, errorMessage = result.message)
                     }
                 }
             }
@@ -131,13 +151,12 @@ class RegisterViewModel(
             val resultado = authRepository.register(nombre, correo, pass)
 
             if (resultado is RegisterResult.Success) {
-                // 2. 🚀 Guardamos la sesión para que Daniel no tenga que loguearse luego
+                // 2. Guardamos la sesión para que el usuario no tenga que loguearse luego
                 sessionManager.saveSession(nombre, resultado.userId)
-
 
             } else if (resultado is RegisterResult.Error) {
                 // Manejar el error si hace falta
             }
         }
     }
-    }
+}
