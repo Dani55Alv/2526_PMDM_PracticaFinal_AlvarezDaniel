@@ -83,7 +83,7 @@ class HomeViewModel(
 
             if (resource is Resource.Success) {
                 _borrarDialogState.value = _borrarDialogState.value.copy(
-                    movimientos = resource.data.take(10) // Los últimos 10 importes
+                    movimientos = resource.data.sortedByDescending { it.fechaCreacion }.take(10) // Los últimos 10 importes
                 )
             }
         }
