@@ -88,7 +88,7 @@
     <string name="perfil_dialogo_borrar_texto">Esta acción eliminará tu cuenta, tu saldo y todo tu historial de movimientos para siempre. No se puede deshacer.</string>
     <string name="perfil_dialogo_borrar_confirmar">Sí, borrar todo</string>
     <string name="perfil_dialogo_borrar_cancelar">Cancelar</string>
-    <string name="perfil_info_cuenta">Información de cuenta</string>
+    <string name="perfil_info_cuenta">Información de cuenta </string>
     <string name="perfil_seccion_apariencia">Apariencia</string>
     <string name="perfil_seccion_sesion">Sesión</string>
 
